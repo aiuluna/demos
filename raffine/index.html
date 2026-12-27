@@ -52,7 +52,7 @@ function back(){if(!stack.length){S.outside=false;return show(roots[tab])}let s=
 function ask(t,d,ok='',text='确定',cancel='返回'){
  pop.innerHTML='<section role="alertdialog" aria-modal="true"><h2>'+t+'</h2><p>'+d+'</p>'+split(...(ok?[btn('close',cancel,'outline'),btn(ok,text)]:[btn('close',text)]))+'</section>';pop.hidden=false;pop.querySelector('button').focus({preventScroll:true})
 }
-function need(next){postLogin=next;ask('请先登录','使用 App 内的 Web 预约需要登录或注册会员。','signin','登录 / 注册')}
+function need(next){ask('请先登录','使用 App 内的 Web 预约需要登录或注册会员。','signin:'+next,'登录 / 注册')}
 function head(t,body,foot='',base=false){
  $('bar').innerHTML=page==='home'?'<div class="side">'+btn('go:settings',img('ico_other','','其他'),'')+'</div>'+img('top_logo','logo','Raffine Group')+'<div class="side end">'+btn('go:news',img(S.read.length===news.length?'custom_ico_contents':'custom_ico_contents_badge','','公告'),'')+btn('go:push',img(S.push.length===3?'custom_ico_notification':'custom_ico_notification_badge','','推送'),'')+'</div>':(base?'':'<div class="side">'+btn('back','‹','')+'</div>')+t;
  view.innerHTML=body;$('foot').innerHTML=foot;
@@ -109,9 +109,14 @@ function summary(b){
 }
 function closed(shop,d){return shop===0&&d%7===6}
 function picker(b,person){let pair=b.people.length===2;return '<div class="box">'+line('<b>'+(pair?(person?'同行人':'代表人'):'本次服务')+' · 指名技师</b>',btn('nomination','指名说明','link'))+'<label><select aria-label="顾客指名技师" data-nominee="'+person+'">'+staff.map((t,j)=>'<option value="'+j+'" '+(b.requested[person]===j?'selected':'')+'>'+t+(j?'　+ ¥715':'')+'</option>').join('')+'</select></label>'+hint('演示按顾客选择，控件位置待核。组合项目可能换技师，未证实可逐项指定。')+'</div>';}
+const slotTimes=[600,690,780,870,960,1050,1140,1200]
+function validTime(b,m){
+ const end=b.shop===0&&b.day%7===5?1080:1260
+ return slotTimes.includes(m)&&m!==690&&(b.day>0||m>810)&&m+Math.max(...b.people.map(span))<=end
+}
 function slots(){
- let b=draft,max=Math.max(...b.people.map(span)),end=b.shop===0&&b.day%7===5?1080:1260;
- head('选择到店时间',pad(webStep('02')+b.people.map((_,i)=>picker(b,i)).join('')+summary(b)+title('2026 年 12 月')+'<div class="chips">'+days.map((d,i)=>btn('day:'+i,d+(closed(b.shop,i)?' 休':'') ,i===b.day?'chip on':'chip',closed(b.shop,i))).join('')+'</div>'+title('可预约时段 · 样例')+'<div class="grid">'+[600,690,780,870,960,1050,1140,1200].map(m=>btn('time:'+m,clock(m),(m===b.time?'chip on':'chip'),(!b.day&&m<=810)||m+max>end||m===690)).join('')+'</div>'+hint('周末、节假日及 12 月 26 日至次年 1 月 3 日每人每次加收 200 日元。重叠日期不重复收。')),btn('review','核对预约 · '+yen(price(b))))
+ let b=draft;
+ head('选择到店时间',pad(webStep('02')+b.people.map((_,i)=>picker(b,i)).join('')+summary(b)+title('2026 年 12 月')+'<div class="chips">'+days.map((d,i)=>btn('day:'+i,d+(closed(b.shop,i)?' 休':'') ,i===b.day?'chip on':'chip',closed(b.shop,i))).join('')+'</div>'+title('可预约时段 · 样例')+'<div class="grid">'+slotTimes.map(m=>btn('time:'+m,clock(m),(m===b.time?'chip on':'chip'),!validTime(b,m))).join('')+'</div>'+hint('周末、节假日及 12 月 26 日至次年 1 月 3 日每人每次加收 200 日元。重叠日期不重复收。')),btn('review','核对预约 · '+yen(price(b))))
 }
 function checkBooking(){
  let b=draft;
@@ -122,6 +127,7 @@ function checkBooking(){
   if(span(p)>240)return person+'预计占用 '+span(p)+' 分钟，超过 240 分钟。请返回调整项目。';
  }
  if(closed(b.shop,b.day))return '该店当天休息。';
+ if(!validTime(b,b.time))return '该时段无法容纳所选项目，请返回重选时间。';
  if(S.outside)return;if(S.orders.length>=limit[S.rank])return '当前等级最多提前预约 '+limit[S.rank]+' 笔。请先查看已有预约。';
  let same=S.orders.filter(x=>x.day===b.day);
  if(same.some(x=>x.time<b.time+Math.max(...b.people.map(span))&&b.time<x.time+Math.max(...x.people.map(span))))return '该时段已有预约，集团其他门店也不能重复预约。';
@@ -158,7 +164,7 @@ membershipDetails=()=>[
  ['怎样告知力度和避开部位？|服务时向技师提出需要调整的力度和想避开的部位。尚未确认 App 有独立的预约偏好设置页。','组合课程可以分别指定技师吗？|实际担当可能随项目改变。官方明确双人可分别指定，未确认同一顾客可以分项目指定。','可以出示条码截图吗？|不可以，请打开实时会员证。这里仅显示不可扫描的示意码。','如何取消预约？|关联会员的预约可在前一天 23:59 前在线取消。当天请联系门店。','可以改约吗？|官网建议提前致电，常见问题另列取消后重约。当天变动请在预约时间前联系门店。','为什么没有储值卡？|只有持有储值卡才会显示卡片。'].map(s=>{let [q,a]=s.split('|');return '<details class="box"><summary>'+q+'</summary><p>'+a+'</p></details>'}).join('')];
 function member(){
  let t=themes[S.theme],bg=t==='relax'?'flower':t==='badan'?'badanbaru':t;
- if(!S.login)return head('会员证',pad(btn('signin','登录 / 注册新会员')+title('会员服务')+'<div class="grid">'+membership.map((t,i)=>btn(i===3?'signin':'go:info:'+i,t,'cream')).join('')+'</div>'),'',true);
+ if(!S.login)return head('会员证',pad(btn('signin','登录 / 注册新会员')+title('会员服务')+'<div class="grid">'+membership.map((t,i)=>btn(i===3?'signin:mail':'go:info:'+i,t,'cream')).join('')+'</div>'),'',true);
  head('会员证',`<div class="center white" style="position:sticky;top:0;padding:7px;z-index:1">${barcode(S.fresh?'DEMO 0000 0002':'DEMO 0000 0001')}</div><div class="skin center stack" style="background-image:url(${A[bg+'_back']})">${img('raffine')}<div class="box"><h2>小林 花</h2><p>2026 年度等级　${S.rank?img(['','bronze','silver','gold','platinum','black','diamond'][S.rank]):''} ${levels[S.rank]}会员</p>${btn('go:info:0','当前累计积分','chip')}<br><strong class="big">${S.points}</strong> pt<br>${S.points?'15 pt 将于 2027/01/31 到期':''}<div>2027 年度候选　<b>${S.fresh?'普通':'银'}会员</b><br>${S.fresh?'距铜会员还差 ¥70,000':'距金会员还差 ¥26,500'}</div></div><div class="line">${btn('stamp',img('stamp','','集章'),'')}${btn('go:mypage','个人中心　›')}${btn('go:skin','换肤','chip')}</div></div>`+
  (S.cards?pad(title('储值卡')+slider('card',S.card,2,btn('go:value:'+S.card,img('valuablecard'),'zoom')),'center cream'):'')+
  pad(title('会员服务')+'<div class="grid">'+membership.map((t,i)=>btn('go:info:'+i,t,'cream')).join('')+'</div>'),'',true)
@@ -313,7 +319,7 @@ function act(action){
  case 'scene':window.scrollTo(0,0);return scene(v);
  case 'step':window.scrollTo(0,0);return step(n);
  case 'reset':reset();guideTab=0;window.scrollTo(0,0);return draw();
- case 'go':if(roots.includes(v)){S.outside=false;postLogin='home'}if(v==='order'&&page==='success'){page='order';ident=Number(z);return draw()}return show(v,z||0);
+ case 'go':if(page==='login'&&v==='home')postLogin='home';if(roots.includes(v)){S.outside=false;postLogin='home'}if(v==='order'&&page==='success'){page='order';ident=Number(z);return draw()}return show(v,z||0);
  case 'back':return back();
  case 'close':return;
  case 'zoom':$('zoom').innerHTML=img('intro0'+(n+1),'zoom',intro[n])+btn('unzoom','关闭','link');return $('zoom').showModal();
@@ -347,7 +353,7 @@ function act(action){
  draft.people[who]=copy;break}
  case 'next':if(!p.some(x=>x.id!==6))return ask('请选择服务项目',p.length?'足浴属于选配。本演示需搭配主项目，能否单独预约待核。':'每位顾客至少选择一项。');
  if(draft.people.length===2&&(!who||!draft.people[0].some(x=>x.id!==6))){who=1-who;return draw()}
- draft.time=draft.day?600:870;return show('slots');
+ if(!validTime(draft,draft.time))draft.time=slotTimes.find(m=>validTime(draft,m));return show('slots');
  case 'day':draft.day=n;draft.allow=n>0;draft.time=n?600:870;break;
  case 'time':draft.time=n;break;
  case 'review':case 'submit':{
@@ -363,6 +369,9 @@ function act(action){
   if(issue==='systemFail')return ask('系统错误','请稍后重试。模拟预约仍保留。');
   if(issue==='cancelFail')return ask('取消失败','模拟预约仍保留。');
   S.orders.splice(ident,1);
+  // 返回时跳过已取消的详情，其余订单下标随列表更新。
+  stack=stack.filter(([p,j])=>p!=='order'||j!==ident)
+    .map(([p,j,top])=>[p,p==='order'&&j>ident?j-1:j,top]);
   if(stack.length&&['web','home','status'].includes(stack.at(-1)[0]))back();else show('web');
   if(issue==='retryAuth')return ask('已取消 · 流程示意','模拟认证失效后，App 重新登录并重试了一次取消。此处没有连接真实账号。');
   return
@@ -390,11 +399,13 @@ case 'skin':S.theme=n;return back();
  case 'portal':return ask('技师门户','此处为外部员工入口，演示不连接员工系统。');
  case 'logout':return ask('退出登录？','退出后回到游客首页。','out','退出');
  case 'out':S.login=false;S.staff=false;postLogin='home';return show('home');
- case 'signin':return show('login');
+ case 'signin':
+ if(page!=='registered')postLogin=v?action.slice(7):page==='member'?'member':'home';
+ return show('login');
  case 'login':if(S.withdrawn)return ask('此示例账号已退会','请重新创建会员资料或重置演示。','new','新建会员');if(S.tries>=10)return lockMessage();
  if($('loginPw').selectedIndex){S.tries++;return S.tries>=10?lockMessage():ask('登录失败','客户编号或密码不匹配。')}
- S.tries=0;if(S.supplement){reg='supplement';return show('mail')}S.login=true;S.outside=false;{let to=postLogin;postLogin='home';show('home');if(to.startsWith('start:'))return act(to);return show(to)}
- case 'old':S.supplement=false;reg='old';return show('mail');
+ S.tries=0;if(S.supplement){reg='supplement';return show('mail')}S.login=true;S.outside=false;{let to=postLogin;postLogin='home';show('home');if(to.startsWith('start:'))return act(to);if(to==='mail'){show('member');return show('info',3)}return show(to)}
+ case 'old':S.supplement=false;S.taken=false;reg='old';return show('mail');
  case 'new':S.taken=false;S.supplement=false;return ask('确认创建新编号？','新编号不会继承原来的积分和储值卡。已有卡请返回并选择实体卡登记。','create','创建新号');
  case 'create':reg='new';return show('register');
  case 'recover':return ask('重设密码','打开已登记邮箱内的重设链接。未登记邮箱时，请通过咨询表单联系官方。','recovered','模拟重设');
@@ -410,11 +421,12 @@ case 'skin':S.theme=n;return back();
  if($('pw').value!==$('pw2').value)return ask('请检查密码','两次密码不一致。');
  if(!/^[゠-ヿ]{1,8}　[゠-ヿ]{1,8}$/.test($('kana').value))return ask('请检查读音','姓与名请分别使用不超过 8 个全角片假名。');if(!/^[0-9]{1,20}$/.test($('tel').value))return ask('电话格式有误','请使用半角数字，最多 20 位。');
  if($('verify').value!==sampleEmail)return ask('请检查邮箱','两次邮箱不一致。');
- return show(reg==='old'?'registered':'sent');
+ if(reg==='old'){S.fresh=false;S.withdrawn=false;S.tries=0;S.profileEmail=sampleEmail;return show('registered')}
+ return show('sent');
  case 'mail':if(S.taken){return ask('邮箱已占用','此邮箱已关联其他账号。','changeMail','换用示例邮箱')}if($('verify')&&$('verify').value!==sampleEmail)return ask('请检查邮箱','两次邮箱不一致。');return show('sent');
  case 'changeMail':S.taken=false;break;
  case 'verify':if(reg==='old')return show('register');if(reg==='supplement'){S.supplement=false;S.login=true;return show('home')}
- Object.assign(S,{withdrawn:false,fresh:true,cards:false,rank:0,points:0,history:[],orders:[],letters:[],sub:false,fav:[]});return show('registered');
+ Object.assign(S,{withdrawn:false,fresh:true,tries:0,profileEmail:sampleEmail,cards:false,rank:0,points:0,history:[],orders:[],letters:[],sub:false,fav:[],survey:{},used:[],liked:[],clips:[],clipOnly:false,staff:false,read:[],push:[],card:0,theme:0});return show('registered');
  default:throw Error('未定义的操作 '+action)
  }
  draw(true)
