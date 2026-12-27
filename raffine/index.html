@@ -15,27 +15,33 @@ tag=t=>'<span class="tag">'+t+'</span>',box=s=>'<div class="box">'+s+'</div>',pa
 dots=(len,i,a)=>'<div class="dots">'+Array.from({length:len},(_,j)=>btn(a+':'+j,'<span hidden>'+(j+1)+'</span>',i===j?'on':'')).join('')+'</div>',
 yen=n=>'¥'+n.toLocaleString('zh-CN'),sum=arr=>arr.reduce((a,b)=>a+b,0),clock=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 const roots=['home','shops','member','web','coupons'],labels=['首页','门店搜索','会员证','Web 预约','优惠券'],
-shops=[['丸之内店','东京都','东京站','10:00 – 21:00','站内'],['银座店','东京都','银座站','10:00 – 21:00','商场'],['横滨店','神奈川县','横滨站','10:00 – 21:00','商场']],
+shops=[['大手町金融城店','东京都','大手町站 A1 口','平日 10:00–21:00，周六至 18:00','站内','大手町 1-9-5 北塔 B1','1495'],['八重洲地下街店','东京都','东京站八重洲中央口','10:00–21:00','站内','中央区八重洲 2-1 八重洲地下街 B1','2868'],['荣森地下街店','爱知县','荣站 15 号出口','10:00–21:00','商场','名古屋市中区荣 3-5-12 荣森地下街','393']],
 deals=[['门店限定','会员体验券','结账时向店员出示','单次'],['官方商城','线上购物券','仅限 Raffine Marché','多次']],
 news=[['冬日限定课程','温感头颈护理','20 分钟 · 2,990 日元。活动时段、适用门店及余位由门店公布。'],['会员积分日','每月 6、16、26 日','积分日通常为双倍积分，符合条件的邮件会员可享三倍积分。'],['使用电子会员证','到店时请打开会员证','出示实时条码。截图不能用于结账。']],
 themes='raffine plus petit grand badan natural totaltherapy foot refle relax farm lavender'.split(' '),levels=['普通','铜','银','金','白金','黑','钻石'],limit=[3,3,3,4,4,6,6],
-menu=[['身体护理',20,40,60,70],['足底反射护理',20,40,60],['手部反射护理',20,40],['面部舒缓',15,30],['头肩护理',15]],staff=['不指定','佐藤','铃木','高桥','田中'],
-days=Array.from({length:14},(_,i)=>{let d=new Date(Date.UTC(2026,11,14+i));return '12/'+d.getUTCDate()+' 周'+'日一二三四五六'[d.getUTCDay()]}),
-course=(id,m,w=0)=>({id,m,w}),desc=x=>menu[x.id][0]+' '+x.m+' 分',mins=p=>sum(p.map(x=>x.m)),span=p=>p.length?mins(p)+20+10*(p.length-1):0,
-choice=p=>p.length>1?({80:220,90:330,100:440}[mins(p)]||0):0,
-visit=(shop,day,time,people)=>({shop,day,time,people,allow:day>0}),
-hist=[visit(0,-1,840,[[course(0,60,1),course(1,20)]]),visit(2,-2,660,[[course(2,40,2)]])],
-date=b=>b.day<0?['11/28 周六','10/03 周六'][-b.day-1]:days[b.day],
+menu=[['身体护理',20,40,60,70,80],['足底反射护理',20,40,60],['手部反射护理',20,40],['面部舒缓',15,30],['头肩护理',15,30,45],['轻盈腿部拉伸',20],['普罗旺斯足浴',5],['温感头颈护理',20],['温感头颈 20 分 + 身体护理',40,60],['温感头颈 20 分 + 足底护理',40,60],['孕期 · 面部舒缓',15,30],['孕期 · 肩颈',15],['孕期 · 足底反射护理',20,40,60],['孕期 · 手部反射护理',20],['孕期 · 温感头颈护理',20]],
+staff=['不指定','佐藤','铃木','高桥','田中'],
+days=Array.from({length:18},(_,i)=>{let d=new Date(Date.UTC(2026,11,14+i));return '12/'+d.getUTCDate()+' 周'+'日一二三四五六'[d.getUTCDay()]}),
+course=(id,m,w=0,assigned=0)=>({id,m,w,assigned}),desc=x=>menu[x.id][0]+(x.m===70?' · 侧卧':'')+' '+x.m+' 分',
+options=(shop,i)=>menu[i].slice(1).filter(m=>!(i===0&&m===70&&shop===2)&&!(i===5&&shop!==1)),
+fee=x=>x.id===6?770:(x.id===7||x.id===14)?2990:(x.id===8||x.id===9)?(x.m===40?7590:9690):({15:2025,20:2600,30:3750,40:4900,45:5475,60:7200,70:8350,80:9500})[x.m],
+mins=p=>sum(p.map(x=>x.m+((x.id===8||x.id===9)?20:0))),span=p=>p.length?mins(p)+20+10*Math.max(0,p.filter(x=>x.id!==6).length-1+p.filter(x=>x.id===8||x.id===9).length):0,
+choice=p=>{if(p.some(x=>x.id>=7))return 0;let eligible=p.filter(x=>x.id<5);return new Set(eligible.map(x=>x.id)).size>1?({80:220,90:330,100:440}[mins(eligible)]||0):0},
+visit=(shop,day,time,people)=>({shop,day,time,people,allow:day>0,requested:people.map(p=>p.find(x=>x.w)?.w||0)}),
+hist=[visit(0,-1,840,[[course(0,60,2),course(1,20,0,4)]]),visit(2,-2,660,[[course(2,40,2)]]),visit(1,-3,900,[[course(4,30,0,3)]]),visit(0,-4,780,[[course(3,15,0,4)]])],
+date=b=>b.day<0?['11/28 周六','11/05 周四','10/28 周三','10/09 周五'][-b.day-1]:days[b.day],
 shopName=i=>'Raffine '+shops[i][0],dateTime=b=>'2026/'+date(b)+'　'+clock(b.time),
-weekend=b=>b.day%7>=5,price=b=>sum(b.people.map(p=>mins(p)*115+715*new Set(p.map(x=>x.w).filter(Boolean)).size+(weekend(b)?200:0))),
-courseList=p=>p.map(x=>line(desc(x),x.w?tag('指名')+' '+staff[x.w]:'不指定')).join(''),
-totals=p=>line('服务 '+mins(p)+' 分　间隔 '+(span(p)-mins(p))+' 分','预计 '+span(p)+' 分'),
-orderRow=(b,a)=>row(a,dateTime(b),shopName(b)+' · '+b.people.length+' 人'+(b.partial?' · 部分取消':'')),
+special=b=>b.day%7>=5||b.day>=12,addFee=b=>special(b)?200*b.people.length:0,
+staffFee=b=>715*b.requested.filter(Boolean).length,basePrice=b=>sum(b.people.flat().map(fee)),price=b=>basePrice(b)+staffFee(b)+addFee(b),
+courseList=p=>p.map(x=>line(desc(x),yen(fee(x)))).join(''),
+assignedList=(p,old)=>p.map(x=>line(desc(x),x.w?tag('指名')+' '+staff[x.w]:old&&x.assigned?'实际担当 · '+staff[x.assigned]:'')).join(''),
+totals=p=>line('项目 '+mins(p)+' 分　间隔 '+Math.max(0,span(p)-mins(p))+' 分','预计 '+span(p)+' 分'),
+orderRow=(b,a)=>row(a,dateTime(b),shopName(b.shop)+' · '+b.people.length+' 人'+(b.partial?' · 部分取消':'')),
 membership=['会员积分','等级服务','储值卡说明','邮件订阅','幸福 55','常见问题'];
 let S,page,stack,ident,tab,guideTab=0,draft,who,postLogin,shopMode,region,feature,query,couponMode,reg,focusStep,orderIndex;
 function reset(login=true){
- S={login,rank:2,theme:0,location:1,near:0,promo:0,card:0,cards:true,points:85,orders:[visit(0,2,870,[[course(0,60,1)]])],history:[...hist],fav:[0],liked:[],used:[],clips:[],clipOnly:false,read:[],push:[],sub:false,letters:[],fresh:false,couponState:'ok'};
- stack=[];page='home';ident=tab=shopMode=region=feature=couponMode=focusStep=0;query='';draft=null;postLogin='home';reg='';pop.hidden=true;
+ S={profileEmail:'demo@example.invalid',pin:-1,tries:0,survey:{},login,rank:2,theme:0,location:1,near:0,promo:0,card:0,cards:true,points:85,orders:[visit(0,2,870,[[course(0,60,1)]])],history:[...hist],fav:[0],liked:[],used:[],clips:[],clipOnly:false,read:[],push:[],sub:false,letters:[],fresh:false,couponState:'ok'};
+ stack=[];page='home';ident=tab=shopMode=region=feature=couponMode=focusStep=0;shopMode=1;query='';draft=null;postLogin='home';reg='';pop.hidden=true;
 }
 function show(to,i=0,root=false){
  if(to==='web'&&!S.login)return need('web');if(to==='member'&&!S.login)postLogin='member';
@@ -58,48 +64,68 @@ function ticket(i,act='go:deal:'+i){
 function slider(a,i,len,body){return '<div class="line" data-slide="'+a+'">'+btn(a+':'+((i+len-1)%len),'‹','slide')+body+btn(a+':'+((i+1)%len),'›','slide')+'</div>'+dots(len,i,a)}
 function home(){
  let i=S.near,b=S.orders[0],h=S.history[0],up=S.login&&(b||h)?title('小林 花　'+(b?'最近预约':'到店记录'),tag('示例'))+row(b?'go:order:0':'go:history:0',dateTime(b||h),shopName((b||h).shop),img('raffine_no_image','thumb')):'';
- let near=S.location===1?slider('near',i,3,btn('go:store:'+i,img('raffine_no_image','thumb')+'<span><b>'+shopName(i)+'</b><small>'+shops[i][2]+'　·　样例门店</small><span style="color:#13749a">门店详情 ›</span></span>','hero box')):S.location===0?box('暂时无法获取位置信息'+btn('loc:1','开启定位示例','link')):box('附近没有门店'+btn('go:shops','搜索门店','link'));
+ let near=S.location===1?slider('near',i,3,btn('go:store:'+i,img('raffine_no_image','thumb')+'<span><b>'+shopName(i)+'</b><small>'+shops[i][2]+'　·　公开门店资料</small><span style="color:#13749a">门店详情 ›</span></span>','hero box')):S.location===0?box('暂时无法获取位置信息'+btn('loc:1','开启定位示例','link')):box('附近没有门店'+btn('go:shops','搜索门店','link'));
  head('',pad(up+title('附近门店')+near+(!S.login?btn('signin','登录 / 注册新会员'):'')).replace('pad stack ','pad stack cream')+
  (S.couponState==='ok'?pad('<h3 class="ribbon">推荐优惠券</h3>'+slider('promo',S.promo,2,ticket(S.promo))):'')+pad(title('公告',btn('go:news','查看更多 ›',''))+news.map((n,j)=>row('article:'+j,n[0],n[1],'','news')).join(''))+pad(title('季节限定课程')+btn('article:0',img('top_bg_right')+'<h2>冬日温感头颈护理</h2>查看活动示例 ›','ticket gold'),'cream'),'',true)
 }
+function heart(i){let f=S.fav.includes(i);return btn('fav:'+i,'<span style="color:'+(f?'#cd3653':'#9ca6b1')+'">♥</span> '+(f?'已收藏':'收藏'),'chip')}
 function results(){
- let items=shops.map((s,i)=>i).filter(i=>(shopMode!==2||S.fav.includes(i))&&(!region||shops[i][1]===['','东京都','神奈川县'][region])&&(!feature||shops[i][4]===['','站内','商场'][feature])&&('Raffine'+shops[i].join('')).toLowerCase().includes(query.trim().toLowerCase()));
- return (shopMode===1?'<div class="map">'+tag('示意地图')+items.map(i=>`<button data-a="go:store:${i}" style="left:${[10,48,22][i]}%;top:${[18,43,70][i]}%">${img('pin_raffine')} ${shops[i][0]}</button>`).join('')+'</div>':'')+(items.length?items.map(i=>'<div class="line">'+row('go:store:'+i,shopName(i),shops[i][1]+' · '+shops[i][2]+' · '+shops[i][4],img('raffine_no_image','thumb'))+btn('fav:'+i,S.fav.includes(i)?'♥':'♡','slide')+'</div>').join(''):empty(shopMode===2?'没有符合条件的收藏门店':'没有找到门店')+btn('clear','查看全部门店','outline'))
+ let items=shops.map((s,i)=>i).filter(i=>(shopMode!==2||S.fav.includes(i))&&(!region||shops[i][1]===['','东京都','爱知县'][region])&&(!feature||shops[i][4]===['','站内','商场'][feature])&&('Raffine'+shops[i].join('')).toLowerCase().includes(query.trim().toLowerCase()));
+ if(!items.length)return empty(shopMode===2?'没有符合条件的收藏门店':'没有找到门店')+btn('clear','查看全部门店','outline');
+ let list=items.map(i=>row('go:store:'+i,shopName(i),shops[i][1]+' · '+shops[i][2],img('raffine_no_image','thumb'))).join('');
+ if(shopMode!==1)return list;
+ return '<div class="map">'+tag('示意图 · 非地理比例')+items.map(i=>'<button data-a="pin:'+i+'" style="left:'+([10,48,22][i])+'%;top:'+([18,43,70][i])+'%">'+img('pin_raffine')+(i===S.pin?shops[i][0]:i+1)+'</button>').join('')+'</div>'+(items.includes(S.pin)?row('go:store:'+S.pin,shopName(S.pin),shops[S.pin][5]+' · '+shops[S.pin][4]):hint('选择地图标记，再点店名查看门店信息。'))+'<details><summary>门店列表 · '+items.length+'</summary>'+list+'</details>'
 }
 function store(){
- let i=ident,s=shops[i];head('门店详情',pad('<div class="center">'+img('raffine','','Raffine')+'</div>'+title(shopName(i))+tag('样例门店')+box(line('区域',s[1])+line('交通',s[2])+line('营业时间',s[3]))+split(btn('fav:'+i,S.fav.includes(i)?'♥ 已收藏':'♡ 收藏','outline'),btn('route:'+i,'查看路线','outline'))+btn('start:'+i,'Web 预约')+btn('call','联系门店','link')))
+ let i=ident,s=shops[i];head('门店详情',pad('<div class="center">'+img('raffine','','Raffine')+'</div>'+line('<b>'+shopName(i)+'</b>',heart(i))+box(title(s[1])+s[5]+'<p>'+s[2]+'</p>'+s[3]+hint(i===0?'周日及节假日休息。工作日 20:30、周六 17:30 停止接待。':'20:30 停止接待。'))+btn('route:'+i,'查看路线示意','outline')+btn('start:'+i,'Web 预约')+btn('call','联系门店','link')+hint('门店公开资料 · 实际营业日及余位以门店为准。')))
 }
 function web(){
- head('Web 预约',pad(btn('go:mypage','从个人中心预约')+split(btn('search:0','⌖ 门店搜索','outline'),btn('search:2','♥ 收藏门店','outline'))+'<div class="panel">'+title('从到店记录再次预约')+(S.history.map((b,i)=>orderRow(b,'go:history:'+i)).join('')||empty('暂无到店记录'))+'</div>'+title('查看预约')+(S.orders.map((b,i)=>orderRow(b,'go:order:'+i)).join('')||empty('暂无预约'))+(S.orders.some(b=>b.people.length===2)?hint('双人预约仅显示代表人的预约。线上取消将同时取消两人，仅取消一人请联系门店。'):'')),'',true)
+ head('Web 预约',pad(btn('go:mypage','从个人中心预约')+split(btn('search:0','⌖ 门店搜索','outline'),btn('search:2','♥ 收藏门店','outline'))+'<div class="panel">'+title('最近三次到店 · 再次预约')+(S.history.slice(0,3).map((b,i)=>orderRow(b,'go:history:'+i)).join('')||empty('暂无到店记录'))+'</div>'+title('查看预约')+(S.orders.map((b,i)=>orderRow(b,'go:order:'+i)).join('')||empty('暂无预约'))+(S.orders.some(b=>b.people.length===2)?hint('双人预约仅显示代表人的预约。线上取消将同时取消两人，仅取消一人请联系门店。'):'')),'',true)
 }
 function detail(old){
  let b=(old?S.history:S.orders)[ident];if(!b)return show('web');
- let content=img('raffine')+box(line(old?'到店日期':'到店时间',dateTime(b))+line('门店',shopName(b.shop))+(old?'':line('预约人数',b.people.length+' 人')))+b.people.map((p,i)=>box(title(b.people.length===1?'服务项目':(i?'同行人':'代表人')+'的项目')+(b.partial===i+1?'<p class="warn">此人的预约已取消</p>':courseList(p)))).join('');
- head(old?'到店记录详情':'预约详情',pad(content+(old?btn('again','同店同项目再约')+hint('技师和指名不保留。重复、过期限定、不可网约或超时的项目可能不带入。'):btn('go:mypage','在个人中心查看')+(b.allow?btn('cancel','取消预约','outline'):btn('call','不可在线取消 · 联系门店','outline')+hint('当天不能通过 App 取消预约。'))+btn('call','改约或仅取消一人','link'))))
+ let content=img('raffine')+box(line(old?'到店日期':'到店时间',dateTime(b))+line('门店',shopName(b.shop))+(old?'':line('预约人数',b.people.length+' 人')))+b.people.map((p,i)=>box(title(b.people.length===1?'服务项目':(i?'同行人':'代表人')+'的项目')+(b.partial===i+1?'<p class="warn">此人的预约已取消</p>':old?assignedList(p,true):p.map(x=>line(desc(x),'')).join('')+(b.requested[i]?line('本次指名（示意）',staff[b.requested[i]]):'')))).join('');
+ head(old?'到店记录详情':'预约详情',pad(content+(old?hint('有「指名」标记才代表预约时指定。'+(ident===0?'本例为一位顾客，铃木有指名标记，田中负责足底护理，没有指名标记。':'')):'')+(old?btn('again','同店同项目再约')+hint('技师和指名不保留。重复、过期限定、不可网约或超时的项目可能不带入。'):btn('go:mypage','在个人中心查看')+(b.allow?btn('cancel','取消预约','outline'):btn('call','不可在线取消 · 联系门店','outline')+hint(b.day===0?'当天不能通过 App 取消预约。':'此笔订单不开放线上取消。'))+btn('changeTime','改约或仅取消一人','link'))))
 }
 function start(i,people=[[]]){if(!S.login)return need('start:'+i);S.outside=false;draft=visit(i,1,600,people);who=0;show('courses')}
 function webStep(n){return '<div class="step">网页流程模拟　 /　'+n+'　 ·　'+shopName(draft.shop)+'</div>'}
 function courses(){
  let b=draft,p=b.people[who],pair=b.people.length===2;
- head('选择服务项目',pad(webStep('01')+split(chip('party:1','1 人',!pair),chip('party:2','2 人',pair),chip('party:3','3 人及以上',false))+(pair?tabs(['代表人','同行人'],who,'person'):'')+
- menu.map(([t,...ms],i)=>{let x=p.find(c=>c.id===i);return '<div class="box">'+line(t,x?yen(x.m*115):'')+'<div class="chips">'+ms.map(m=>chip('pick:'+i+':'+m,m+' 分',x?.m===m)).join('')+'</div>'+(x?'<p><select aria-label="'+t+'技师" data-staff="'+i+'">'+staff.map((w,j)=>'<option value="'+j+'" '+(x.w===j?'selected':'')+'>'+w+(j?'　+ ¥715':'')+'</option>').join('')+'</select></p>':'')+'</div>'}).join('')+
- hint('各项可组合，再点已选时长可取消。70 分钟限部分门店。指定女性技师请电话或到店办理。')+box(totals(p)+hint('每两个项目之间预留 10 分钟，另计接待与结账 20 分钟。每人预计占用上限 240 分钟。'))),'<div class="line"><div><b>'+mins(p)+' 分服务 · 预计 '+span(p)+' 分</b><br>'+tag('网页预估 '+yen(price(b)))+'</div>'+btn('next',pair&&!who?'选同行人项目':'选择时间')+'</div>')
+ let item=id=>{
+  let chosen=p.filter(x=>x.id===id),ms=options(b.shop,id);if(!ms.length)return '';
+  return '<section class="box menuPick">'+line('<b>'+menu[id][0]+'</b>',chosen.length?yen(sum(chosen.map(fee))):'')+'<div class="chips">'+ms.map(m=>chip('pick:'+id+':'+m,(m===70?'侧卧 ':'')+m+' 分'+' · '+yen(fee({id,m})),chosen.some(x=>x.m===m))).join('')+'</div></section>'
+ };
+ head('选择服务项目',pad(webStep('01')+split(chip('party:1','1 人',!pair),chip('party:2','双人预约',pair),chip('party:3','3 人及以上',false))+(pair?tabs(['代表人','同行人'],who,'person'):'')+
+ hint('可勾选多个项目，再点一次取消。组合服务可能换技师。')+title('常规项目 · 可多选')+[1,2,4,0,3,5].map(item).join('')+
+ '<details class="box" '+(p.some(x=>[7,8,9,14].includes(x.id))?'open':'')+'><summary>冬季限定 · 12/01 至 02/28</summary>'+[7,14,8,9].map(item).join('')+hint('套餐已含 300 或 500 日元优惠，不重复扣减。幸福 55 每月 15 日优惠可同享，其他优惠以活动说明为准。')+'</details>'+
+ '<details class="box" '+(p.some(x=>x.id>=10&&x.id<14)?'open':'')+'><summary>孕期专用项目</summary>'+[10,11,12,13].map(item).join('')+hint('仅展示三店所列项目与价格。接待条件和可组合范围请向门店确认。')+'</details>'+
+ title('加购')+item(6)+box(line('1 月限定 · 足底 40 分 + 身体 60 分','¥11,100')+hint('2027 年 1 月 1 日起可约，超出本次 12 月样例日历。'))+
+ (new Set(p.map(x=>x.id)).size<p.length?hint('公开表单可同时勾选同类不同时长，能否提交待核。此处仅估算。'):'')+
+ box(totals(p)+hint('各项间预留 10 分钟，接待与结账共 20 分钟。占用上限 240 分钟。足浴与限定套组的间隔为估算。'))+
+ btn('webRules','网约条件与门店须知','link')), '<div class="line"><div><b>'+mins(p)+' 分服务 · 预计 '+span(p)+' 分</b><br>'+tag('网页预估 '+yen(price(b)))+'</div>'+btn('next',pair&&!who?'选同行人项目':'选择时间')+'</div>')
 }
+function summary(b){
+ return b.people.map((p,i)=>box(title(b.people.length===1?'所选项目':i?'同行人':'代表人')+courseList(p)+line('指名技师',staff[b.requested[i]])+totals(p)+(choice(p)?hint('到店组合优惠参考 −'+yen(choice(p))+'，网页金额暂不扣除。'):''))).join('')
+}
+function closed(shop,d){return shop===0&&d%7===6}
+function picker(b,person){let pair=b.people.length===2;return '<div class="box">'+line('<b>'+(pair?(person?'同行人':'代表人'):'本次服务')+' · 指名技师</b>',btn('nomination','指名说明','link'))+'<label><select aria-label="顾客指名技师" data-nominee="'+person+'">'+staff.map((t,j)=>'<option value="'+j+'" '+(b.requested[person]===j?'selected':'')+'>'+t+(j?'　+ ¥715':'')+'</option>').join('')+'</select></label>'+hint('演示按顾客选择，控件位置待核。组合项目可能换技师，未证实可逐项指定。')+'</div>';}
 function slots(){
- let b=draft,max=Math.max(...b.people.map(span));
- head('选择到店时间',pad(webStep('02')+b.people.map((p,i)=>box(title(i?'同行人':'代表人')+courseList(p)+totals(p))).join('')+title('2026 年 12 月')+'<div class="chips">'+days.map((d,i)=>chip('day:'+i,d,b.day===i)).join('')+'</div>'+title('可预约时段 · 样例')+'<div class="grid">'+[600,690,780,870,960,1050,1140,1200].map(m=>btn('time:'+m,clock(m),(m===b.time?'chip on':'chip'),(!b.day&&m<=810)||m+max>1260||m===690)).join('')+'</div>'+hint('周末每人每次加收 200 日元。特别日期、门店价格和实时排班以门店为准。')),btn('review','核对预约'))
+ let b=draft,max=Math.max(...b.people.map(span)),end=b.shop===0&&b.day%7===5?1080:1260;
+ head('选择到店时间',pad(webStep('02')+b.people.map((_,i)=>picker(b,i)).join('')+summary(b)+title('2026 年 12 月')+'<div class="chips">'+days.map((d,i)=>btn('day:'+i,d+(closed(b.shop,i)?' 休':'') ,i===b.day?'chip on':'chip',closed(b.shop,i))).join('')+'</div>'+title('可预约时段 · 样例')+'<div class="grid">'+[600,690,780,870,960,1050,1140,1200].map(m=>btn('time:'+m,clock(m),(m===b.time?'chip on':'chip'),(!b.day&&m<=810)||m+max>end||m===690)).join('')+'</div>'+hint('周末、节假日及 12 月 26 日至次年 1 月 3 日每人每次加收 200 日元。重叠日期不重复收。')),btn('review','核对预约 · '+yen(price(b))))
 }
 function checkBooking(){
  let b=draft;
- if(!b||b.people.some(p=>!p.length||span(p)>240))return '请检查每人的项目和预计时长。';
- if(S.orders.length>=limit[S.rank])return '当前等级最多提前预约 '+limit[S.rank]+' 笔。请先查看已有预约。';
+ if(!b||b.people.some(p=>!p.some(x=>x.id!==6)||span(p)>240))return '请检查每人的项目和预计时长。';
+ if(closed(b.shop,b.day))return '该店当天休息。';
+ if(S.outside)return;if(S.orders.length>=limit[S.rank])return '当前等级最多提前预约 '+limit[S.rank]+' 笔。请先查看已有预约。';
  let same=S.orders.filter(x=>x.day===b.day);
  if(same.some(x=>x.time<b.time+Math.max(...b.people.map(span))&&b.time<x.time+Math.max(...x.people.map(span))))return '该时段已有预约，集团其他门店也不能重复预约。';
- if(same.length>=(S.rank>=5?2:1))return '当前等级的同日预约数量已达上限。';
- if(b.people.length===2&&b.people[0].some(x=>x.w&&b.people[1].some(y=>y.w===x.w)))return '两位顾客选择了同一位技师。样例排班没有可用余位，请调整指名。';
+ if(S.rank>=5&&same.length>=2)return '黑、钻石会员同日最多两笔。';
+ if(b.requested[0]&&b.requested[0]===b.requested[1])return '样例排班没有这位技师的双人余位，请调整指名。'
 }
 function review(){
- let b=draft;head('核对预约',pad(webStep('03')+box(line('门店',shopName(b.shop))+line('到店时间',dateTime(b))+line('人数',b.people.length+' 人'))+b.people.map((p,i)=>box(title(i?'同行人':'代表人')+courseList(p)+totals(p)+(choice(p)?hint('符合组合优惠示例，到店结账可减 '+yen(choice(p))+'，网页金额暂不扣除。'):''))).join('')+box(line('项目起价合计',yen(sum(b.people.map(mins))*115))+line('指名费估算',yen(price(b)-sum(b.people.map(mins))*115-(weekend(b)?b.people.length*200:0)))+line('周末附加费',yen(weekend(b)?b.people.length*200:0))+line('网页预估金额',yen(price(b))))+hint('按标准起价与每人每位不同技师估算。最终金额以门店为准。关联会员的预约可在前一天 23:59 前在线取消，改约请提前电话联系。无通知爽约可能收取全额费用。')),btn('submit',S.outside?'下一步 · 样例卡':'确认模拟预约'))
+ let b=draft;head('核对预约',pad(webStep('03')+box(title(shopName(b.shop))+line('到店时间',dateTime(b))+line('人数',b.people.length+' 人'))+summary(b)+box(line('项目合计',yen(basePrice(b)))+line('指名费估算',yen(staffFee(b)))+line('特别附加费',yen(addFee(b)))+line('网页预估金额',yen(price(b))))+
+ hint('按公开门店价格、每位指名顾客 715 日元估算。结账以门店确认为准。')+btn('changeTime','改约与取消规则','link')+hint('无通知爽约将收取全额取消费。')),btn('submit',S.outside?'下一步 · 样例卡':'确认模拟预约'))
 }
 const barcode=n=>'<div class="center"><div class="code"><span>样例 · 不可扫描</span></div>'+n+'</div>',
 cards=[['单店卡 · 122 天',18450,0,'2027/02/08'],['单店卡 · 92 天',6800,2,'2027/01/09']],
@@ -109,7 +135,7 @@ membershipDetails=()=>[
  title('单店储值卡')+box(line('122 天 · 售价 ¥29,700','可用 ¥34,650')+line('92 天 · 售价 ¥19,800','可用 ¥23,100'))+hint('标准单店卡适用于发卡门店或官方商城，部分品牌的卡种不同。')+(S.login&&S.cards?btn('go:value:0','查看我的储值卡'):''),
  title('邮件杂志')+btn('subscribe',S.sub?'已订阅 · 取消订阅':'订阅邮件杂志')+title('门店通知')+hint('仅可选择已有到店记录的门店，可多选。')+([...new Set(S.history.map(b=>b.shop))].map(i=>btn('letter:'+i,shopName(i)+(S.letters.includes(i)?'　✓':''),'outline')).join('')||empty('暂无到店记录'))+hint('仅切换示例状态。'),
  title('幸福 55')+box('年满 55 岁可持年龄证明到店免费登记。每月 15 日课程减 550 日元。符合条件的工作日 12 点前开始服务可另得 3 分。')+hint('积分日、15 日及指定日期除外。转入后客户编号改变，积分和历史保留。'),
- ['可以出示条码截图吗？|不可以，请打开实时会员证。这里仅显示不可扫描的示意码。','如何取消预约？|关联会员的预约可在前一天 23:59 前在线取消。当天请联系门店。','可以改约吗？|请在前一天或更早致电门店。迟到可能缩时或取消。','为什么没有储值卡？|只有持有储值卡才会显示卡片。'].map(s=>{let [q,a]=s.split('|');return '<details class="box"><summary>'+q+'</summary><p>'+a+'</p></details>'}).join('')];
+ ['怎样告知力度和避开部位？|服务时向技师提出需要调整的力度和想避开的部位。尚未确认 App 有独立的预约偏好设置页。','组合课程可以分别指定技师吗？|实际担当可能随项目改变。官方明确双人可分别指定，未确认同一顾客可以分项目指定。','可以出示条码截图吗？|不可以，请打开实时会员证。这里仅显示不可扫描的示意码。','如何取消预约？|关联会员的预约可在前一天 23:59 前在线取消。当天请联系门店。','可以改约吗？|官网建议提前致电，常见问题另列取消后重约。当天变动请在预约时间前联系门店。','为什么没有储值卡？|只有持有储值卡才会显示卡片。'].map(s=>{let [q,a]=s.split('|');return '<details class="box"><summary>'+q+'</summary><p>'+a+'</p></details>'}).join('')];
 function member(){
  let t=themes[S.theme],bg=t==='relax'?'flower':t==='badan'?'badanbaru':t;
  if(!S.login)return head('会员证',pad(btn('signin','登录 / 注册新会员')+title('会员服务')+'<div class="grid">'+membership.map((t,i)=>btn(i===3?'signin':'go:info:'+i,t,'cream')).join('')+'</div>'),'',true);
@@ -126,40 +152,64 @@ mock=()=>hint('只使用预设示例，不提交资料或发送邮件。'),
 sampleEmail='demo@example.invalid',
 emailPair=()=>readField('邮箱',S.taken?'used@example.invalid':sampleEmail)+sel('verify','确认邮箱',[S.taken?'used@example.invalid':sampleEmail,'other@example.invalid']),
 memberFields=()=>sel('pw','密码样例',['Sample123','sample','12345678','Sample123!'])+sel('pw2','确认密码',['Sample123','Sample456','Sample123!'])+hint('8 至 64 位，包含半角大写字母、小写字母和数字。')+readField('姓 / 名','小林　花')+sel('kana','片假名',['コバヤシ　ハナ','こばやし　はな'])+emailPair()+sel('tel','联系电话样例',['00000000000','000-0000'])+sel('sex','性别',['女性','男性']);
+function lockMessage(){ask('账号已暂时锁定','连续输错密码 10 次会触发临时锁定。已登记邮箱可重设密码，未登记者需联系官方。','go:forgot','找回密码')}
+function surveyPage(){
+ let f=S.survey;
+ function field(id,label,choices){
+  let fixed=f[id]&&['birthY','birthM','gender'].includes(id);
+  return '<label>'+label+'<select id="'+id+'" '+(fixed?'disabled':'')+'><option value="">未选择</option>'+choices.map(v=>'<option '+(f[id]===String(v)?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'
+ }
+ head('调查问卷',pad(tag('预设样例 · 不发送')+field('pref','都道府县',['东京都','神奈川县','爱知县'])+field('gender','性别',['女性','男性'])+field('job','职业',['公司职员','学生','其他'])+split(field('birthY','出生年',[1980,1990,2000]),field('birthM','出生月',Array.from({length:12},(_,i)=>i+1)))+hint('性别和出生年月一旦登记，无法在 App 内更改。出生年、月需要一起填写。')+btn('surveySave','回答')+btn('back','跳过','outline')));
+ surveyState()
+}
+function surveyState(){
+ let y=!!$('birthY').value,m=!!$('birthM').value,ok=y===m&&(y||!!$('pref').value||!!$('gender').value||!!$('job').value);
+ view.querySelector('[data-a="surveySave"]').disabled=!ok;return ok
+}
 function draw(keep=false){
  let top=keep?view.scrollTop:0,i=ident,d=S.couponState;
  pop.hidden=true;
  switch(page){
  case 'home':home();break;
- case 'shops':head('门店搜索',pad(split('<input id="q" placeholder="门店、区域或车站" aria-label="搜索">',btn('go:filter','筛选'+(region||feature?' ●':''),'chip'))+tabs(['列表','地图','收藏'],shopMode,'mode')+'<div id="results">'+results()+'</div>'+hint('样例门店和示意地图，不读取设备定位。')),'',true);$('q').value=query;break;
- case 'filter':head('筛选门店',pad(title('都道府县')+['全部','东京都','神奈川县'].map((t,j)=>chip('region:'+j,t,j===region)).join(' ')+title('标签')+['全部','站内','商场'].map((t,j)=>chip('feature:'+j,t,j===feature)).join(' ')+btn('back','显示结果')+btn('clear','重置筛选','outline')));break;
+ case 'shops':head('门店搜索',pad(split('<input id="q" placeholder="门店、区域或车站" aria-label="搜索">',btn('go:filter','筛选'+(region||feature?' ●':''),'chip'))+tabs(['列表','地图','收藏'],shopMode,'mode')+'<div id="results">'+results()+'</div>'+hint('公开门店资料。定位与地图为示意。')),'',true);$('q').value=query;break;
+ case 'filter':head('筛选门店',pad(title('都道府县')+['全部','东京都','爱知县'].map((t,j)=>chip('region:'+j,t,j===region)).join(' ')+title('标签')+['全部','站内','商场'].map((t,j)=>chip('feature:'+j,t,j===feature)).join(' ')+btn('back','显示结果')+btn('clear','重置筛选','outline')));break;
  case 'store':store();break;
  case 'member':member();break;
- case 'catalog':head('服务与加购',pad(tag('官网项目 · 部分门店提供')+menu.map(([name,...ms])=>box(title(name)+ms.map(m=>line(m+' 分钟',yen(m*115)+' 起')).join(''))).join('')+box(title('可选服务')+line('身体护理延长 10 分钟','¥1,150')+line('普罗旺斯足浴 5 分钟','¥770')+hint('足浴可选马鞭草、洋甘菊或薰衣草。不含在组合优惠内。是否可在网页加购待核。'))+btn('search:0','查找门店')));break;
- case 'info':head(membership[i],pad(membershipDetails()[i]));break;
+ case 'catalog':head('服务与加购',pad(tag('三店公开报价 · 2026 年 12 月')+menu.map(([name,...ms],id)=>box(title(name)+ms.map(m=>line((m===70?'侧卧 ':'')+m+' 分钟',yen(fee({id,m})))).join('')+(id===5?hint('样本中仅八重洲店提供。'):id===0?hint('样本中荣森店不提供侧卧 70 分钟。'):''))).join('')+box(title('延长与换装')+hint('身体护理可从 10 分钟开始延长，足底和手部从 20 分钟开始，面部和头肩从 15 分钟开始。受空位限制。')+line('身体护理延长 10 分钟','¥1,150')+line('一次性换装 · 上下各','¥155')+line('可租借门店 · 上下各','¥210'))+btn('search:0','查找门店')));break;
+ 
+case 'info':head(membership[i],pad(membershipDetails()[i]));break;
  case 'skin':head('更换主题',pad('<div class="grid">'+themes.map((t,j)=>btn('skin:'+j,img(t+'_select','',t)+(j===S.theme?'✓ 已选':''),j===S.theme?'cream':'')).join('')+'</div>'));break;
  case 'value':{let [t,n,k,exp]=cards[i];head('储值卡',pad(slider('value',i,2,img('valuablecard','',t))+barcode('DEMO VC 0'+(i+1))+box(line('有效期',exp)+line('余额',yen(n))+line('购买门店',shopName(k))+line('种类',t)),'cream'));break}
  case 'web':web();break;
  case 'order':case 'history':detail(page==='history');break;
- case 'outsider':head('官网独立预约',pad(tag('非会员网页示例 · 非 App 入口')+title('新顾客预约')+box('非会员须本人到店。预约时登记信用卡，服务结束后按实际项目结算。无通知爽约可能收取全额费用。')+hint('使用样例门店与虚拟卡。双人预约要求代表人为会员。')+shops.map((s,j)=>row('outsideStore:'+j,shopName(j),s[2])).join('')));break;
+ case 'outsider':head('官网独立预约',pad(tag('非会员网页示例 · 非 App 入口')+title('新顾客预约')+box('非会员须本人到店。预约时登记信用卡，服务结束后按实际项目结算。无通知爽约将收取全额取消费。')+hint('使用门店公开报价与虚拟卡。双人预约要求代表人为会员。')+shops.map((s,j)=>row('outsideStore:'+j,shopName(j),s[2])).join('')));break;
  case 'hold':head('网页预约 · 信用卡',pad(tag('仅演示 · 不输入真实卡号')+title('登记样例信用卡')+box(line('卡片','DEMO · VISA')+line('付款方式','一次付清')+line('预计预授权',yen(price(draft))))+hint('预约时占用额度，不实际扣款。优惠在到店结算时计算。')+btn('hold','模拟预授权并预约')));break;
  case 'visit':case 'receipt':{let done=page==='receipt',base=price(draft),cut=choice(draft.people[0]);head(done?'模拟收据':'非会员到店结算',pad(tag('官网规则示例 · 无真实扣款')+title(done?'模拟结算完成':'模拟预约完成 · 暂未扣款')+box(line('时间',dateTime(draft))+line('门店',shopName(draft.shop))+courseList(draft.people[0]))+box(line('网页金额',yen(base))+line('到店组合优惠','− '+yen(cut))+line('示例结算金额',yen(base-cut)))+hint('到店更改或追加项目时由技师调整金额。服务后顾客核对，技师完成结算。')+(done?btn('visitor','返回游客首页'):btn('receipt','模拟服务结束并核对金额'))));break}
  case 'courses':courses();break;
  case 'slots':slots();break;
  case 'review':review();break;
  case 'success':head('预约完成',pad('<div class="center"><div class="big">✓</div><h2>已在本地模拟预约</h2></div>'+orderRow(S.orders[orderIndex],'go:order:'+orderIndex)+btn('go:web','查看我的预约')+btn('go:home','返回首页','outline')));break;
- case 'mypage':head('个人中心',pad(tag('网页模拟')+title('小林 花')+btn('search:0','查找门店并预约')+row('go:web','预约和到店记录',S.orders.length+' 笔预约')+row('go:member','会员证与储值卡',S.points+' pt · '+levels[S.rank]+'会员')+row('go:info:3','会员资料与邮件订阅')+row('go:info:1','等级服务')));break;
- case 'coupons':head('优惠券',pad(tabs(['全部','收藏'],couponMode,'couponTab')+(d==='error'?empty('优惠券读取失败')+btn('retry','重新加载'):d==='empty'?empty('暂无可用优惠券'):deals.map((c,j)=>couponMode&&!S.liked.includes(j)?'':ticket(j)).join('')||empty('还没有收藏优惠券'))),'',true);break;
+ case 'survey':surveyPage();break;
+ case 'contact':head('联系我们',pad(title('咨询页面')+hint('如遇应用问题，请准备以下信息。此处只预览，不发送。')+box(line('设备与系统','示例设备 · Android')+line('应用版本','2.4.0')+line('问题示例','无法显示预约记录'))+btn('go:info:5','查看常见问题','outline')));break;
+ case 'records':head('使用信息',pad(tag('个人中心 · 网页示意')+title('到店历史')+hint('个人中心可查 2012 年 6 月 25 日起的记录。App 预约页仅列最近三次。')+(S.history.map((b,j)=>orderRow(b,'go:history:'+j)).join('')||empty('暂无到店记录'))));break;
+ case 'status':head('预约信息',pad(title('网页预约')+(S.orders.map((b,j)=>orderRow(b,'go:order:'+j)).join('')||empty('暂无预约'))+hint('也可查看网页预约成功后的自动回复邮件。')+title('门店预约')+empty('暂无关联门店预约')+hint('到店预约时出示客户编号，可在这里查询。')+btn('inquiry','查不到预约','link')));break;
+ case 'profileMail':head('注册或更改邮箱',pad(tag('个人中心 · 网页示意')+readField('当前邮箱',S.profileEmail)+readField('新邮箱','new@example.invalid')+sel('mailConfirm','确认新邮箱',['new@example.invalid','other@example.invalid'])+mock()+btn('updateEmail','注册 / 更改')));break;
+ case 'linkMail':head('确认新邮箱',pad(title('模拟邮件已生成')+hint('打开邮件内的链接，邮箱变更才生效。')+btn('confirmEmail','打开模拟链接')));break;
+ case 'withdraw':head('退出集团会员',pad(tag('仅本地模拟')+title('请核对客户编号')+box('DEMO '+(S.fresh?'00000002':'00000001'))+hint('退会后未使用的积分失效，原编号不可恢复。此处只退出当前模拟账号。')+sel('why','退会理由示例',['请选择','不再使用','重复注册'])+btn('withdraw','模拟退会')));break;
+ case 'eligibility':head('等级优惠券',pad(title('1 月、4 月、7 月、10 月发放')+hint('面向符合资格的等级会员，有效期最长 3 个月。以 4 月发券为例，选择使用对应客户编号登录的日期。')+sel('when','登录日期示例',['3 月 25 日 23:59 前','3 月 26 日至 4 月 25 日 23:59','未在以上时间登录'])+btn('eligibility','查看发放时间')+hint('转为幸福 55 会员或迁移会员卡后会自动退出，请重新登录。')));break;
+ case 'mypage':head('个人中心',pad(tag('网页模拟')+title('小林 花')+btn('search:0','查找门店并预约')+row('go:status','预约信息',S.orders.length+' 笔网页预约')+row('go:records','使用信息','到店历史')+row('go:profileMail','顾客资料','注册 / 更改邮箱')+row('go:member','会员证与储值卡',S.points+' pt · '+levels[S.rank]+'会员')+row('go:info:3','会员资料与邮件订阅')+row('go:info:1','等级服务')+btn('go:withdraw','退出集团会员','link')));break;
+ case 'coupons':head('优惠券',pad(btn('go:eligibility','等级券何时发放？','link')+tabs(['全部','收藏'],couponMode,'couponTab')+(d==='error'?empty('优惠券读取失败')+btn('retry','重新加载'):d==='empty'?empty('暂无可用优惠券'):deals.map((c,j)=>couponMode&&!S.liked.includes(j)?'':ticket(j)).join('')||empty('还没有收藏优惠券'))),'',true);break;
  case 'deal':head('优惠券详情',pad(ticket(i,'preview')+line(deals[i][0],deals[i][3]+'使用')+hint('有效期至 2026/12/31 · 虚构示例，无兑换价值')+btn('like:'+i,S.liked.includes(i)?'♥ 取消收藏':'♡ 加入收藏','outline')+btn('redeem',S.used.includes(i)?'已使用':i?'查看商城券':'结账时出示','primary',S.used.includes(i))));break;
  case 'news':case 'push':{let a=page==='news';head(a?'公告':'推送历史',pad((!a&&S.gone?row('remove','已过期的优惠券通知','查看通知'):'')+(a?tabs(['全部公告','已收藏'],Number(S.clipOnly),'newsTab'):'')+((a?news:msgs).map(([t,v],j)=>a&&S.clipOnly&&!S.clips.includes(j)?'':row((a?'article:':'msg:')+j,((a?S.read:S.push).includes(j)?'':'● ')+t,v,'','news')).join('')||empty('没有已收藏的公告'))+hint('内容为演示样例。')));break}
  case 'article':case 'msg':{let a=page==='article',n=(a?news:msgs)[i];head(a?'公告详情':'推送详情',pad(tag('消息示例')+title(n[0])+(a?btn('clip',S.clips.includes(i)?'♥ 已收藏':'♡ 收藏公告','link'):'')+'<p>'+n.slice(1).join('</p><p>')+'</p>'+(!a?btn('go:'+['web','member','coupons'][i],'查看详情'):'') ));break}
  case 'stamps':head('集章卡',pad(empty('目前没有上架的集章卡')+btn('reload','重新加载','outline')));break;
+ case 'employee':head('技师专用应用',pad(title('公告')+empty('无员工公告样例')+title('推送通知')+empty('无员工通知样例')+btn('portal','技师门户')));break;
  case 'settings':head('其他',pad(settings.filter(([t,a])=>a==='external:5'?S.login&&S.staff:(S.login||!['sendCard','external:4','logout'].includes(a))).map(([t,a])=>row(a,t,'','','news')).join('')));break;
  case 'intro':head('应用特色',pad(btn('zoom:'+i,img('intro0'+(i+1),'',intro[i]),'zoom')+dots(3,i,'intro')+title(intro[i])+split(btn('go:home','跳过','outline'),btn(i<2?'intro:'+(i+1):'go:home',i<2?'下一页':'进入首页'))));break;
  case 'how':head('使用方法',pad(row('go:member','出示会员证','查看积分、卡片和等级')+row('go:shops','查找门店','从地图、列表和收藏进入预约')+row('go:web','Web 预约','再次预约或取消')+row('go:coupons','优惠券','在门店结账时出示')));break;
- case 'login':head('登录',pad('<div class="center">'+img('login_logo')+'</div>'+mock()+(S.supplement?tag('未登记邮箱的会员'):'')+sel('loginId','客户编号或已登记邮箱',[S.fresh?'00000002':'00000001',sampleEmail])+readField('密码','••••••••')+btn('login','会员登录')+btn('go:forgot','忘记密码','link')+row('old','已有实体卡，尚未登记会员资料')+title('首次使用')+btn('new','创建新会员资料','outline')+hint('新注册将发放新的客户编号。')));break;
+ case 'login':head('登录',pad('<div class="center">'+img('login_logo')+'</div>'+mock()+(S.supplement?tag('未登记邮箱的会员'):'')+sel('loginId','客户编号或已登记邮箱',[S.fresh?'00000002':'00000001',S.profileEmail])+sel('loginPw','密码样例',['正确密码 · ••••••••','错误密码 · ••••••••'])+btn('login','会员登录')+btn('go:forgot','忘记密码','link')+row('old','已有实体卡，尚未登记会员资料')+title('首次使用')+btn('new','创建新会员资料','outline')+hint('新注册将发放新的客户编号。')));break;
  case 'expired':head('会员卡已过期',pad(img('login_logo')+title('会员卡有效期')+box('最后到店或会员卡关联的电子礼品、官方商城消费满 24 个月后的月底到期。到期后积分失效，个人资料自动删除。')+btn('new','创建新的会员资料')));break;
- case 'forgot':head('重设密码',pad(mock()+readField('已登记邮箱',sampleEmail)+btn('recover','模拟重设密码')));break;
+ case 'forgot':head('重设密码',pad(mock()+readField('已登记邮箱',S.profileEmail)+btn('recover','模拟发送重置邮件')+btn('old','首次登录 · 登记实体卡','link')+btn('inquiry','未登记邮箱 · 联系客服','link')));break;
  case 'register':head('顾客资料',pad(mock()+memberFields()+btn('register',reg==='old'?'完成正式登记':'注册新会员')));break;
  case 'mail':head('邮箱登记',pad(mock()+(reg==='old'?readField('实体卡背面 8 位客户编号','00000001')+readField('邮箱',sampleEmail):emailPair())+hint('同一个邮箱只能关联一个账号。')+btn('mail','模拟发送确认邮件')));break;
  case 'sent':head('确认邮件',pad(title('已生成模拟邮件')+hint(reg!=='old'?'请在 24 小时内打开邮件链接以完成登记。':'打开首次登录链接，补充顾客资料。')+btn('verify','打开模拟链接')+btn('go:home','回到首页','outline')));break;
@@ -168,16 +218,20 @@ function draw(keep=false){
  }
  view.scrollTop=top;guide()
 }
-const refs=[['应用图解与注册','service/app'],['预约注意事项','caution_reserve'],['双人与非会员支付','news/info/6786/'],['课程与价格','brand/raffine/course/'],['非会员结算','service/kessai_service'],['会员中心','service/mypage'],['会员积分','service/mcpoint/'],['等级与预约上限','service/status/'],['储值卡','service/valuablecard/'],['幸福 55','service/happiness55/'],['账号邮箱','news/info/7377/'],['应用商店','https://play.google.com/store/apps/details?id=jp.co.bodywork&hl=ja'],['预约网站','https://raffinegroup-online.jp/']],
-steps=[['从附近门店出发','门店详情','store','点门店详情后进入 Web 预约，也可从地图、收藏或到店记录开始。'],['组合服务项目','身体 + 足底','courses','不同项目可以组合。再点已选时长可移除。示例选了身体 60 分钟和足底 20 分钟。'],['选择到店时间','预计 110 分钟','slots','80 分钟服务加项目间隔 10 分钟、接待与结账 20 分钟。'],['核对费用并预约','网页模拟','review','组合优惠在到店结账时生效，网页预估金额仍按原价计算。'],['查看预约与取消','会员预约','order','前一天 23:59 前可在线取消会员关联的预约。双人订单一起取消。'],['到店出示会员证','积分与储值卡','member','条码仅用于展示。点击储值卡可查看余额、有效期和购买门店。']],
-samples=[['双人预约','pair'],['240 分钟组合','long'],['会员证','member'],['历史再约','history'],['游客注册','guest'],['使用优惠券','coupons']],
-scenes=[['首次引导','intro'],['游客首页','visitor'],['登录 / 注册','guest'],['卡片过期','expired'],['登录锁定','locked'],['密码错误','wrong'],['未开启定位','off'],['附近无门店','none'],['地图搜索','map'],['收藏门店','favorites'],['预约列表','web'],['无预约与历史','empty'],['当天不可取消','today'],['双人一起取消','cancelPair'],['同行人已取消','partial'],['代表人已取消','partial2'],['达到预约上限','full'],['黑会员同日预约','black'],['无储值卡','nocard'],['主题切换','skin'],['储值卡详情','value'],['个人中心','mypage'],['积分到期','info'],['没有优惠券','noCoupon'],['优惠券加载失败','error'],['公告与收藏','news'],['推送历史','push'],['其他与设置','settings'],['带员工编号的菜单','staff'],['集章卡空态','stamps'],['登录后补录邮箱','supplement'],['邮箱已占用','mailTaken'],['取消失败','cancelFail'],['过期券通知','gone'],['课程与加购','catalog'],['非会员网页预约','outside']],
+const refs=[['密码重设','https://raffinegroup-online.jp/Login/PasswordReset'],['冬季限定','news/campaign/rfwinter2026/'],['会员条款','terms/'],['个人信息政策','policy/'],['技师指名','https://helpfeel.com/bodywork-faq/%E3%82%BB%E3%83%A9%E3%83%94%E3%82%B9%E3%83%88%E6%8C%87%E5%90%8D%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E7%9F%A5%E3%82%8A%E3%81%9F%E3%81%84-692fc288ff026a9370457ae9'],['预约笔数','https://helpfeel.com/bodywork-faq/%E6%9C%80%E5%A4%A7%E4%BD%95%E4%BB%B6%E3%81%BE%E3%81%A7%E4%BA%88%E7%B4%84%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F-6881d7a324804ae755843091'],['双人入口','https://helpfeel.com/bodywork-faq/%E4%B8%80%E5%BA%A6%E3%81%AB%E8%A4%87%E6%95%B0%E4%BA%BA%E3%81%AE%E4%BA%88%E7%B4%84%E3%81%AF%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F-67a9992dff4a3863dcca64c8'],['账号锁定与解锁','https://helpfeel.com/bodywork-faq/--67a9992d8efeef13d6d34639'],['退会入口与后果','https://helpfeel.com/bodywork-faq/%E9%80%80%E4%BC%9A%E5%87%A6%E7%90%86%E6%96%B9%E6%B3%95%E3%82%92%E6%95%99%E3%81%88%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84-68df826445f142f9aba43ba2'],['更改邮箱','https://helpfeel.com/bodywork-faq/%E3%83%A1%E3%83%BC%E3%83%AB%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AE%E7%99%BB%E9%8C%B2%E3%83%BB%E5%A4%89%E6%9B%B4%E6%96%B9%E6%B3%95-67a9992d8efeef13d6d3463f'],['最近三次到店','https://helpfeel.com/bodywork-faq/%E6%9D%A5%E5%BA%97%E5%B1%A5%E6%AD%B4%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%97%E3%81%9F%E3%81%84-6a62c02a562ad52c754c8625'],['收藏门店步骤','https://helpfeel.com/bodywork-faq/%E3%82%A2%E3%83%97%E3%83%AA%E3%81%A7%E3%81%8A%E6%B0%97%E3%81%AB%E5%85%A5%E3%82%8A%E5%BA%97%E8%88%97%E3%82%92%E7%99%BB%E9%8C%B2%E3%83%BB%E7%A2%BA%E8%AA%8D%E3%83%BB%E8%A7%A3%E9%99%A4%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95-6846a3d283c26e556b958fda'],['预约确认渠道','https://helpfeel.com/bodywork-faq/%E4%BA%88%E7%B4%84%E5%86%85%E5%AE%B9%E3%81%AE%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95-67a9992dff4a3863dcca64d2'],['改期与取消','https://helpfeel.com/bodywork-faq/%E4%BA%88%E7%B4%84%E3%81%AE%E3%82%AD%E3%83%A3%E3%83%B3%E3%82%BB%E3%83%AB%E3%83%BB%E6%97%A5%E6%99%82%E5%A4%89%E6%9B%B4-67a9992dff4a3863dcca64cb'],['等级券补发','https://helpfeel.com/bodywork-faq/%E3%82%A2%E3%83%97%E3%83%AA%E3%81%AB%E3%82%B9%E3%83%86%E3%82%A4%E3%82%BF%E3%82%B9%E3%82%AF%E3%83%BC%E3%83%9D%E3%83%B3%E3%81%8C%E9%85%8D%E4%BF%A1%E3%81%95%E3%82%8C%E3%81%AA%E3%81%84-67a9992e00c63463e037cbdf'],['年末特别费','https://helpfeel.com/bodywork-faq/--6ae2d058256cb2e41f925df1'],['力度与避开部位','https://helpfeel.com/bodywork-faq/%E6%96%BD%E8%A1%93%E3%81%AE%E5%8A%9B%E5%8A%A0%E6%B8%9B%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6-694b5213d4bcf6381b9cc1ed'],['延长服务','https://helpfeel.com/bodywork-faq/%E3%82%B3%E3%83%BC%E3%82%B9%E3%81%AE%E6%99%82%E9%96%93%E5%BB%B6%E9%95%B7%E3%81%AF%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F-686c7a060e7c39437e24cec7'],['组合优惠','https://helpfeel.com/bodywork-faq/%E3%83%81%E3%83%A7%E3%82%A4%E3%82%B9%E3%82%B3%E3%83%BC%E3%82%B9-67a9992de9acac78488e4b9b'],['收藏范围','https://helpfeel.com/bodywork-faq/%E3%82%A2%E3%83%97%E3%83%AA%E3%81%8A%E6%B0%97%E3%81%AB%E5%85%A5%E3%82%8A%E7%99%BB%E9%8C%B2%E3%81%A7%E3%81%A7%E3%81%8D%E3%82%8B%E3%81%93%E3%81%A8-684699195297e6ab69c34883'],['大手町金融城店','https://raffinegroup-online.jp/WebReserve/SelectCourse/1495'],['八重洲地下街店','https://raffinegroup-online.jp/WebReserve/SelectCourse/2868'],['荣森地下街店','https://raffinegroup-online.jp/WebReserve/SelectCourse/393'],['价格调整','news/info/7728/'],['新旧价目对照','static/data/newprice202610/raffine.pdf'],['东京门店价档','static/data/newprice202610/area06.pdf'],['东海门店价档','static/data/newprice202610/area10.pdf'],['应用图解与注册','service/app'],['预约注意事项','caution_reserve'],['双人与非会员支付','news/info/6786/'],['课程与价格','brand/raffine/course/'],['非会员结算','service/kessai_service'],['会员中心','service/mypage'],['会员积分','service/mcpoint/'],['等级与预约上限','service/status/'],['储值卡','service/valuablecard/'],['幸福 55','service/happiness55/'],['账号邮箱','news/info/7377/'],['应用商店','https://play.google.com/store/apps/details?id=jp.co.bodywork&hl=ja'],['预约网站','https://raffinegroup-online.jp/']],
+steps=[['从附近门店出发','门店详情','store','点门店详情后进入 Web 预约，也可从地图、收藏或到店记录开始。'],['组合服务项目','身体 + 足底','courses','同一位顾客可组合多个项目。门店可能分配不同技师。未证实能逐项指名。可点「按顾客指名」和「指名与实际担当」对照。'],['选择到店时间','预计 110 分钟','slots','80 分钟服务加项目间隔 10 分钟、接待与结账 20 分钟。'],['核对费用并预约','网页模拟','review','组合优惠在到店结账时生效，网页预估金额仍按原价计算。'],['查看预约与取消','会员预约','order','前一天 23:59 前可在线取消会员关联的预约。双人订单一起取消。'],['到店出示会员证','积分与储值卡','member','条码仅用于展示。点击储值卡可查看余额、有效期和购买门店。']],
+samples=[['单人组合','solo'],['按顾客指名','nominate'],['双人预约','pair'],['240 分钟组合','long'],['会员证','member'],['指名与实际担当','assigned'],['游客注册','guest'],['使用优惠券','coupons']],
+scenes=[['单人组合选课','solo'],['按顾客指名示例','nominate'],['历史中的不同担当','assigned'],['等级券发放时间','eligibility'],['服务端不允许取消','blocked'],['年末特别收费','holiday'],['查看全部到店记录','records'],['会员问卷','survey'],['联系与咨询','contact'],['修改邮箱','profileMail'],['模拟退会','withdraw'],['首次引导','intro'],['游客首页','visitor'],['登录 / 注册','guest'],['卡片过期','expired'],['登录锁定','locked'],['密码错误','wrong'],['未开启定位','off'],['附近无门店','none'],['地图搜索','map'],['收藏门店','favorites'],['预约列表','web'],['无预约与历史','empty'],['当天不可取消','today'],['双人一起取消','cancelPair'],['同行人已取消','partial'],['代表人已取消','partial2'],['达到预约上限','full'],['黑会员同日预约','black'],['无储值卡','nocard'],['主题切换','skin'],['储值卡详情','value'],['个人中心','mypage'],['积分到期','info'],['没有优惠券','noCoupon'],['优惠券加载失败','error'],['公告与收藏','news'],['推送历史','push'],['其他与设置','settings'],['带员工编号的菜单','staff'],['集章卡空态','stamps'],['登录后补录邮箱','supplement'],['邮箱已占用','mailTaken'],['取消失败','cancelFail'],['取消时认证失效','retryAuth'],['取消时断网','netFail'],['取消系统异常','systemFail'],['过期券通知','gone'],['课程与加购','catalog'],['非会员网页预约','outside']],
 evidence=[
- ['安装包确认','jp.co.bodywork 2.4.0（31）配置的五栏、登录提示、会员证与换肤、再约与取消分支。引导图取自包内资源。中文排版为重建。'],
- ['官网确认','预约间隔、人数、取消期限、积分与等级、注册顺序、部分课程起价及组合优惠。规则不等于具体网页布局。'],
- ['仅供演示','固定日期为 2026/12/14，门店、技师、排班、卡片、公告、优惠券与账户均为样例。网页选择次序、指名费合并、双人冲突和占用计算按示例呈现。'],
- ['尚未确定','登录后网页逐屏布局、营业日例外、重复课程、特定日费用、门店可售项目、服务器取消开关、错误重试及返回 App 的细节。'],
- ['保留入口','集章卡只演示空态。员工菜单要求员工编号。问卷、退会等只展示入口。未确认有独立按摩偏好页。没有移植其他应用的功能。']
+ ['一位顾客可能由不同技师服务','门店页明确提示组合项目可能换人。安装包逐项显示担当与指名状态，未提供逐项指定的下单逻辑。双人可以各自选技师。'],
+ ['指名与收费','个人指名 715 日元。单人多项目分别指名、费用叠加未确认。演示按每位顾客一次指名估算，名单与余位为样例。'],
+ ['官网与价表','三店使用 2026 年 10 月起第 3 档价格。80、90、100 分钟优惠按新价表，旧问答金额不适用。年末特别费按官方公告。'],
+ ['来自安装包','五栏、会员证、12 个主题、预约详情、取消开关、问卷和咨询分流。三张日文引导图来自应用资源。'],
+ ['预约与取消','网约可选两人，需会员代表。不同门店不得重复预约同一时段。实际空位及可否取消由服务端决定。'],
+ ['资料和运营','邮箱、退会与等级券按官方说明模拟。锁定时长、链接回跳、推送频次、问卷开放和员工系统内容待核。'],
+ ['力度与避开部位','官方建议直接告知技师，未确认设有独立偏好页。'],
+ ['仍待核对','登录态网页步骤、同类多选能否提交、孕期项目搭配、限定组合和足浴的间隔、指名分配、取消后台规则、活动与集章资格、系统权限和真实外观。'],
+ ['仅作示意','固定日期 2026/12/14。地图非地理比例，账户、历史、卡片、推送与券为模拟数据。只保留已知入口，不调用真实服务。']
 ];
 function guide(){
  let current=steps.findIndex(x=>x[2]===page),k=current<0?focusStep:current;
@@ -189,8 +243,13 @@ function guide(){
 }
 function scene(a){
  reset(!['intro','guest','visitor','expired','locked','wrong','outside'].includes(a));
- const pair=()=>visit(1,3,960,[[course(0,60,1)],[course(1,40,2),course(3,15)]]);
+ const pair=()=>visit(1,3,960,[[course(0,60,1)],[course(1,40,2),course(3,15,2)]]);
  switch(a){
+ case 'nominate':start(0,[[course(0,60,2),course(1,20)]]);return show('slots');
+ case 'solo':return start(0,[[course(0,60),course(1,20)]]);
+ case 'holiday':start(1,[[course(0,60)]]);draft.day=14;return show('slots');
+ case 'assigned':return show('history',0);
+ case 'blocked':S.orders[0].allow=false;return show('order');
  case 'pair':return start(1,pair().people);
  case 'long':return start(0,[[course(1,60),course(2,40),course(0,60),course(3,30)]]);
  case 'guest':return show('login');
@@ -204,11 +263,11 @@ function scene(a){
  case 'black':S.rank=5;start(0,[[course(1,40)]]);draft.day=2;return show('slots');
  case 'nocard':S.cards=false;return show('member');
  case 'noCoupon':case 'error':S.couponState=a==='error'?'error':'empty';return show('coupons');
- case 'locked':case 'wrong':show('login');return ask('登录失败',a==='wrong'?'客户编号或密码不匹配。':'登录失败次数达到上限，账号已锁定。');
+ case 'locked':case 'wrong':S.tries=a==='locked'?10:1;show('login');return a==='locked'?lockMessage():ask('登录失败','客户编号或密码不匹配。');
  case 'staff':S.staff=true;return show('settings');
  case 'supplement':S.login=false;S.supplement=true;return show('login');
  case 'mailTaken':S.login=false;reg='supplement';S.taken=true;return show('mail');
- case 'cancelFail':S.fail=true;return show('order');
+ case 'cancelFail':case 'retryAuth':case 'netFail':case 'systemFail':S.fail=a;return show('order');
  case 'gone':S.gone=true;return show('push');
  case 'outside':S.orders=[];S.history=[];S.outside=true;draft=visit(0,1,600,[[course(0,60),course(1,20)]]);who=0;return show('outsider');
  default:return show(a)
@@ -234,7 +293,7 @@ function act(action){
  case 'scene':window.scrollTo(0,0);return scene(v);
  case 'step':window.scrollTo(0,0);return step(n);
  case 'reset':reset();guideTab=0;window.scrollTo(0,0);return draw();
- case 'go':if(roots.includes(v)){S.outside=false;postLogin='home'}if(v==='order'&&page==='success')stack=[];return show(v,z||0);
+ case 'go':if(roots.includes(v)){S.outside=false;postLogin='home'}if(v==='order'&&page==='success'){show('web');return show('order',z||0)}return show(v,z||0);
  case 'back':return back();
  case 'close':return;
  case 'zoom':$('zoom').innerHTML=img('intro0'+(n+1),'zoom',intro[n])+btn('unzoom','关闭','link');return $('zoom').showModal();
@@ -242,28 +301,32 @@ function act(action){
  case 'intro':case 'value':ident=n;return draw();
  case 'near':case 'promo':case 'card':S[a]=n;break;
  case 'loc':S.location=n;break;
- case 'mode':shopMode=n;break;
+ case 'mode':shopMode=n;S.pin=-1;break;
  case 'search':case 'clear':query='';feature=region=0;shopMode=n||0;return show('shops');
  case 'region':region=n;break;
  case 'feature':feature=n;break;
+ case 'pin':S.pin=n;break;
+ case 'nomination':return ask('指名与实际担当','可以指名技师，指名费 715 日元。双人预约可以分别指定。组合服务可能换技师，能否逐项指定及怎样叠加收费尚待确认。仅要求女性技师一般通过电话或门店办理，费用 330 日元，个别门店另有说明。');
+ case 'webRules':return ask('预约须知','3 人以上或网页未列出的项目请致电门店。组合课程可能由不同技师服务。加时视门店空位而定。迟到请提前致电，可能缩短或取消服务。无通知爽约将收取全额取消费。'+(draft.shop===2?'荣森地下街店注明，可在需求栏填写女性技师请求，费用 330 日元。':''));
+ case 'changeTime':return ask('改期与取消','官网注意事项建议最晚在前一天致电改约，常见问题另列取消后重新预约。会员关联订单通常可在前一天 23:59 前在线取消。当天请在预约时间前致电。只取消一人须联系店铺。');
  case 'fav':toggle(S.fav,n);break;
  case 'route':return ask('路线示意',shops[n][2]+' → '+shopName(n)+'。此处不调用系统地图。');
  case 'call':return ask('联系门店','改约请在前一天或更早致电。当天取消或仅取消一人，请联系门店。此处不拨打电话。');
  case 'start':return start(n);
  case 'again':{let b=S.history[ident];start(b.shop,[b.people[0].map(x=>course(x.id,x.m))]);return ask('重新选择技师','已带入同店可预约项目，上一次的技师指名不保留。')}
  case 'visitor':reset(false);return draw();
- case 'outsideStore':draft.shop=n;return show('courses');
+ case 'outsideStore':draft=visit(n,1,600,[[course(0,60),course(1,20)]]);who=0;return show('courses');
  case 'hold':stack=[];return show('visit',0,true);
  case 'receipt':return show('receipt',0,true);
  case 'party':if(S.outside&&n===2)return ask('需要会员代表','双人预约需由会员代表办理。');if(n===3)return ask('请电话预约','三人及以上请直接联系门店。');
- if(n===2&&!draft.people[1])draft.people.push([]);if(n===1){draft.people.length=1;who=0}break;
+ if(n===2&&!draft.people[1]){draft.people.push([]);draft.requested.push(0)}if(n===1){draft.people.length=1;draft.requested.length=1;who=0}break;
  case 'person':who=n;break;
- case 'pick':{let idx=p.findIndex(x=>x.id===n),copy=p.slice();
- if(idx===-1)copy.push(course(n,m));else if(p[idx].m===m)copy.splice(idx,1);else copy[idx]=course(n,m,p[idx].w);
+ case 'pick':{let idx=p.findIndex(x=>x.id===n&&x.m===m),copy=p.slice();
+ if(idx===-1)copy.push(course(n,m));else copy.splice(idx,1);
  if(span(copy)>240)return ask('超过 240 分钟','本次服务 '+mins(copy)+' 分钟，加上间隔后预计占用 '+span(copy)+' 分钟。请缩短时长或联系门店。');
  draft.people[who]=copy;break}
- case 'next':if(!p.length)return ask('请选择服务项目','每位顾客至少选择一项。');
- if(draft.people.length===2&&(!who||!draft.people[0].length)){who=1-who;return draw()}
+ case 'next':if(!p.some(x=>x.id!==6))return ask('请选择服务项目',p.length?'足浴属于选配。本演示需搭配主项目，能否单独预约待核。':'每位顾客至少选择一项。');
+ if(draft.people.length===2&&(!who||!draft.people[0].some(x=>x.id!==6))){who=1-who;return draw()}
  draft.time=draft.day?600:870;return show('slots');
  case 'day':draft.day=n;draft.allow=n>0;draft.time=n?600:870;break;
  case 'time':draft.time=n;break;
@@ -271,8 +334,17 @@ function act(action){
  if(a==='review')return show('review');if(S.outside)return show('hold');
  S.orders.push(draft);S.orders.sort((x,y)=>x.day-y.day||x.time-y.time);orderIndex=S.orders.indexOf(draft);draft=null;show('web');return show('success')}
  case 'cancel':{let b=S.orders[ident];if(!b.allow)return act('call');return ask('确认取消预约？',b.people.length>1?'两人的预约将一并取消。如果只取消一人，请联系门店。':'确定后立即取消本次预约。','cancelled','确认取消')}
- case 'cancelled':if(S.fail){S.fail=false;return ask('取消失败','本次预约仍保留。可重试或联系门店。','cancel','重试')}S.orders.splice(ident,1);show('web');return ask('已取消','本地模拟预约已移除。');
- case 'skin':S.theme=n;return back();
+ case 'cancelled':{
+  let issue=S.fail;S.fail=false;
+  if(issue==='netFail')return ask('网络错误','请检查网络连接。模拟预约仍保留。');
+  if(issue==='systemFail')return ask('系统错误','请稍后重试。模拟预约仍保留。');
+  if(issue==='cancelFail')return ask('取消失败','模拟预约仍保留。');
+  S.orders.splice(ident,1);
+  if(stack.length&&['web','home','status'].includes(stack.at(-1)[0]))back();else show('web');
+  if(issue==='retryAuth')return ask('已取消 · 流程示意','模拟认证失效后，App 重新登录并重试了一次取消。此处没有连接真实账号。');
+  return
+ }
+case 'skin':S.theme=n;return back();
  case 'stamp':return show('stamps');
  case 'reload':draw();return ask('已重新加载','当前示例没有上架集章卡。');
  case 'clip':toggle(S.clips,ident);break;
@@ -289,15 +361,28 @@ function act(action){
  case 'used':S.used.push(ident);break;
  case 'msg':case 'article':{let r=a==='msg'?S.push:S.read;if(!r.includes(n))r.push(n);return show(a,n)}
  case 'sendCard':return ask('邮件预览','会员编号 DEMO 0000 000'+(S.fresh?'2':'1')+'。不打开邮件应用，不发送消息。');
- case 'external':return ask(settings.find(x=>x[1]===action)[0],['问卷是否开放取决于当前活动。','应用可转至咨询页面，本演示不收集联系方式。','条款由官方页面提供，不在此模拟同意。','本演示不保存个人资料。官方隐私政策以官方页面为准。','确认存在退会入口。后续表单和处理规则待核，不执行退会。','只确认技师专用入口，不进入员工系统。','安装包集成开源许可列表，此处不复制第三方清单。'][n]);
+ case 'external':if(n===2||n===3){let target=n===2?'terms':'policy';return ask(n===2?'会员卡使用条款':'个人信息保护政策','应用将在浏览器中打开官方页面。<br><a href="https://www.bodywork.co.jp/'+target+'/" target="_blank" rel="noopener noreferrer">查看日文原文 ↗</a>')}
+ if(n===0)return show('survey');if(n===4)return show('withdraw');if(n===1){ask('联系我们','请选择要查看的内容。','go:contact','前往咨询','关闭');pop.querySelector('p').insertAdjacentHTML('afterend',btn('go:info:5','查看常见问题','link'));return}
+ if(n===5)return show('employee');return ask('开源许可','原应用提供开源库许可清单。演示不复制第三方库与许可列表。');
+ case 'portal':return ask('技师门户','此处为外部员工入口，演示不连接员工系统。');
  case 'logout':return ask('退出登录？','退出后回到游客首页。','out','退出');
  case 'out':S.login=false;S.staff=false;postLogin='home';return show('home');
  case 'signin':return show('login');
- case 'login':if(S.supplement){reg='supplement';return show('mail')}S.login=true;S.outside=false;{let to=postLogin;postLogin='home';show('home');if(to.startsWith('start:'))return act(to);return show(to)}
+ case 'login':if(S.withdrawn)return ask('此示例账号已退会','请重新创建会员资料或重置演示。','new','新建会员');if(S.tries>=10)return lockMessage();
+ if($('loginPw').selectedIndex){S.tries++;return S.tries>=10?lockMessage():ask('登录失败','客户编号或密码不匹配。')}
+ S.tries=0;if(S.supplement){reg='supplement';return show('mail')}S.login=true;S.outside=false;{let to=postLogin;postLogin='home';show('home');if(to.startsWith('start:'))return act(to);return show(to)}
  case 'old':S.supplement=false;reg='old';return show('mail');
  case 'new':S.taken=false;S.supplement=false;return ask('确认创建新编号？','新编号不会继承原来的积分和储值卡。已有卡请返回并选择实体卡登记。','create','创建新号');
  case 'create':reg='new';return show('register');
- case 'recover':return ask('重设密码','已登记邮箱可接收密码重置链接。本演示不发邮件。');
+ case 'recover':return ask('重设密码','打开已登记邮箱内的重设链接。未登记邮箱时，请通过咨询表单联系官方。','recovered','模拟重设');
+ case 'recovered':S.tries=0;show('home');return show('login');
+ case 'updateEmail':if($('mailConfirm').selectedIndex)return ask('请检查邮箱','两次邮箱不一致。');return show('linkMail');
+ case 'confirmEmail':S.profileEmail='new@example.invalid';show('member');show('mypage');return ask('邮箱已更改','新邮箱已在本次演示生效。');
+ case 'withdraw':if(!$('why').selectedIndex)return ask('请选择退会理由','请选择一个预设选项。');return ask('确认模拟退会？','仅影响本次演示，不会发出请求。','withdrawn','确认退会');
+ case 'withdrawn':reset(false);S.withdrawn=true;S.orders=[];S.history=[];S.fav=[];S.cards=false;S.points=0;S.rank=0;draw();return ask('模拟退会完成','已返回游客首页。重置可恢复演示账号。');
+ case 'eligibility':return ask('4 月等级券',['4 月正式配发日发放。','4 月末补发。','不在已公布的这两批发放范围内。'][$('when').selectedIndex]);
+ case 'inquiry':return ask('联系我们','可先查常见问题，也可以查看咨询页面。','go:contact','前往咨询','关闭');
+ case 'surveySave':if(!surveyState())return;S.survey=Object.fromEntries(['pref','gender','job','birthY','birthM'].map(id=>[id,$(id).value]));back();return ask('已在本地记录','已填报的性别和出生年月在本次演示中不可更改。');
  case 'register':if(!/^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])[!-~]{8,64}$/.test($('pw').value))return ask('密码格式有误','密码至少 8 位，需包含大小写字母和数字。');
  if($('pw').value!==$('pw2').value)return ask('请检查密码','两次密码不一致。');
  if(!/^[゠-ヿ]{1,8}　[゠-ヿ]{1,8}$/.test($('kana').value))return ask('请检查读音','姓与名请分别使用不超过 8 个全角片假名。');if(!/^[0-9]{1,20}$/.test($('tel').value))return ask('电话格式有误','请使用半角数字，最多 20 位。');
@@ -306,14 +391,17 @@ function act(action){
  case 'mail':if(S.taken){return ask('邮箱已占用','此邮箱已关联其他账号。','changeMail','换用示例邮箱')}if($('verify')&&$('verify').value!==sampleEmail)return ask('请检查邮箱','两次邮箱不一致。');return show('sent');
  case 'changeMail':S.taken=false;break;
  case 'verify':if(reg==='old')return show('register');if(reg==='supplement'){S.supplement=false;S.login=true;return show('home')}
- Object.assign(S,{fresh:true,cards:false,rank:0,points:0,history:[],orders:[],letters:[],sub:false,fav:[]});return show('registered');
+ Object.assign(S,{withdrawn:false,fresh:true,cards:false,rank:0,points:0,history:[],orders:[],letters:[],sub:false,fav:[]});return show('registered');
  default:throw Error('未定义的操作 '+action)
  }
  draw(true)
 }
 document.addEventListener('click',e=>{let b=e.target.closest('[data-a]');if(b&&!b.disabled)act(b.dataset.a)});
 document.addEventListener('input',e=>{if(e.target.id==='q'){query=e.target.value;$('results').innerHTML=results()}});
-document.addEventListener('change',e=>{let id=e.target.dataset.staff;if(id!==undefined){draft.people[who].find(x=>x.id===Number(id)).w=Number(e.target.value);draw(true)}});
+document.addEventListener('change',e=>{
+ if(e.target.hasAttribute('data-nominee')){draft.requested[Number(e.target.dataset.nominee)]=Number(e.target.value);draw(true)}
+ if(page==='survey')surveyState()
+});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden)pop.hidden=true});
 let gesture;
 view.addEventListener('touchstart',e=>{let t=e.touches[0];gesture=[t.clientX,t.clientY,e.target.closest('[data-slide]'),view.scrollTop]},{passive:true});
