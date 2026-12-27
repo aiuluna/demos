@@ -38,7 +38,7 @@ assignedList=(p,old)=>p.map(x=>line(desc(x),x.w?tag('指名')+' '+staff[x.w]:old
 totals=p=>line('项目 '+mins(p)+' 分　间隔 '+Math.max(0,span(p)-mins(p))+' 分','预计 '+span(p)+' 分'),
 orderRow=(b,a)=>row(a,dateTime(b),shopName(b.shop)+' · '+b.people.length+' 人'+(b.partial?' · 部分取消':'')),
 membership=['会员积分','等级服务','储值卡说明','邮件订阅','幸福 55','常见问题'];
-let S,page,stack,ident,tab,guideTab=0,draft,who,postLogin,shopMode,region,feature,query,couponMode,reg,focusStep,orderIndex;
+let S,page,stack,ident,tab,guideTab=0,draft,who,postLogin,shopMode,region,feature,query,couponMode,reg,focusStep;
 function reset(login=true){
  S={profileEmail:'demo@example.invalid',pin:-1,tries:0,survey:{},login,rank:2,theme:0,location:1,near:0,promo:0,card:0,cards:true,points:85,orders:[visit(0,2,870,[[course(0,60,1)]])],history:[...hist],fav:[0],liked:[],used:[],clips:[],clipOnly:false,read:[],push:[],sub:false,letters:[],fresh:false,couponState:'ok'};
  stack=[];page='home';ident=tab=shopMode=region=feature=couponMode=focusStep=0;shopMode=1;query='';draft=null;postLogin='home';reg='';pop.hidden=true;
@@ -115,13 +115,33 @@ function slots(){
 }
 function checkBooking(){
  let b=draft;
- if(!b||b.people.some(p=>!p.some(x=>x.id!==6)||span(p)>240))return '请检查每人的项目和预计时长。';
+ if(!b)return '当前没有待确认的预约，请返回预约列表。';
+ for(const [i,p] of b.people.entries()){
+  const person=b.people.length===1?'本次预约':i?'同行人':'代表人';
+  if(!p.some(x=>x.id!==6))return person+'需选择至少一个服务项目。';
+  if(span(p)>240)return person+'预计占用 '+span(p)+' 分钟，超过 240 分钟。请返回调整项目。';
+ }
  if(closed(b.shop,b.day))return '该店当天休息。';
  if(S.outside)return;if(S.orders.length>=limit[S.rank])return '当前等级最多提前预约 '+limit[S.rank]+' 笔。请先查看已有预约。';
  let same=S.orders.filter(x=>x.day===b.day);
  if(same.some(x=>x.time<b.time+Math.max(...b.people.map(span))&&b.time<x.time+Math.max(...x.people.map(span))))return '该时段已有预约，集团其他门店也不能重复预约。';
  if(S.rank>=5&&same.length>=2)return '黑、钻石会员同日最多两笔。';
  if(b.requested[0]&&b.requested[0]===b.requested[1])return '样例排班没有这位技师的双人余位，请调整指名。'
+}
+function submitBooking(){
+ // 完成页直接使用这笔订单。预约列表仅在返回时绘制。
+ const before=S.orders,orders=[...before,draft].sort((x,y)=>x.day-y.day||x.time-y.time);
+ const previous={page,ident,tab,stack};
+ S.orders=orders;
+ tab=roots.indexOf('web');stack=[['web',0,0]];
+ page='success';ident=orders.indexOf(draft);
+ try{draw()}catch(error){
+  S.orders=before;
+  ({page,ident,tab,stack}=previous);
+  console.error('预约完成页绘制失败，已撤回本次模拟提交',error);
+  draw();return ask('未完成模拟预约','本次没有新增预约。已保留所选内容，请重试。');
+ }
+ draft=null;
 }
 function review(){
  let b=draft;head('核对预约',pad(webStep('03')+box(title(shopName(b.shop))+line('到店时间',dateTime(b))+line('人数',b.people.length+' 人'))+summary(b)+box(line('项目合计',yen(basePrice(b)))+line('指名费估算',yen(staffFee(b)))+line('特别附加费',yen(addFee(b)))+line('网页预估金额',yen(price(b))))+
@@ -188,7 +208,7 @@ case 'info':head(membership[i],pad(membershipDetails()[i]));break;
  case 'courses':courses();break;
  case 'slots':slots();break;
  case 'review':review();break;
- case 'success':head('预约完成',pad('<div class="center"><div class="big">✓</div><h2>已在本地模拟预约</h2></div>'+orderRow(S.orders[orderIndex],'go:order:'+orderIndex)+btn('go:web','查看我的预约')+btn('go:home','返回首页','outline')));break;
+ case 'success':head('预约完成',pad('<div class="center"><div class="big">✓</div><h2>已在本地模拟预约</h2></div>'+orderRow(S.orders[i],'go:order:'+i)+btn('go:web','查看我的预约')+btn('go:home','返回首页','outline')));break;
  case 'survey':surveyPage();break;
  case 'contact':head('联系我们',pad(title('咨询页面')+hint('如遇应用问题，请准备以下信息。此处只预览，不发送。')+box(line('设备与系统','示例设备 · Android')+line('应用版本','2.4.0')+line('问题示例','无法显示预约记录'))+btn('go:info:5','查看常见问题','outline')));break;
  case 'records':head('使用信息',pad(tag('个人中心 · 网页示意')+title('到店历史')+hint('个人中心可查 2012 年 6 月 25 日起的记录。App 预约页仅列最近三次。')+(S.history.map((b,j)=>orderRow(b,'go:history:'+j)).join('')||empty('暂无到店记录'))));break;
@@ -293,7 +313,7 @@ function act(action){
  case 'scene':window.scrollTo(0,0);return scene(v);
  case 'step':window.scrollTo(0,0);return step(n);
  case 'reset':reset();guideTab=0;window.scrollTo(0,0);return draw();
- case 'go':if(roots.includes(v)){S.outside=false;postLogin='home'}if(v==='order'&&page==='success'){show('web');return show('order',z||0)}return show(v,z||0);
+ case 'go':if(roots.includes(v)){S.outside=false;postLogin='home'}if(v==='order'&&page==='success'){page='order';ident=Number(z);return draw()}return show(v,z||0);
  case 'back':return back();
  case 'close':return;
  case 'zoom':$('zoom').innerHTML=img('intro0'+(n+1),'zoom',intro[n])+btn('unzoom','关闭','link');return $('zoom').showModal();
@@ -330,9 +350,12 @@ function act(action){
  draft.time=draft.day?600:870;return show('slots');
  case 'day':draft.day=n;draft.allow=n>0;draft.time=n?600:870;break;
  case 'time':draft.time=n;break;
- case 'review':case 'submit':{let err=checkBooking();if(err)return ask('暂时无法预约',err);
+ case 'review':case 'submit':{
+ if(page!==(a==='submit'?'review':'slots'))return;
+ if(!draft)return show('web');
+ let err=checkBooking();if(err)return ask('暂时无法预约',err);
  if(a==='review')return show('review');if(S.outside)return show('hold');
- S.orders.push(draft);S.orders.sort((x,y)=>x.day-y.day||x.time-y.time);orderIndex=S.orders.indexOf(draft);draft=null;show('web');return show('success')}
+ return submitBooking()}
  case 'cancel':{let b=S.orders[ident];if(!b.allow)return act('call');return ask('确认取消预约？',b.people.length>1?'两人的预约将一并取消。如果只取消一人，请联系门店。':'确定后立即取消本次预约。','cancelled','确认取消')}
  case 'cancelled':{
   let issue=S.fail;S.fail=false;
