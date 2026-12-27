@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>隅间 预约与定价决策表</title>
+<style>
+:root{--ink:#153d35;--jade:#116652;--rule:#d3dfd6;--green:#edf6ef;--muted:#516961;--song:"Songti SC","STSong","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}body{margin:0;background:#f8f8f3;color:var(--ink);font:16px/1.55 "PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+.shell{width:min(1060px,92%);margin:auto}.top,.brand,.print,.bottom{display:flex;align-items:center}.top,.bottom{justify-content:space-between}.top{height:66px}.brand{font:700 23px var(--song);letter-spacing:.1em}.brand span{font:14px "PingFang SC",sans-serif;letter-spacing:.04em;border-left:1px solid #bfcec3;padding-left:14px;margin-left:14px;color:var(--muted)}.print{font-size:14px;font-family:inherit;gap:8px;color:var(--ink);border:1px solid #adc2b6;border-radius:6px;background:transparent;padding:7px 13px;cursor:pointer}.print:hover{background:var(--green)}
+.hero{background:#123f38;color:#fffdf3;border-radius:13px;padding:23px 30px;position:relative;isolation:isolate;overflow:hidden}.hero svg{position:absolute;right:0;top:-6%;height:114%;z-index:-1}h1{font:700 clamp(29px,3vw,38px)/1.34 var(--song);margin:0 0 6px}p{margin:0}.hero p{color:#dfebe4}.hero b{color:#ffdb9c}
+.board{margin-top:19px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:white}table{border-collapse:collapse;text-align:left;width:100%;table-layout:fixed}th,td{padding:12px 19px;vertical-align:middle}th{font-weight:600}th+th,th+td,td+td{border-left:1px solid var(--rule)}tr+tr,tbody{border-top:1px solid var(--rule)}thead th{background:#e3ece5;font-size:17px}thead th:last-child{background:#165343;color:white}thead small{font-size:12px;font-weight:400;display:inline-block;margin-left:6px}tbody th{font-size:15px;letter-spacing:.025em}td{color:#354b44}td:last-child{background:var(--green);color:var(--ink)}.num{font:600 22px Georgia,serif;color:var(--jade)}.fine{color:var(--muted);font-size:13px;margin:9px 2px 0}
+.decision{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:21px;margin:20px 0 16px;padding:14px 20px;background:#f5ede0;border-left:3px solid #b5813b}.decision h2{font:700 21px var(--song);color:#794716;margin:0}.decision p{font-size:15px}.decision b{color:#804819}
+details{border-top:1px solid var(--rule)}summary{display:flex;align-items:center;justify-content:space-between;gap:6px;cursor:pointer;list-style:none;font-weight:600;padding:13px 2px;font-size:15px}summary::-webkit-details-marker{display:none}summary:after{content:"＋";color:var(--jade);font-size:19px}details[open] summary:after{content:"－"}details p{font-size:14px;line-height:1.7;color:var(--muted);padding:0 2px 15px}main{padding-bottom:24px}
+@media(max-width:870px){th,td{padding:10px 12px}.hero svg{opacity:.46}.hero p{max-width:83%}body{font-size:15px}}
+@media(max-width:650px){.brand{font-size:20px}.brand span{font-size:12px;padding-left:9px;margin-left:8px;letter-spacing:0}.top{height:57px}.print{font-size:11px;padding:5px 7px;gap:4px}.print svg{width:13px}.hero{padding:17px 15px}.hero svg{opacity:.23;right:-66px}.hero p{font-size:14px;max-width:none}h1{font-size:clamp(20px,5.6vw,27px)}.board{margin-top:14px}body{font-size:14px}table,tbody{display:block}tr{display:grid;grid-template-columns:1fr 1fr}thead{display:block}thead th:first-child{display:none}th,td{padding:9px 10px}thead th{font-size:14px}thead small{display:block;font-size:11px;margin:0}thead th:nth-child(2){border-left:0}tbody th{grid-column:1 / 3;font-size:13px;background:#f4f5ef;padding:5px 10px;color:#53675b}tbody td:nth-child(2){border-left:0}.num{font-size:18px}.fine{font-size:12px}.decision{display:block;margin:14px 0;padding:12px 14px}.decision h2{font-size:18px;margin-bottom:5px}.decision p,summary{font-size:14px}}
+@page{size:A4;margin:14mm}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}.print{display:none}body{background:white;font-size:10.5pt}.shell{width:100%}.top{height:48px}.hero{padding:17px 20px}.hero h1{font-size:21pt}.hero p{max-width:82%}.hero svg{opacity:.7}td,th{padding:11px 12px}thead th{font-size:11pt}thead small{font-size:8pt}tbody th,.decision p{font-size:10pt}.fine,details p{font-size:9.5pt}.num{font-size:14pt}.decision h2{font-size:13pt}.decision{margin:14px 0;gap:14px}summary{font-size:11pt}summary:after{display:none}details::details-content{content-visibility:visible;display:block}details:not([open])>p{display:block}}
+.hero{padding:18px 26px}.hero h1{font-size:clamp(22px,3vw,34px);margin:0}
+section h2{font:700 24px/1.4 var(--song);margin:23px 0 10px;display:flex;align-items:baseline;gap:12px}section h2 span{font:italic 21px Georgia,serif;color:#996128}.board{margin-top:0}td,th{padding:10px 16px}.decision{margin:12px 0 0;padding:10px 16px;gap:14px}.decision h3{margin:0;color:#804819;font-size:15px}
+.vouchers thead th{background:#165343;color:white}.vouchers thead th+th{border-color:#407666}.vouchers tbody td{background:transparent}.vouchers tbody tr:last-child{background:var(--green)}.vouchers tbody tr:last-child th{color:var(--jade);box-shadow:inset 4px 0 var(--jade)}.vouchers small{display:block;font-size:13px;letter-spacing:0;font-weight:400}
+@media(max-width:650px){section h2{font-size:19px;gap:7px;margin:18px 0 8px}section h2 span{font-size:17px}.hero{padding:16px 12px}.hero h1{font-size:clamp(18px,5.4vw,23px)}td,th{padding:8px 10px}tbody th{padding:6px 10px}.vouchers small{display:inline;margin-left:8px;font-size:12px}.vouchers tbody tr:last-child th{background:#dceee1}.decision{padding:10px 12px}.decision h3{margin-bottom:3px}}
+@media print{.hero{padding:12px 18px}.hero h1{font-size:19pt}.top{height:39px}section h2{font-size:14pt;margin:15px 0 7px}section h2 span{font-size:12pt}th,td{padding:7px 10px}body,tbody th,.decision p,.decision h3{font-size:10pt}.num{font-size:12pt}.fine,.vouchers small{font-size:9pt}.decision{margin:8px 0 0;padding:8px 12px}.fine{margin-top:6px}section{break-inside:avoid}}
+
+html{scroll-padding-top:76px}header{position:sticky;top:0;z-index:2;background:#f8f8f3f7;border-bottom:1px solid #dde5dc}
+.top{height:59px}nav{display:flex;gap:25px}nav a{font-size:14px;color:#19574b;text-decoration:none;border-bottom:2px solid transparent;padding:16px 0 13px}nav a:hover,nav a.active{border-color:var(--jade);font-weight:600}
+.hero{margin-top:16px;padding:17px 26px}.hero h1{font-size:28px}.hero p{font-size:15px;margin-top:4px}
+section h2{margin:22px 0 6px;font-size:26px}section h2 span{font-size:23px}
+.lead{color:var(--muted);margin:0 0 13px}.lead b,.check b,.story b{color:#086353}
+h3.sub{font-size:18px;margin:18px 0 9px}.board td,.board th{padding:10px 16px}.num{font-size:20px}
+.case{border-left:3px solid #176653;background:#e9f2e9;margin:14px 0 17px;padding:13px 18px}
+.case strong{display:block;font-size:17px;margin-bottom:4px}.case p{font-size:15px;color:#334e44}
+.story{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);border-radius:9px;background:#fff;overflow:hidden}
+.story>div{padding:13px 17px;font-size:15px}.story>div+div{border-left:1px solid var(--rule)}.story b{display:block;margin-bottom:4px;font-size:16px}
+.check{font-size:14px;color:var(--muted);margin:10px 2px}.fine{margin-top:9px}.decision{margin-top:13px}
+#grade,#channel{border-top:1px solid #b8cbbf;margin-top:29px;padding-top:3px}.risk thead th{background:#e4ebe6;color:var(--ink)}.risk tbody td:last-child{background:#f2f7f2}.risk tbody th{color:#754526}.risk td{font-size:15px}.risk thead th:last-child{background:#dbeade;color:var(--jade)}
+.sheet{display:none}
+@media(max-width:870px){.brand span{display:none}.top{height:55px}.story>div,.board td,.board th{padding:10px 12px}.hero svg{opacity:.35}.hero p{max-width:95%}}
+@media(max-width:650px){
+html{scroll-padding-top:57px}.brand{font-size:18px}.top{height:48px}nav{gap:14px}nav a{font-size:13px;padding:12px 0 9px}.print{font-size:0;gap:2px;padding:5px}.print:after{content:"打印";font-size:12px}.hero{padding:13px 14px;margin-top:11px}.hero p{font-size:13px;max-width:100%}.hero h1{font-size:21px}.hero svg{opacity:.18}
+section h2{font-size:19px;gap:8px;margin:18px 0 6px}section h2 span{font-size:17px}.lead{font-size:14px;margin-bottom:10px}h3.sub{font-size:16px;margin-top:16px}
+.case{padding:10px 12px;margin:12px 0}.case strong{font-size:15px}.case p,.story>div,.risk td{font-size:14px}.story{display:block}.story>div+div{border-left:none;border-top:1px solid var(--rule)}.story b{font-size:14px;margin:0 0 2px}
+.board td,.board th{padding:8px 10px}.board tbody th{padding:6px 10px}.risk thead th:last-child{background:#165343;color:white}.check{font-size:13px}.num{font-size:17px}.vouchers tbody small{display:block;margin:0}.fine{font-size:12px}#grade,#channel{margin-top:18px}}
+@page{size:A4;margin:13mm}
+@media print{header,.hero{display:none}body{background:white;font:10.25pt/1.48 "PingFang SC","Microsoft YaHei",sans-serif}
+section{break-inside:auto}#grade,#channel{break-before:page;border:0;margin:0;padding:0}.sheet{display:flex;justify-content:space-between;color:#316557;font-size:9pt;padding-bottom:6px;border-bottom:1px solid #458477}
+section h2{font-size:17pt;margin:14px 0 7px}section h2 span{font-size:15pt}.lead{font-size:10.5pt;margin-bottom:10px}.case{margin:10px 0 14px;padding:10px 13px}.case p,.risk td,.decision p,.story>div,.check{font-size:10pt}.case strong,.story b{font-size:10.5pt}.fine{font-size:8.6pt}h3.sub{font-size:12pt;margin:14px 0 7px}.num{font-size:12pt}.board td,.board th{padding:8px 10px}.board thead th{font-size:10.5pt}.board tbody th{font-size:10pt}.board,.story,.decision{break-inside:avoid}.story>div{padding:10px 11px}.decision{margin:12px 0;padding:10px 14px;gap:14px}.decision h3{font-size:10pt}.check{margin:11px 0}main{padding-bottom:0}}
+@media print{.board td,.board th{padding:9px 11px}.check{font-size:10.4pt}.risk td{font-size:10.25pt}.case p{font-size:10.25pt}.board tbody th{font-size:9.8pt}}
+.grade thead th:nth-child(2){background:#165343;color:white}.grade thead th:last-child{background:#e3ece5;color:var(--ink)}.grade td:nth-child(2){background:var(--green);color:var(--ink)}.grade td:last-child{background:white;color:#354b44}
+@media(max-width:650px){nav{gap:13px}.top{gap:6px}.brand{letter-spacing:0}nav a{font-size:12.5px}.print{padding:5px 3px}#grade h2{align-items:baseline;line-height:1.35}#grade .num{font-size:17px}}
+@media(max-width:365px){nav{gap:8px}.print svg{display:none}nav a{font-size:12px}.brand{font-size:16px}}
+@media print{#grade .case{margin:12px 0}#grade .board td,#grade .board th{padding:8px 10px}#grade .num{font-size:11pt}}
+</style></head><body><header><div class="shell top"><div class="brand">隅间<span>预约与定价 · 会议讨论稿</span></div>
+
+<nav aria-label="会议议题"><a href="#price" class="active">01 指定费</a><a href="#grade">02 评价定价</a><a href="#channel">03 第三方券</a></nav><button class="print" onclick="window.print()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM16 11.5h2"/></svg>打印 / 存为 PDF</button></div></header>
+<main class="shell">
+<div class="hero"><svg viewBox="0 0 440 240" aria-hidden="true" fill="none"><defs><g id="leaf"><path d="M0 0Q-26 -65 0 -110Q26 -65 0 0Z" fill="#95bf98" fill-opacity=".08" stroke="#bdd5b5" stroke-width="1.2"/><path d="M0 0V-86" stroke="#bdd5b5" stroke-width=".6"/></g></defs><circle cx="287" cy="88" r="53" fill="#ddb879" opacity=".9"/><g stroke="#84ac98" stroke-width=".9" opacity=".57">
+<ellipse cx="265" cy="172" rx="28" ry="5.8"/><ellipse cx="265" cy="172" rx="42" ry="8.7"/><ellipse cx="265" cy="172" rx="56" ry="11.6"/><ellipse cx="265" cy="172" rx="70" ry="14.5"/><ellipse cx="265" cy="172" rx="84" ry="17.4"/><ellipse cx="265" cy="172" rx="98" ry="20.3"/><ellipse cx="265" cy="172" rx="112" ry="23.2"/><ellipse cx="265" cy="172" rx="126" ry="26.099999999999998"/><ellipse cx="265" cy="172" rx="140" ry="29.0"/><ellipse cx="265" cy="172" rx="154" ry="31.9"/><ellipse cx="265" cy="172" rx="168" ry="34.8"/><ellipse cx="265" cy="172" rx="182" ry="37.699999999999996"/><ellipse cx="265" cy="172" rx="196" ry="40.6"/><ellipse cx="265" cy="172" rx="210" ry="43.5"/><ellipse cx="265" cy="172" rx="224" ry="46.4"/><ellipse cx="265" cy="172" rx="238" ry="49.3"/><ellipse cx="265" cy="172" rx="252" ry="52.199999999999996"/><ellipse cx="265" cy="172" rx="266" ry="55.1"/><ellipse cx="265" cy="172" rx="280" ry="58.0"/><ellipse cx="265" cy="172" rx="294" ry="60.9"/><ellipse cx="265" cy="172" rx="308" ry="63.8"/><ellipse cx="265" cy="172" rx="322" ry="66.7"/>
+</g><g transform="translate(267 167)" opacity=".9"><use href="#leaf" transform="rotate(-75) scale(.93)"/><use href="#leaf" transform="rotate(-50) scale(1.06)"/><use href="#leaf" transform="rotate(-25) scale(1.15)"/><use href="#leaf" transform="rotate(3) scale(1.24)"/><use href="#leaf" transform="rotate(30) scale(1.13)"/><use href="#leaf" transform="rotate(56) scale(1.05)"/><use href="#leaf" transform="rotate(80) scale(.86)"/></g></svg>
+<h1>小程序预约决策表</h1><p>建议保留轮钟，指定费先按等级统一收取。第三方券开放预约，直购用户保留专属积分。</p></div>
+<section id="price"><div class="sheet"><span>隅间　/　小程序预约决策表</span><span>指定费与轮钟　 ·　 01 / 03</span></div>
+<h2><span>01</span>不指定人的通用券，到店后怎么用？</h2>
+<p class="lead"><b>建议保留轮钟，以点名 L2 固定加收 20 元为例。</b>通用券不限定具体人选，门店可在符合项目要求的芳疗师中灵活派单。</p>
+<div class="case"><strong>举例　顾客拿着一张通用券到店，此时只有 L2 空闲。</strong><p>若通用券只覆盖 L1 价格，门店要让顾客等 L1、征得同意后补差价，或自行承担差额。采用指定费后，前台可以直接安排 L2，顾客不补钱，芳疗师照常拿基础提成。</p></div>
+<div class="board"><table aria-label="个人报价与轮钟加指定费的经营取舍"><colgroup><col style="width:16%"><col style="width:40%"><col></colgroup>
+<thead><tr><th>比较项</th><th>常乐 · 按人报价<small>讨论假设</small></th><th>隅间 · 轮钟＋指定费<small>建议试点</small></th></tr></thead><tbody>
+<tr><th scope="row">顾客怎么选</th><td>先看个人评价和报价，选择具体技师及时间。同为 LV3，报价也可能不同。</td><td>熟客可点名。新客可只选时间，由门店安排。</td></tr>
+<tr><th scope="row">通用券怎么用</th><td>若隅间照搬个人报价，通用券需另定可选人员、补差和换人规则。</td><td>美团、抖音、隅间自营的同项目通用券，建议都能按券面轮钟。轮到 L2 不加价。</td></tr>
+<tr><th scope="row">门店怎么排</th><td>顾客能提前锁定人选。热门人员约满时，其他人即使空闲也未必能接单。</td><td>轮钟可跨级派单，减少顾客等待和人员空档。仍需给付费点钟留出可约时段。</td></tr>
+<tr><th scope="row">员工如何增收</th><td>口碑好可尝试提高报价。若价格提高后接单减少，收入也可能下降。</td><td>升级后基础项目不涨价。原有轮钟机会保留，顾客主动指定才带来额外分成。</td></tr>
+<tr><th scope="row">主要风险</th><td>新客挑人难，订单容易集中到热门人员，新人较难积累第一批顾客。</td><td>顾客可能愿意等轮钟，却不愿为点名付费。分成太低也可能削弱员工动力。</td></tr>
+</tbody></table></div>
+<p class="fine">常乐一栏依据本次小程序观察，未见“不指定”选项。自主定价权、评价与留存率的影响及到店派单规则未核实。</p>
+<h3 class="sub">把顾客付款和芳疗师收入分开算</h3>
+<div class="story">
+<div><b>轮钟或指定 L1　178 元</b>这是自营讨论价。第三方券按券面使用。即使轮到 L2，也不收指定费。</div>
+<div><b>主动指定 L2　198 元</b>自营基础价 178 元加 20 元指定费。第三方券须允许另收费，并在预约前说明。</div>
+<div><b>基础提成照旧，指定费单列</b>若原来按职级计提，L2 接轮钟仍拿 L2 档提成。点名且本人履约，另拿 20 元 × 分成比例。</div>
+</div>
+<p class="check"><b>等级和收入更容易解释。</b> 等级说明芳疗师能提供什么服务，指定费奖励顾客主动选择。若原基础提成统一，仍沿用统一标准。两笔分开列，员工能核对每单收入，门店也能分清成本。</p>
+<p class="check"><b>为什么有助于复购？</b> 轮钟让芳疗师接触新客。客人认可服务，下次才可能点名同一个人。门店要同时看新客是否回来、是否原价点名，避免只把原有订单重新分配。</p>
+<div class="decision"><h3>会议待定</h3><p>是否允许通用券跨级轮派？<b>20 元指定费如何分成？</b></p></div></section>
+<section id="grade"><div class="sheet"><span>隅间　/　小程序预约决策表</span><span>芳疗师评价与指定费　 ·　 02 / 03</span></div>
+<h2><span>02</span>升级后，指定费固定收，还是由芳疗师自己定？</h2>
+<p class="lead"><b>建议先试同级同价。</b> 新客留存、老客经营和产值共同决定等级。等级决定指定费标准或上限。顾客主动点名且本人履约，芳疗师才获得相应分成。</p>
+<h3 class="sub">第一步　按哪些表现评定等级？</h3>
+<div class="story">
+<div><b>新客留存</b>第一次服务后，顾客还会回隅间吗？看新客 30 天、60 天复购率，满观察期再比较。</div>
+<div><b>老客经营</b>老客多久回来一次？看回访频次和再次指定同一人的情况，区分回到隅间和回找本人。</div>
+<div><b>产值</b>基础服务创造多少收入？建议晋级产值暂不含指定费，避免等级越高，靠价差越容易保级。</div>
+</div>
+<p class="check"><b>评价边界</b>　客诉与稽查用于核实服务质量。比较前核对新客样本量、门店客流和排班机会。样本不足时延长观察，不凭短期波动降级。</p>
+<h3 class="sub">第二步　同一位 L2 芳疗师，两种规则怎么收费？</h3>
+<div class="board grade"><table aria-label="等级决定固定指定费与等级决定指定费上限的比较"><colgroup><col style="width:17%"><col style="width:41%"><col></colgroup>
+<thead><tr><th>比较项</th><th>A　等级定金额<small>建议先试</small></th><th>B　等级定上限<small>个人自主定价</small></th></tr></thead><tbody>
+<tr><th scope="row">谁定价</th><td>平台统一定价。升到 L2 后，每次点名固定收 <b class="num">20</b> 元。</td><td>平台规定上限。L2 可在 <b class="num">0～20</b> 元内自主定价。</td></tr>
+<tr><th scope="row">顾客支付</th><td>点名 L2 付 <b>198 元</b>。同一项目、同一等级，换人价格不变。</td><td>点名 L2 付 <b>178～198 元</b>。若本人定 10 元，顾客付 188 元。</td></tr>
+<tr><th scope="row">芳疗师增收</th><td>每次获得 20 元 × 分成比例。升级后的收益容易算，但不能主动降价吸引新客。</td><td>按实际指定费分成。可先低价积累客户，需求稳定后再提价，也可能被迫跟随同事降价。</td></tr>
+<tr><th scope="row">顾客与门店</th><td>价格好懂，前台解释和结算简单。需求偏弱时，固定加价可能让老客放弃点名。</td><td>顾客可按预算选人。门店需解释同级不同价，约定调价频率，并锁定已预约订单的价格。</td></tr>
+<tr><th scope="row">适合何时用</th><td>先验证顾客是否愿意为熟悉的芳疗师付费，以及点钟能否带来更多复购。</td><td>同级人员的点钟需求长期分化，且能核算调价后的收入与复购变化时，再小范围试行。</td></tr>
+</tbody></table></div>
+<p class="fine">两套方案均以自营基础价 178 元为例，L1 暂不收指定费。轮到 L2 也只付 178 元。基础提成沿用原规则，指定费单独结算。价格、晋级门槛与分成均为讨论项。</p>
+<div class="case"><strong>怎样判断要不要开放自主定价？</strong><p>对比同店、相近班次下的付费点钟量、指定费总收入和新客复购。若降价后点钟变多，但收入下降、复购也没有改善，就没有理由扩大自主定价。</p></div>
+<div class="decision"><h3>会议待定</h3><p><b>Summer 与 CHO 共同确认</b>　L2 固定收 20 元，还是最高收 20 元？三个评价维度如何设门槛？指定费是否从晋级产值中剔除？</p></div>
+</section>
+<section id="channel"><div class="sheet"><span>隅间　/　小程序预约决策表</span><span>第三方券与直购权益　 ·　 03 / 03</span></div>
+<h2><span>03</span>美团、抖音券要不要接入小程序？</h2>
+<p class="lead"><b>建议开放兑换，区分购买权益。</b>用提前选时段、改约吸引持券人使用小程序。把积分和专属优惠留给直接购买的用户，给他们下次直购的理由。</p>
+<div class="case"><strong>为什么值得做？16 家可比店里，美团、抖音占 60/90 分钟订单的 87.79%。</strong><p>开放预约有机会让更多持券人成为可识别的会员，便于后续服务和经授权的营销触达。但预约入口改变后，付款渠道未必改变。原交易仍可能发生渠道费。</p></div>
+<div class="board vouchers"><table aria-label="第三方券兑换三个方案的收益与代价"><colgroup><col style="width:22%"><col style="width:36%"><col></colgroup>
+<thead><tr><th>方案</th><th>主要收益</th><th>主要风险</th></tr></thead>
+<tbody>
+<tr><th scope="row">不开放兑换<small>按原渠道使用</small></th><td>直购保留预约便利。部分持券人可能为提前选时段而改为直购。</td><td>换购太麻烦，顾客可能直接放弃预约。隅间也少了一次与持券人建立联系的机会。</td></tr>
+<tr><th scope="row">开放兑换，权益互通<small>预约和积分都能享受</small></th><td>持券人使用意愿可能更强，便于积累会员和服务记录。</td><td>第三方低价可叠加直购权益。顾客继续在外部买券，隅间还要承担积分成本。</td></tr>
+<tr><th scope="row">开放兑换，区分权益<small>建议试点</small></th><td>持券人可预约、改约，直购才享受消费积分，兼顾两类用户。</td><td>如果还要反复输码、换券，用户可能嫌麻烦。外部价差过大时，积分也未必有用。</td></tr>
+</tbody></table></div>
+<h3 class="sub">开放前要处理的四个风险</h3>
+<div class="board risk"><table aria-label="第三方券的四个风险与应对办法"><colgroup><col style="width:22%"><col style="width:38%"><col></colgroup><thead><tr><th>风险</th><th>具体情形</th><th>建议怎么处理</th></tr></thead><tbody>
+<tr><th scope="row">① 错过直购机会</th><td>原本为预约可能改到小程序购买的顾客，现在直接用第三方券，渠道费依然发生。</td><td>允许一次输码完成兑换预约。试发下次直购专享券，比较后续直购增量与优惠成本。</td></tr>
+<tr><th scope="row">② 老客回流第三方</th><td>老客发现直播折扣或平台补贴更便宜，又能享受同样的积分和预约服务。</td><td>兑换不重复赠送直购积分。单独跟踪原有直购用户中，有多少人下次改去第三方买券。</td></tr>
+<tr><th scope="row">③ 交易仍在站外</th><td>隅间承担选人、排班和售后，顾客每次付款仍去第三方比价，也会看到竞品。</td><td>保留原购券渠道，把会员新增和自营成交分开统计。提供一键再约同一芳疗师并直接购买的入口。</td></tr>
+<tr><th scope="row">④ 通用券与定价冲突</th><td>若通用券能免费点名 L2，顾客就缺少付指定费的理由。若临时要求补差，又容易产生争议。</td><td>通用券可轮到 L2，但不保证人选。只有主动点名且券条款允许才另收费。已售券按承诺履行。</td></tr>
+</tbody></table></div>
+<p class="fine">来源为隅间 2026 年 12 月 1 至 26 日核销记录。9 月前开业的 16 家可比店中，60/90 分钟订单共 10,411 单，美团、抖音合计 9,140 单。约 6% 扣点为内部讨论口径，实际以渠道结算为准。</p>
+<div class="decision"><h3>会议待定</h3><p>是否试行<b>“第三方券可预约，直购才送积分”</b>？以顾客下次在哪付款、扣除渠道费和优惠后的贡献是否改善，决定是否扩大。</p></div></section>
+</main><script>const items=[...document.querySelectorAll('nav a')];function mark(){let on=0;items.forEach((a,i)=>{if(document.querySelector(a.hash).getBoundingClientRect().top<=Math.min(innerHeight*.34,250))on=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)on=items.length-1;items.forEach((a,i)=>a.classList.toggle('active',i===on))}addEventListener('scroll',mark,{passive:true});mark()</script></body></html>
