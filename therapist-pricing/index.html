@@ -1,0 +1,684 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>隅间 芳疗师定价机制讨论稿</title><style>:root{--jade:#175344;--ink:#173d36;--paper:#fcfbf7;--copper:#a94b2e;--line:#dce2d8;--dim:#52655d;--text:#283e39;--song:"Songti SC","STSong","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}body{font:16.5px/1.88 "PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);margin:0;background:var(--paper);font-variant-numeric:tabular-nums}html{scroll-padding-top:86px}a{color:inherit;text-decoration:none}button,select,input{font:inherit;color:inherit;cursor:pointer}button{border:0;background:transparent}button:focus-visible,a:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+.wrap{width:min(1140px,90%);margin:auto}header{background:var(--paper);position:sticky;top:0;z-index:10;border-bottom:1px solid #e3e3d9}.head,.brand,.actions,.mode,.print{display:flex;align-items:center}.head{height:70px;justify-content:space-between}.brand{color:var(--ink);font:700 25px var(--song);gap:9px;letter-spacing:.08em}.brand span{margin-left:10px;border-left:1px solid #c6cdc0;padding-left:18px;color:var(--dim);font:14px "PingFang SC",sans-serif}.mode{background:#e9ede6;padding:3px;border-radius:8px}.actions{gap:25px;font-size:14px}.mode button{padding:5px 16px;line-height:1.7;border-radius:6px}.mode .on{background:var(--jade);color:white}.mode button:not(.on):hover{background:#d7e3d6}.print{gap:7px;padding:5px}.print:hover{color:var(--copper)}#track{position:absolute;left:0;bottom:-1px;height:2px;background:#b56b41}
+.cover{background:#f6f2e7;overflow:hidden;border-bottom:1px solid #e3decd}.poster{position:relative;display:flex;align-items:center;height:clamp(340px,30vw,417px)}
+.art{position:absolute;right:calc((100% - 100vw)/2);height:100%;aspect-ratio:820/424;pointer-events:none}.art svg{display:block;height:100%;width:100%}.title{isolation:isolate;position:relative}.kicker,.kind,.navtitle{font-size:13px;color:var(--copper);font-weight:600;letter-spacing:.12em}.kicker:before{content:"";display:inline-block;width:32px;height:1px;vertical-align:middle;background:currentColor;margin-right:14px}
+h1,h2,h3,h4,p,figure{margin:0}h1{font:700 clamp(42px,4vw,60px)/1.26 var(--song);margin:16px 0;color:#153e35;letter-spacing:.02em}.title p{max-width:24em;color:#476055;font-size:clamp(16px,1.35vw,19px);line-height:1.8}
+.layout{display:grid;grid-template-columns:220px minmax(0,810px);gap:clamp(46px,6vw,90px);padding-top:45px;align-items:start}
+aside{position:sticky;top:103px;font-size:14px}.navtitle{color:#75837a;margin:4px 0 19px;letter-spacing:.16em}nav{border-left:1px solid #d3dccf}nav a{display:flex;gap:13px;align-items:center;min-height:41px;padding:6px 0 6px 16px;color:var(--dim);margin-left:-1px;border-left:2px solid transparent}nav i{font:14px Georgia;color:#819187}nav a.active,nav a:hover{background:linear-gradient(90deg,#e6eee4,transparent);border-color:#216858;font-weight:600;color:var(--jade)}nav a.active i{color:var(--jade)}.back{display:inline-block;margin:20px 18px 0;font-size:13px;color:var(--dim)}.back:hover{color:var(--copper)}.mnav{display:none}
+section+section{border-top:1px solid #b7c7bb;margin-top:60px;padding-top:45px}
+h2{display:flex;align-items:baseline;gap:18px;font:700 clamp(25px,2.25vw,32px)/1.48 var(--song);color:var(--ink);margin:0 0 20px;text-wrap:pretty}h2 i{font:700 30px/1 var(--song);color:#b26443}h3{font-size:21px;color:var(--ink);line-height:1.56;margin:36px 0 14px}h4{font-size:18px;color:#17594d;margin:26px 0 4px}
+.prose p{margin:12px 0;text-align:justify}.prose strong,.short{color:#155745;font-weight:600}.prose .point{margin:22px 0;padding:13px 19px;background:#eef2e9;border-left:3px solid #3d8068;text-align:left}
+ol,ul{padding-left:1.6em}li{padding-left:.3em;margin:.45em 0}li::marker{color:var(--jade);font-weight:600}
+.tablebox{border:1px solid var(--line);margin:20px 0 24px;overflow:hidden;border-radius:7px}
+table{font-size:15px;line-height:1.68;border-collapse:collapse;border-spacing:0;table-layout:fixed;width:100%;text-align:left}td,th{padding:12px 15px;vertical-align:middle;font-weight:400;border-bottom:1px solid var(--line)}th{font-weight:600;color:var(--ink)}thead th{color:#fff;background:#275b50;border-color:#275b50}tbody th{background:#eaf0e8}td{background:white}tr:nth-child(even) td{background:#f6f8f3}tr:last-child>*{border:0}td+td{border-left:1px solid #e6e9e3}.cols2 th:first-child{width:34%}.cols3 th:first-child{width:23%}.cols4 th:first-child{width:18%}tbody tr:hover td{background:#faf2e5}
+.fig{background:#f0f3ec;margin:28px 0 32px;border-radius:12px;padding:26px 30px;break-inside:avoid;--tone:#1c6350}.fig h3{font:700 23px/1.5 var(--song);margin:4px 0 21px}.kind{font-size:12px;letter-spacing:.07em;color:#416d5d}figcaption{color:var(--dim);font-size:13.5px;line-height:1.7;border-top:1px solid #80908445;margin-top:21px;padding-top:13px}.f2,.f4,.f7,.f10{background:#f7f0e5}.f2 .kind,.f4 .kind,.f7 .kind,.f10 .kind{color:#995136}
+.pie,.legend div,.outcome,footer{display:flex;align-items:center;justify-content:space-between}.pie{gap:7%;justify-content:center}.pie svg{width:31%;max-width:193px}.legend{width:46%;font-size:15px}.legend div{padding:6px 0;gap:6px}.legend div+div{border-top:1px solid var(--line)}.legend b{margin-left:auto}.legend div+div:before{content:"";width:9px;height:9px;border-radius:50%;background:#24705d}.legend div:last-child:before{background:#ceb689}.legend strong{font:30px Georgia;color:var(--jade)}.legend small{font:14px "PingFang SC"}
+.strip,.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.strip svg{width:100%;display:block;border-radius:6px}.strip p{font-size:14px;line-height:1.65;margin-top:9px}.strip b{font:italic 16px Georgia;color:#965435;margin-right:7px}
+.lane>div,.originalpath{display:flex;gap:26px;align-items:stretch;margin:12px 0;font-size:14px;line-height:1.52}.lane span,.originalpath span{position:relative;flex:1;display:grid;place-items:center;text-align:center;background:#fffefa;border:1px solid var(--line);padding:14px 4px;border-radius:5px}.lane span+span:before,.originalpath span+span:before{content:"→";font:18px Georgia;position:absolute;right:calc(100% + 4px);top:calc(50% - 10px);color:var(--dim)}.lane span:last-child,.originalpath span:last-child{background:#256553;color:white}.f3 .lane>div+div span:last-child,.originalpath span:last-child{background:#a14b31}.originalpath{margin:16px 0 22px}
+.fork{display:grid;grid-template-columns:1fr 1fr 2.4fr;gap:32px;align-items:center;font-size:14px;line-height:1.65}.fork>div{position:relative}.fork>div:nth-child(-n+2){background:#fffcf5;border:1px solid #e7d9c6;color:var(--ink);padding:12px 4px;text-align:center;border-radius:6px}.fork>div:first-child{background:var(--jade);color:white}.fork>div:first-child:after,.fork>div:nth-child(2):after{position:absolute;content:"";left:100%;width:34px;height:1px;background:#aeb2a4;top:50%}.fork p{position:relative;padding:8px 0 8px 16px;display:flex;justify-content:space-between;gap:6px}.fork p:before{content:"";width:12px;position:absolute;top:50%;height:1px;background:#aeb2a4;left:-2px}.fork>div:last-child:before{content:"";height:75%;top:12.5%;position:absolute;left:-2px;border-left:1px solid #aeb2a4}.fork p span{color:#945237}.fork p:first-child span{color:#13654b;font-weight:600}
+.tickets,.profits,.sliders{display:grid;grid-template-columns:1fr 1fr;gap:16px}.tickets>div{background:#fae9d0;color:#844324;text-align:center;padding:16px 6px;mask:radial-gradient(10px at 0 53%,transparent 95%,#000) left/51% 100% no-repeat,radial-gradient(10px at 100% 53%,transparent 95%,#000) right/51% 100% no-repeat}.tickets>div+div{color:#12513e;background:#d7e8d7}.tickets span{display:block;font-size:13px;border-top:1px dashed #95886a69;margin-top:8px;padding-top:8px}.bundle,.bonus{font-size:15px;padding:14px 16px;text-align:center;line-height:1.6}.bundle{background:white;margin-top:16px}.bonus{color:white;background:var(--jade)}.bundle b,.bonus b{display:block}
+.grid>div{display:flex;flex-direction:column;gap:6px}.grid span{font-size:14px;line-height:1.7}.grid b{color:var(--jade)}.grid.checks{grid-template-columns:repeat(3,1fr)}.checks>div{border-top:3px solid #5d927e;padding-top:10px}.checks>div+div{border-color:#b86a49}.checks>div:last-child{border-color:#b19155}.steps{counter-reset:step}.steps>div:before{counter-increment:step;content:"0"counter(step);font:italic 24px Georgia;color:var(--copper);padding-bottom:10px;border-bottom:1px solid #d7c5ad}
+.sliders{gap:32px;margin:5px 0 19px}label{font-size:14px}output{float:right;font-weight:600;color:var(--jade)}input[type=range]{display:block;width:100%;margin:10px 0;accent-color:var(--jade)}.bar{display:grid;grid-template-columns:90px 1fr 80px;gap:12px;align-items:center;font-size:14px;margin:10px 0}.bar>div{background:#dfe6dc;height:14px;overflow:hidden;border-radius:3px}.bar i{display:block;height:100%;background:#24705d}.coral i{background:#be6948}.bar b{text-align:right}.outcome{border-top:1px solid var(--line);padding-top:14px;margin-top:16px;font-size:14px;gap:8px;flex-wrap:wrap}.outcome strong{font-size:19px;color:var(--jade)}.reset{padding:0;text-decoration:underline;text-underline-offset:4px;font-size:13px;color:#516158;margin-top:10px}
+.profits>div{background:#fffaf2;padding:12px 18px;font-size:14px}.profits strong{font-size:26px;display:block;color:#19694d}.profits strong.negative{color:var(--copper)}.profits small{color:var(--dim);font-size:13px}
+footer{margin-top:46px;padding:24px 0;font-size:13px;color:var(--dim);border-top:1px solid var(--line)}
+.short{display:none}body.fast .short{display:block;font-size:17px;line-height:1.8}body.fast .prose:not(.keep){display:none}@media(min-width:1550px){.art{right:calc((100% - 100vw)/2);width:55vw;height:auto;top:50%;transform:translateY(-50%)}}
+@media(max-width:1120px){.layout{grid-template-columns:185px minmax(0,1fr);gap:30px}.art{right:-10%;height:94%;bottom:0}.poster{height:320px}.title p{max-width:21em}.fork p{display:grid;gap:0}.fig{padding:21px}.fork>div:last-child:before{height:75%}.fork{grid-template-columns:1fr 1fr 1.8fr}.fig h3{font-size:21px}td,th{padding:10px}nav a{font-size:13px;padding-left:10px;gap:9px}}
+@media(max-width:940px){.layout{display:block;max-width:760px;padding:28px 0 70px}aside{display:none}.mnav{display:flex;justify-content:space-between;align-items:center;position:fixed;bottom:0;left:0;right:0;background:#fffef9;border-top:1px solid var(--line);font-size:14px;z-index:3;padding:8px 5% calc(8px + env(safe-area-inset-bottom));box-shadow:0 -2px 14px #12382708}.mnav select{border:0;background:transparent;color:var(--jade);font-weight:600;max-width:74%;padding:5px 0}.mnav a{padding:3px 0}.poster{height:290px}.title p{max-width:18em}.art{height:92%;right:-12%}.cover{background:linear-gradient(#f6f2e7,#f6f2e7)}h1{font-size:36px}.head{height:62px}.actions{gap:14px}.brand span{letter-spacing:0}.mode button{padding:5px 10px}.fork p{display:flex}}
+@media(max-width:760px){.art{right:-18%}.fork p{display:block}.fork p span{display:block}.sliders{gap:16px}.brand span{display:none}}
+@media(max-width:670px){
+.head{height:56px}.brand{font-size:21px;gap:5px}.brand svg{width:29px}.actions{gap:8px}.actions button{font-size:12.5px}.print span{display:none}.poster{display:block;height:auto;padding-top:24px}.title p{font-size:15px;max-width:29em;line-height:1.7}.art{position:relative;height:auto;width:132%;margin:-21px 0 0 -24%;right:auto;bottom:auto;mask-image:linear-gradient(transparent,#000 19%)}.poster{display:flex;flex-direction:column-reverse;align-items:flex-start}.title{width:100%}h1{margin:9px 0;font-size:clamp(32px,8.6vw,43px)}.kicker{font-size:11.5px}.kicker:before{width:21px;margin-right:7px}.wrap{width:90%}
+html{scroll-padding-top:72px}body{font-size:16px;line-height:1.8}.layout{padding-top:25px}h2{font-size:23px;gap:10px;margin-bottom:12px}h2 i{font-size:26px}h3{margin:28px 0 11px;font-size:18px}h4{font-size:16.5px}section+section{padding-top:25px;margin-top:35px}
+.fig{padding:17px 15px;margin:21px 0 23px}.fig h3{font-size:19px;margin:5px 0 14px}.kind{font-size:11px}figcaption{font-size:12.5px;margin-top:14px;padding-top:10px}.pie{gap:4%}.pie svg{width:40%}.legend{width:56%;font-size:12px}.legend div{padding:4px 0;gap:3px}.legend div+div:before{width:6px;height:6px}.legend strong{font-size:18px}.legend small{font-size:11px}.legend div:first-child{flex-wrap:wrap}.strip,.steps{grid-template-columns:repeat(2,1fr)}.strip p{font-size:13px}.lane{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lane>div,.originalpath{flex-direction:column;gap:19px;margin:0;font-size:13px}.lane span,.originalpath span{padding:10px 1px;flex:auto}.lane span+span:before,.originalpath span+span:before{content:"↓";top:-21px;left:50%;right:auto;transform:translateX(-50%);font-size:16px}.fork{grid-template-columns:1fr 1fr;gap:20px}.fork>div:first-child:after{width:21px}.fork>div:nth-child(2):after{width:1px;height:21px;top:100%;left:50%}.fork>div:last-child{grid-column:1/-1;border-top:1px solid #aeb2a4}.fork>div:last-child:before,.fork p:before{display:none}.fork p{display:grid;grid-template-columns:1.1fr 1fr;padding-left:0;font-size:13px;gap:8px}.fork p span{text-align:right}.tickets{font-size:14px;gap:9px}.tickets span{font-size:12px}.bundle,.bonus{font-size:14px;padding:10px 6px}.sliders,.grid.checks{grid-template-columns:1fr;gap:12px}.profits{gap:9px}.profits>div{padding:9px;font-size:13px}.profits strong{font-size:19px}.profits small{font-size:12px}.bar{font-size:13px;grid-template-columns:68px 1fr 66px;gap:6px}.outcome strong{font-size:16px}.grid span{font-size:13px}.short{font-size:16px!important}
+.tablebox{margin:16px 0 21px}table,tbody,tbody tr,tbody th,tbody td{display:block}thead{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%)}table{font-size:14px}tbody th:first-child{width:100%!important;background:#e7eee4;color:#154437}tbody tr:nth-child(n) td{background:white}tbody td{display:grid;grid-template-columns:29% 1fr;gap:12px}td+td{border-left:0}td:before{content:attr(data-label);font-size:12.5px;color:var(--dim);line-height:1.6}td,th{padding:9px 12px}tr:last-child>td+td{border-top:1px solid var(--line)}.prose .point{padding:10px 13px}
+}
+@media(max-width:355px){.mode button{padding:5px 6px}.legend{font-size:11px}.legend strong{font-size:16px}.legend div+div:before{display:none}.tickets>div{font-size:12px}.tickets span{font-size:10px}}
+@page{size:A4;margin:15mm}
+@media print{
+body{background:white;font-size:10.5pt;line-height:1.65;-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{width:100%}header,aside,.mnav,.reset,footer,.back{display:none}.cover{border-radius:6px}.poster{height:200px}.art{height:100%;right:0}.kicker{font-size:9pt}.title p{font-size:10pt;width:21em}h1{font-size:24pt;margin:8px 0}.layout{display:block;padding:20px 0}section+section{break-before:page;margin:0;padding:0;border:none}h2{font-size:17pt;margin:0 0 10px}h2 i{font-size:18pt}h3,h4{font-size:12pt;margin:15px 0 5px}.prose:has(h3),.prose:has(h4),h2,h3,h4{break-after:avoid}.prose p{margin:6px 0;orphans:2;widows:2}table{font-size:9.6pt;line-height:1.5}th,td{padding:7px 9px}.tablebox{break-inside:avoid;margin:13px 0}.fig{padding:16px;margin:15px 0}.fig h3{font-size:14pt;margin:4px 0 10px}.fig .pie svg{width:130px}.legend div{font-size:10pt}.fig span,.fig b,.fig p,figcaption{font-size:9pt}.strip{grid-template-columns:repeat(4,1fr)}.sliders input{display:none}section{overflow:visible}.fork p{display:flex}.art{width:auto;aspect-ratio:820/424}body.fast section+section{break-before:auto;padding-top:18px}body.fast section{break-inside:avoid}
+}
+
+h2 span,.fig h3,.title p{text-wrap:balance}
+.f3 .lane span{font-size:13px;padding:10px 7px}
+@media screen and (max-width:670px){.f3 .lane span{flex:1}.f3 .lane>div{display:grid;grid-template-rows:repeat(4,1fr)}.f3 .lane span+span:before{top:-22px}.f3 .lane span{padding:7px 5px}}
+@media screen and (min-width:671px) and (max-width:1120px){
+.art{mask-image:linear-gradient(transparent,black 11%)}.poster .art{height:100%}
+}
+@media screen and (min-width:671px) and (max-width:900px){.poster .art{right:-18%}.title p{max-width:17em}}
+@media screen and (min-width:671px) and (max-width:760px){.poster .art{right:-24%}h1{font-size:32px}.title p{max-width:16em}}
+@media print{
+body{font-size:10pt;line-height:1.55}
+.fig .lane span{font-size:9pt;padding:6px 5px}
+.fig .lane>div{margin:6px 0}
+.fig h3{font-size:13pt}.fig{padding:12px 15px;margin:10px 0}
+article,li,.prose p,.prose .point{break-inside:avoid}
+.prose .point{margin:12px 0;padding:7px 12px}
+.prose p{margin:4px 0}td,th{font-size:9.3pt;padding:6px 8px}
+h3,h4{margin:10px 0 4px}
+ol,ul{margin:6px 0}li{margin:3px 0}
+.legEnd{font-size:9pt}.fig .pie svg{width:122px}
+#ch1 .fig{margin-top:0}#ch1 .prose p{font-size:9.8pt}
+figcaption{margin-top:9px;padding-top:7px}
+}
+h2 i{font-family:var(--song);font-size:.92em;font-weight:bold}
+h2 i:after{content:"、";margin-right:-15px}
+.prose:has(h3):first-child h3,section>.short+h3,section>.short+.prose h3{margin-top:0}
+.prose p{margin:10px 0}
+section:not(:has(h2)){padding-top:34px;margin-top:40px}
+.f1 .tag{font-size:16px;font-weight:600}
+.bills{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bills>div{padding:17px 12px 11px;text-align:center;background:#fffcf3;color:#724629;font-size:14px;position:relative;overflow:hidden;border-radius:7px}
+.bills strong{display:block;font:700 43px/1.42 Georgia;color:#9e512e}
+.bills small{font:15px "PingFang SC",sans-serif}
+.bills>div+div{background:#205e50;color:#f5f1dc}
+.bills>div+div strong{color:#ffe4ab}
+.bills b{font-weight:500;display:block;border-top:1px dashed #cdb586;margin-top:14px;padding-top:10px}
+.bills>div:before,.bills>div:after{content:"";width:18px;height:18px;position:absolute;background:#f0f3ec;bottom:39px;border-radius:50%;left:-9px}
+.bills>div:after{left:auto;right:-9px}
+.pathway{display:grid;grid-template-columns:repeat(6,1fr);gap:19px;font-size:14px;line-height:1.6}
+.pathway span{padding:9px 8px 14px;position:relative;background:#fffdf7;border-radius:4px}
+.pathway small{display:block;font:italic 16px Georgia;color:#a65b37;margin:0 0 8px}
+.pathway span+span:before{position:absolute;content:"→";left:-17px;top:40%;color:#66776b}
+.pathway span:last-child{background:var(--jade);color:white}.pathway span:last-child small{color:#ffe5a9}
+.f5 .pathway span:last-child{background:#a44d35}
+.f5,.f10{background:#f7f0e5}
+.f5 .kind{color:#995136}
+.f6 .sliders{grid-template-columns:1fr 1fr 1fr;gap:19px}
+.f6 output{display:block;float:none;font-size:21px}
+.f6 .bar{grid-template-columns:90px 1fr 60px}
+.formulas{color:#53665f;font-size:13px;margin-top:10px}
+.outcome span{font-size:16px;font-weight:600;color:#175344}
+.slots>div{display:grid;grid-template-columns:1fr 1.4fr 1.4fr;text-align:center;font-size:15px}
+.slots>div>*{padding:11px 5px;background:#fffef9;border:2px solid #f0f3ec}
+.slots>div b{background:transparent;padding-top:0;color:var(--dim)}
+.slots>div strong{background:#246352;color:white}
+.money{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-size:14px}
+.money>div{background:#fffaf1;padding:12px 16px;border-radius:4px}.money b{display:block;font-size:21px}
+.money>div:nth-child(2){background:#235b4b;color:#fcf9df}
+.split{margin:16px 0 5px;height:12px;background:#cb835d;border-radius:3px;overflow:hidden}.split i{display:block;background:#235b4b;height:100%}
+.splitkey{display:flex;justify-content:space-between;font-size:13px;color:#215f4a}.splitkey span+span{color:#934326}
+body.fast .short{font-weight:500}body.fast .keep{display:block}
+body.fast section:not(:has(h2)) .short:before{display:block;font:700 22px/1.5 var(--song);margin-bottom:8px;color:#183e32}
+body.fast #ch3 .short:before{content:"晋级后的单量与产值"}body.fast #ch4 .short:before{content:"服务认可与分成"}body.fast #ch5 .short:before{content:"门店调度与顾客选择"}body.fast #ch6 .short:before{content:"个人收入与再次预约"}
+@media(min-width:671px){#ch1 .f1{margin-top:20px}}
+@media(max-width:1024px){.pathway{gap:16px}.pathway span+span:before{left:-15px}.pathway span{font-size:13px}.f6 label{font-size:13px}}
+@media(max-width:670px){
+h2{gap:17px}.f1 .tag{font-size:13px}.bills{gap:8px}.bills>div{padding:12px 4px;font-size:12px}.bills strong{font-size:30px}.bills b{font-size:12px;min-height:4.3em;text-wrap:balance}.bills>div>div:nth-of-type(2){min-height:3.5em;text-wrap:balance}.bills>div:after,.bills>div:before{bottom:55px}
+.pathway{display:flex;flex-direction:column;gap:14px}.pathway span{padding:7px 10px;font-size:14px}.pathway small{display:inline-block;margin:0 12px 0 0}.pathway span+span:before{left:13px;top:-17px;content:"↓"}
+.f3 .lane>div{grid-template-rows:repeat(3,1fr)}
+.f6 .sliders{display:block}.f6 output{float:right;font-size:15px}.f6 input{margin-top:9px}.f6 label{display:block;margin-bottom:12px}
+.f6 .bar{grid-template-columns:68px 1fr 54px}.outcome span{font-size:14px}
+.slots>div{font-size:13px;line-height:1.6}.slots>div>*{padding:8px 3px;display:grid;place-items:center}
+.money{display:flex;flex-direction:column;gap:5px;font-size:14px}.money>div{display:flex;align-items:center;justify-content:space-between;padding:6px 10px}.money b{font-size:17px}
+}
+@media print{
+.layout{padding-bottom:0}footer{display:none}
+#ch1 .poster{height:180px}.prose p{margin:6px 0}.prose .point{margin:8px 0}
+.pathway span{font-size:9pt}.bills strong{font-size:21pt}.bills>div{padding:6px 10px}.bills b{margin-top:6px;padding-top:4px}
+.money b{font-size:13pt}.slots>div>*{padding:6px}
+body:not(.fast) [data-source="10"],body:not(.fast) [data-source="26"],body:not(.fast) [data-source="89"]{break-before:page}
+section:not(:has(h2)){margin:0;padding:0}
+body:not(.fast) #ch8{break-before:auto;padding-top:10px;margin-top:10px}
+body.fast section{break-inside:auto}
+body.fast .short{font-size:10.5pt}
+}
+.f6 #limit{font-weight:600;color:var(--jade);margin:8px 0;font-size:14px}
+.strip p,.pathway span{text-wrap:balance}
+@media print{
+body:not(.fast) [data-source="10"]{break-before:auto}
+body:not(.fast) [data-source="70"],body:not(.fast) [data-source="7"]{break-before:page}
+body:not(.fast) #ch3 .fig{padding:8px 13px;margin:7px 0}
+body:not(.fast) #ch3 .fig h3{font-size:11pt;margin:0 0 4px}
+#ch3 .pathway span{font-size:8.6pt;padding:5px}
+#ch3 .pathway small{margin-bottom:2px;font-size:10pt}
+#ch3 .fig .formulas,#ch3 .fig #limit,#ch3 .fig label,#ch3 .fig figcaption{font-size:8.6pt;margin:5px 0 0;padding-top:0}
+#ch3 .fig .bar{margin:4px 0;font-size:9pt}
+#ch3 .outcome{padding-top:4px;margin-top:7px}
+#ch3 .sliders{margin:0 0 4px}#ch3 output{font-size:10pt}
+#ch3 .tablebox{margin:6px 0}#ch3 td,#ch3 th{padding:4px 7px}
+#ch3 .prose p{margin:4px 0;font-size:9.7pt}
+#ch1 .cover{display:block}
+#ch5 .fig,#ch6 .fig{margin:22px 0;padding:22px}
+}
+@media print{
+ body.fast #ch7{break-before:page;margin-top:0;padding-top:0;border:none}
+ body.fast #ch8{break-inside:avoid;margin:14px 0 0;padding-top:10px}
+ body.fast #ch8 .short,body.fast #ch7 .short{font-size:10pt}
+}
+@media print{body.fast #ch6{break-before:page;padding-top:0;margin-top:0;border:none}}
+</style></head><body id="top">
+<header><div class="wrap head"><div class="brand"><svg aria-hidden="true" width="35" height="35" viewBox="0 0 36 36"><circle cx="18" cy="18" r="17" fill="#16483e"/><g fill="none" stroke="#f4e6c6" stroke-width="1.4"><path d="M18 28Q9 19 18 6Q27 19 18 28ZM18 28Q7 26 6 14Q17 17 18 28ZM18 28Q29 26 30 14Q19 17 18 28Z"/></g></svg>隅间<span>经营决策讨论稿</span></div>
+<div class="actions"><div class="mode"><button type="button" class="on" aria-pressed="true" id="full">图文全文</button><button type="button" id="quick" aria-pressed="false">图解速览</button></div>
+<button type="button" class="print" aria-label="打印或存为 PDF"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M6 9V3H18V9M6 17H3V9H21V17H18M6 14H18V21H6ZM16 11.5H18"/></svg><span>打印</span></button></div></div><div id="track"></div></header>
+<div class="cover"><div class="wrap poster"><div class="art"><svg role="img" aria-labelledby="salon-title salon-desc" viewBox="0 0 820 424" xmlns="http://www.w3.org/2000/svg"><title id="salon-title">在隅间再见</title><desc id="salon-desc">一位老客回到门店，熟悉的芳疗师在前台迎接她。</desc><defs><linearGradient id="room"><stop stop-color="#f6f2e7"/><stop offset=".65" stop-color="#e6ce9d"/><stop offset="1" stop-color="#dba76d"/></linearGradient>
+ <linearGradient id="fog"><stop stop-color="#f6f2e7"/><stop offset=".32" stop-color="#f6f2e7" stop-opacity="0"/></linearGradient>
+ <clipPath id="window"><circle cx="460" cy="192" r="186"/></clipPath>
+ <filter id="papergrain"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" stitchTiles="stitch"/></filter></defs>
+ <rect width="820" height="424" fill="url(#room)"/>
+ <g clip-path="url(#window)"><rect width="820" height="424" fill="#f9efce"/><circle cx="483" cy="123" r="62" fill="#f0b17e"/>
+ <path d="M220 171L310 85Q331 67 380 117L540 216L698 144V321H220Z" fill="#d4d3ae"/>
+ <path d="M200 240Q376 231 495 165T677 122V275H200Z" fill="#95b29a"/>
+ <path d="M241 168Q355 127 452 209T699 168V300H240Z" fill="#658e79"/>
+ <path d="M220 245H730V410H220Z" fill="#b9ccab"/>
+ <path d="M386 254h85m-27 9h81m-98 14h71m-88 9h150m-127 8h-36" stroke="#fbf2cd" stroke-width="3"/>
+ <path d="M418 77q13-8 21 2q3-10 14-11M390 98q9-5 17 1q3-6 12-7" stroke="#346352" fill="none" stroke-width="2"/>
+ </g><g fill="none" stroke="#a97849"><circle cx="460" cy="192" r="187" stroke-width="5"/><circle cx="460" cy="192" r="195"/></g><rect x="681" width="8" height="391" fill="#875237" opacity=".38"/><rect x="700" width="8" height="391" fill="#875237" opacity=".38"/><rect x="719" width="8" height="391" fill="#875237" opacity=".38"/><rect x="738" width="8" height="391" fill="#875237" opacity=".38"/><rect x="757" width="8" height="391" fill="#875237" opacity=".38"/><rect x="776" width="8" height="391" fill="#875237" opacity=".38"/><rect x="795" width="8" height="391" fill="#875237" opacity=".38"/><rect x="814" width="8" height="391" fill="#875237" opacity=".38"/><g color="#769370"><g transform="translate(315 412) rotate(-24) scale(1.45)"><path d="M0 0Q-15-85 22-154" fill="none" stroke="currentColor" stroke-width="2"/><g transform="translate(0 -8) rotate(-64) scale(1.0)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(-3 -26) rotate(45) scale(0.956)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(-4 -45) rotate(-52) scale(0.912)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(-2 -58) rotate(53) scale(0.868)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(1 -78) rotate(-44) scale(0.8240000000000001)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(6 -97) rotate(52) scale(0.78)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(10 -115) rotate(-33) scale(0.736)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(16 -131) rotate(30) scale(0.692)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(21 -150) rotate(9) scale(0.648)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g></g></g><g color="#325f50"><g transform="translate(323 425) rotate(-52) scale(1.24)"><path d="M0 0Q-15-85 22-154" fill="none" stroke="currentColor" stroke-width="2"/><g transform="translate(0 -8) rotate(-64) scale(1.0)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(-3 -26) rotate(45) scale(0.956)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(-4 -45) rotate(-52) scale(0.912)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(-2 -58) rotate(53) scale(0.868)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(1 -78) rotate(-44) scale(0.8240000000000001)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(6 -97) rotate(52) scale(0.78)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(10 -115) rotate(-33) scale(0.736)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(16 -131) rotate(30) scale(0.692)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(21 -150) rotate(9) scale(0.648)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g></g></g><g color="#30574b"><g transform="translate(762 435) rotate(16) scale(1.4)"><path d="M0 0Q-15-85 22-154" fill="none" stroke="currentColor" stroke-width="2"/><g transform="translate(0 -8) rotate(-64) scale(1.0)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(-3 -26) rotate(45) scale(0.956)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(-4 -45) rotate(-52) scale(0.912)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(-2 -58) rotate(53) scale(0.868)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(1 -78) rotate(-44) scale(0.8240000000000001)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(6 -97) rotate(52) scale(0.78)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(10 -115) rotate(-33) scale(0.736)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(16 -131) rotate(30) scale(0.692)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(21 -150) rotate(9) scale(0.648)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g></g></g><rect width="820" height="424" fill="url(#fog)"/><g transform="translate(283 122) rotate(-3) scale(0.8)"><path fill="#153d38" d="M48 120C2 152-33 116-18 77C-11 57 28 58 35 85Z"/>
+<path fill="#1b3936" d="M20 92C12 29 58-13 112 7C153 21 156 64 148 92L96 149Q77 197 52 180C12 172 13 138 20 92Z"/>
+<path fill="#e6966e" d="M79 113L123 135L109 187L130 201L103 242L36 183Q77 170 79 113"/>
+<path fill="#ba6646" d="M81 120Q89 159 112 176L121 142Z"/>
+<path fill="#f3b78b" d="M132 44Q143 49 148 80L159 96Q161 100 152 102L151 111L147 115L148 121Q143 149 131 148C115 146 92 134 84 113C65 124 56 85 76 90L89 98Q113 87 132 44"/>
+<path fill="#1b3936" d="M58 87Q91 105 118 74Q126 65 133 36L89 49Z"/>
+<g fill="none" stroke-linecap="round" stroke-width="2"><path d="M129 76Q135 74 142 77M130 85Q135 91 143 86M140 87l3 2" stroke="#50342c"/><path d="M149 112Q143 113 139 110M73 99Q77 96 81 105" stroke="#ac5942"/></g>
+<ellipse fill="#df845c" cx="121" cy="102" rx="10" ry="5" opacity=".45"/>
+<path stroke="#efbf84" d="M78 112V131" stroke-width="2"/><circle cx="78" cy="131" r="5" fill="#ffedc1"/>
+<g fill="none" stroke="#adc4a7" opacity=".38"><path d="M23 93C21 48 52-2 112 18M31 86Q43 15 112 20M36 83Q55 25 103 26M34 143Q39 162 62 166M-8 82Q3 61 25 82"/></g>
+<path d="M20 86L-8 150" stroke="#c28250" stroke-width="6"/><path d="M23 84l38-66" stroke="#c28759" stroke-width="3"/><circle cx="62" cy="17" r="6" fill="#cd8b54"/>
+<path fill="#f6e1bb" d="M-30 368Q-24 217 44 182L64 168L123 207L112 182C149 200 171 262 181 368Z"/>
+<path fill="#df9965" d="M-51 368Q-41 230 35 186L58 174Q122 227 139 280L174 368Z"/>
+<path fill="#efbc84" d="M27 191L53 176Q101 221 135 277L120 308Q81 218 27 191"/>
+<path fill="#bd6949" d="M43 240Q77 220 111 261L155 368H4Z"/>
+<path d="M4 367L22 268Q50 208 94 258L139 312L207 332V367Z" fill="#e9ad74"/><path d="M42 246Q76 228 112 298" fill="none" stroke="#ffda99" stroke-width="3"/></g><g transform="translate(687 70) rotate(7) scale(0.91)"><g transform="scale(-1 1)"><path fill="#292f2c" d="M48 120C2 152-33 116-18 77C-11 57 28 58 35 85Z"/>
+<path fill="#292f2c" d="M20 92C12 29 58-13 112 7C153 21 156 64 148 92L96 149Q77 197 52 180C12 172 13 138 20 92Z"/>
+<path fill="#e6966e" d="M79 113L123 135L109 187L130 201L103 242L36 183Q77 170 79 113"/>
+<path fill="#ba6646" d="M81 120Q89 159 112 176L121 142Z"/>
+<path fill="#f3b78b" d="M132 44Q143 49 148 80L159 96Q161 100 152 102L151 111L147 115L148 121Q143 149 131 148C115 146 92 134 84 113C65 124 56 85 76 90L89 98Q113 87 132 44"/>
+<path fill="#292f2c" d="M58 87Q91 105 118 74Q126 65 133 36L89 49Z"/>
+<g fill="none" stroke-linecap="round" stroke-width="2"><path d="M129 76Q135 74 142 77M130 85Q135 91 143 86M140 87l3 2" stroke="#50342c"/><path d="M149 112Q143 113 139 110M73 99Q77 96 81 105" stroke="#ac5942"/></g>
+<ellipse fill="#df845c" cx="121" cy="102" rx="10" ry="5" opacity=".45"/>
+<path stroke="#efbf84" d="M78 112V131" stroke-width="2"/><circle cx="78" cy="131" r="5" fill="#ffedc1"/>
+<g fill="none" stroke="#adc4a7" opacity=".38"><path d="M23 93C21 48 52-2 112 18M31 86Q43 15 112 20M36 83Q55 25 103 26M34 143Q39 162 62 166M-8 82Q3 61 25 82"/></g>
+<path d="M-43 383Q-31 190 58 170L111 208L117 172Q167 189 179 250L214 380Z" fill="#306859"/>
+ <path d="M53 167L109 203L115 165L138 179L93 286L87 221L34 179Z" fill="#ebd9ae"/>
+ <path d="M44 174L99 218L120 169L129 175L91 272L86 228L36 180Z" fill="#fef4d9"/>
+ <path d="M136 175Q160 191 167 208L90 302L85 243Z" fill="#214e45"/>
+ <path d="M55 210Q2 181-13 263L-17 364L169 364L164 312L79 296Z" fill="#497f65"/>
+ <path fill="#286151" d="M48 216Q61 242 72 308L150 335L70 326Z"/>
+ <path d="M46 335Q104 302 158 316L169 354L22 364Z" fill="#619177"/>
+ <path d="M-18 76Q-25 41 6 27Q28 15 52 47L40 98Z" fill="#292f2c"/>
+ <path d="M11 68Q-2 43 19 35M10 79Q29 66 33 46" fill="none" stroke="#646353"/>
+ <circle cx="23" cy="69" r="6" fill="#f0d48e"/><circle cx="14" cy="80" r="4" fill="#fff0b5"/>
+ <path d="M83 126L84 135" stroke="#fae4b3" stroke-width="2"/>
+ <g transform="translate(135 242) rotate(-5)"><rect width="37" height="15" rx="2" fill="#ead9ad"/><path stroke="#78512d" stroke-width="1.5" d="M5 5h27M5 10h16"/></g></g></g><path fill="#b5794e" d="M353 387H820V424H339Z"/><path fill="#77533b" d="M365 407H820V424H359Z"/>
+ <ellipse cx="603" cy="391" rx="112" ry="9" fill="#8e5030" opacity=".55"/><g transform="translate(540 368) rotate(0) scale(0.86)"><g transform="translate(0 0) rotate(0) scale(1.0)"><rect width="145" height="25" rx="12" fill="#b1c5a1"/><path d="M12 7H136M12 10H136" stroke="#fff7dc" opacity=".8"/><path d="M22 19Q9 14 19 12H134" stroke="#ae8857" fill="none" opacity=".5"/></g><g transform="translate(5 -24) rotate(0) scale(0.955)"><rect width="145" height="25" rx="12" fill="#e7be85"/><path d="M12 7H136M12 10H136" stroke="#fff7dc" opacity=".8"/><path d="M22 19Q9 14 19 12H134" stroke="#ae8857" fill="none" opacity=".5"/></g><g transform="translate(10 -48) rotate(0) scale(0.91)"><rect width="145" height="25" rx="12" fill="#f6e1bc"/><path d="M12 7H136M12 10H136" stroke="#fff7dc" opacity=".8"/><path d="M22 19Q9 14 19 12H134" stroke="#ae8857" fill="none" opacity=".5"/></g></g><g transform="translate(480 320) rotate(0) scale(0.89)"><path d="M4 36Q4 22 14 20V9H33V20Q44 21 44 36V78H4Z" fill="#915332"/><path d="M9 36L9 72" stroke="#dcac69" stroke-width="4" opacity=".6"/><rect x="12" y="5" width="23" height="15" fill="#323932"/><rect x="3" y="38" width="42" height="28" fill="#fbe8be"/><path d="M23 60Q12 48 23 42Q34 50 23 60" fill="#2b5b4a"/></g><g transform="translate(435 338) rotate(0) scale(0.68)"><path d="M4 36Q4 22 14 20V9H33V20Q44 21 44 36V78H4Z" fill="#915332"/><path d="M9 36L9 72" stroke="#dcac69" stroke-width="4" opacity=".6"/><rect x="12" y="5" width="23" height="15" fill="#323932"/><rect x="3" y="38" width="42" height="28" fill="#fbe8be"/><path d="M23 60Q12 48 23 42Q34 50 23 60" fill="#2b5b4a"/></g><g color="#1f5347"><g transform="translate(747 484) rotate(28) scale(1.05)"><path d="M0 0Q-15-85 22-154" fill="none" stroke="currentColor" stroke-width="2"/><g transform="translate(0 -8) rotate(-64) scale(1.0)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(-3 -26) rotate(45) scale(0.956)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(-4 -45) rotate(-52) scale(0.912)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(-2 -58) rotate(53) scale(0.868)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(1 -78) rotate(-44) scale(0.8240000000000001)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(6 -97) rotate(52) scale(0.78)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(10 -115) rotate(-33) scale(0.736)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(16 -131) rotate(30) scale(0.692)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(21 -150) rotate(9) scale(0.648)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g></g></g><g color="#42775a"><g transform="translate(739 461) rotate(-12) scale(0.8)"><path d="M0 0Q-15-85 22-154" fill="none" stroke="currentColor" stroke-width="2"/><g transform="translate(0 -8) rotate(-64) scale(1.0)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(-3 -26) rotate(45) scale(0.956)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(-4 -45) rotate(-52) scale(0.912)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(-2 -58) rotate(53) scale(0.868)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(1 -78) rotate(-44) scale(0.8240000000000001)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(6 -97) rotate(52) scale(0.78)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(10 -115) rotate(-33) scale(0.736)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(16 -131) rotate(30) scale(0.692)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(21 -150) rotate(9) scale(0.648)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g></g></g><g color="#8dac7f"><g transform="translate(196 490) rotate(-58) scale(0.9)"><path d="M0 0Q-15-85 22-154" fill="none" stroke="currentColor" stroke-width="2"/><g transform="translate(0 -8) rotate(-64) scale(1.0)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(-3 -26) rotate(45) scale(0.956)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(-4 -45) rotate(-52) scale(0.912)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(-2 -58) rotate(53) scale(0.868)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(1 -78) rotate(-44) scale(0.8240000000000001)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(6 -97) rotate(52) scale(0.78)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(10 -115) rotate(-33) scale(0.736)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(16 -131) rotate(30) scale(0.692)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(21 -150) rotate(9) scale(0.648)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g></g></g><g color="#245d50"><g transform="translate(260 501) rotate(-35) scale(1.05)"><path d="M0 0Q-15-85 22-154" fill="none" stroke="currentColor" stroke-width="2"/><g transform="translate(0 -8) rotate(-64) scale(1.0)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(-3 -26) rotate(45) scale(0.956)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(-4 -45) rotate(-52) scale(0.912)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(-2 -58) rotate(53) scale(0.868)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(1 -78) rotate(-44) scale(0.8240000000000001)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(6 -97) rotate(52) scale(0.78)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(10 -115) rotate(-33) scale(0.736)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(16 -131) rotate(30) scale(0.692)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(21 -150) rotate(9) scale(0.648)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g></g></g><rect width="820" height="424" filter="url(#papergrain)" opacity=".10" style="mix-blend-mode:multiply"/></svg></div><div class="title"><div class="kicker">服务定价研究　 /　 轮钟与点钟</div>
+<h1>芳疗师定价，<br>为什么选指定费？</h1>
+<p>建议保留轮钟，按等级固定收取指定费。让新客有机会认识芳疗师，也让好服务带来回头客。</p></div></div></div>
+<div class="wrap layout"><aside><div class="navtitle">阅读目录</div><nav><a href="#ch1"><i>01</i>两种定价机制</a><a href="#ch2"><i>02</i>通用券与新客</a><a href="#ch3"><i>03</i>晋级与单量</a><a href="#ch4"><i>04</i>顾客认可与分成</a><a href="#ch5"><i>05</i>轮钟与门店调度</a><a href="#ch6"><i>06</i>薪酬与再次预约</a><a href="#ch7"><i>07</i>八项经营风险</a><a href="#ch8"><i>08</i>最终建议</a></nav><a class="back" href="#top">↑　回到开头</a></aside>
+<main><section id="ch1"><h2><i>一</i><span>芳疗师定价机制的选择</span></h2><div class="short">建议在统一的基础项目价格上，按芳疗师等级固定收取指定费。只有顾客主动选人时才适用，本文金额均为讨论示例。</div><figure class="fig f1" aria-label="同一位 L2 服务，为什么相差 20 元？"><div class="kind">图 01　/　两笔订单 · 自营示例</div><h3>同一位 L2 服务，为什么相差 20 元？</h3><div class="bills"><div><div class="tag">轮钟　·　门店安排</div><strong>178<small> 元</small></strong><div>基础项目 178 元</div><b>碰巧轮到 L2，不补差</b></div><div><div class="tag">点钟　·　顾客主动选人</div><strong>198<small> 元</small></strong><div>基础项目 178 元 ＋ 指定费 20 元</div><b>提前确认由这位 L2 服务</b></div></div><figcaption>指定费对应的是顾客主动选择并确认人选。若分级定价也只在点名时加价，两种规则对顾客的收费结果就相同。</figcaption></figure><div data-source="1" class="prose"><h3>1. 背景与经营目标</h3></div><div data-source="2" class="prose"><p>目前隅间采用轮钟机制，芳疗师的服务机会主要由门店统一分配。</p></div><div data-source="3" class="prose"><p>随着门店数量增加、市场竞争加剧以及部分门店营收下降，隅间需要进一步提高服务品质、新客留存率和老客复购率，降低对持续拉新的依赖。</p></div><div data-source="4" class="prose"><p>现有轮钟机制可能存在以下问题。</p></div><div data-source="5" class="prose"><ul>
+<li>芳疗师提供更优质的服务，未必能够获得更多的服务机会。</li>
+<li>芳疗师缺少主动经营客户关系的经济激励。</li>
+<li>优秀芳疗师与普通芳疗师之间的收益差距可能不足。</li>
+<li>用户对某位芳疗师的认可，难以直接转化为芳疗师的额外收益。</li>
+</ul></div><div data-source="6" class="prose"><p>因此，我们希望通过调整定价及分配机制，让芳疗师有动力主动提升服务品质，并从中获得收益。</p></div><div data-source="7" class="prose"><p class="point"><strong>理想情况下，形成以下正向循环。</strong></p></div><figure class="fig f2" aria-label="服务口碑如何变成下一笔订单？"><div class="kind">图 02　/　经营假设</div><h3>服务口碑如何变成下一笔订单？</h3><div data-source="8" class="pathway"><span><small>01</small>芳疗师提升服务品质</span><span><small>02</small>用户满意度提高</span><span><small>03</small>用户复购、主动指定芳疗师</span><span><small>04</small>芳疗师获得更多订单及额外收入</span><span><small>05</small>芳疗师更愿意提升服务品质</span><span><small>06</small>门店整体留存率及经营收益提高</span></div><figcaption>顾客回到隅间与再次指定同一位芳疗师，可以分别发生。两项都值得观察。</figcaption></figure><div data-source="9" class="prose"><p>这套循环是我们希望验证的经营假设。</p></div><div data-source="10" class="prose"><h3>2. 两种定价机制对比</h3></div><div data-source="11" class="prose"><p>以下以同一服务项目为例，金额仅用于方案比较。</p></div><div data-source="12" class="prose keep"><div class="tablebox"><table class="cols3">
+<thead>
+<tr>
+<th>对比维度</th>
+<th>方案 A：芳疗师分级定价</th>
+<th>方案 B：轮钟＋指定费</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">定价逻辑</th>
+<td data-label="方案 A：芳疗师分级定价">根据提供服务的人决定价格</td>
+<td data-label="方案 B：轮钟＋指定费">基础服务统一定价，主动指定额外收费</td>
+</tr>
+<tr>
+<th scope="row">L1 芳疗师</th>
+<td data-label="方案 A：芳疗师分级定价">178 元</td>
+<td data-label="方案 B：轮钟＋指定费">178 元</td>
+</tr>
+<tr>
+<th scope="row">L2 芳疗师</th>
+<td data-label="方案 A：芳疗师分级定价">198 元</td>
+<td data-label="方案 B：轮钟＋指定费">178 元＋20 元指定费</td>
+</tr>
+<tr>
+<th scope="row">用户是否需要选人</th>
+<td data-label="方案 A：芳疗师分级定价">通常需要提前选择</td>
+<td data-label="方案 B：轮钟＋指定费">可以选择，也可以不选择</td>
+</tr>
+<tr>
+<th scope="row">不指定，轮到 L2</th>
+<td data-label="方案 A：芳疗师分级定价">需要另外制定补差或结算规则</td>
+<td data-label="方案 B：轮钟＋指定费">178 元</td>
+</tr>
+<tr>
+<th scope="row">芳疗师升级</th>
+<td data-label="方案 A：芳疗师分级定价">服务价格随之上涨</td>
+<td data-label="方案 B：轮钟＋指定费">基础服务价格不变，指定费上涨</td>
+</tr>
+<tr>
+<th scope="row">芳疗师增收方式</th>
+<td data-label="方案 A：芳疗师分级定价">提高服务单价</td>
+<td data-label="方案 B：轮钟＋指定费">获得更多付费指定及相应分成</td>
+</tr>
+<tr>
+<th scope="row">核心激励</th>
+<td data-label="方案 A：芳疗师分级定价">提升自身等级及服务价值</td>
+<td data-label="方案 B：轮钟＋指定费">让更多用户愿意再次选择自己</td>
+</tr>
+</tbody>
+</table></div></div><div data-source="13" class="prose"><p>常乐目前观察到的模式更接近方案 A，且同等级芳疗师也可能存在不同报价。其具体定价权限和线下派单机制尚未核实。</p></div><div data-source="14" class="prose"><p>从隅间目前的经营模式来看，<strong>更建议选择方案 B，保留轮钟，同时引入指定费。</strong></p></div></section><section id="ch2"><h2><i>二</i><span>为什么指定费机制可能更适合隅间？</span></h2><div class="short">保留轮钟，既能让不同渠道卖出的通用券继续使用，也给新入职芳疗师接触新客的机会。</div><div data-source="16" class="prose"><h3>01｜保留统一的商品体系，兼容现有销售渠道</h3></div><div data-source="17" class="prose"><p>目前隅间有大量订单来自美团、抖音等第三方平台，这些平台销售的商品通常具有标准化的特点。</p></div><div data-source="18" class="prose"><p>例如，用户购买的是一个服务项目，购买时并不知道最终由哪位芳疗师提供服务。</p></div><div data-source="19" class="prose"><p>如果采用芳疗师分级定价，就会遇到一个问题。</p></div><div data-source="20" class="prose"><p class="point"><strong>用户购买了一张 178 元的通用券，到店时只有 L2 芳疗师空闲。</strong></p></div><figure class="fig f3" aria-label="只有 L2 空闲，门店如何接这一单？"><div class="kind">图 03　/　通用券到店</div><h3>只有 L2 空闲，门店如何接这一单？</h3><div class="lane"><div><span>通用券只覆盖 L1</span><span>等待或协商补差</span><span>顾客可能放弃</span></div><div><span>通用券覆盖项目</span><span>门店轮派 L2</span><span>按原券履约</span></div></div><figcaption>采用轮钟加指定费时，顾客未点名就不补差。主动点名须先核对原券条款，并在服务前告知费用。</figcaption></figure><div data-source="21" class="prose"><div class="tablebox"><table class="cols2">
+<thead>
+<tr>
+<th>处理方式</th>
+<th>带来的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">要求用户补 20 元</th>
+<td data-label="带来的问题">用户可能认为存在隐性消费</td>
+</tr>
+<tr>
+<th scope="row">等待 L1 芳疗师</th>
+<td data-label="带来的问题">增加用户等待时间，同时造成 L2 闲置</td>
+</tr>
+<tr>
+<th scope="row">L2 按 178 元提供服务</th>
+<td data-label="带来的问题">需要重新明确等级价格与提成规则</td>
+</tr>
+<tr>
+<th scope="row">针对每个等级销售不同商品</th>
+<td data-label="带来的问题">增加商品、营销、库存及用户选择的复杂度</td>
+</tr>
+</tbody>
+</table></div></div><div data-source="22" class="prose"><p>采用指定费机制后，问题就简单很多。</p></div><div data-source="23" class="prose"><ul>
+<li>用户购买的是标准化服务项目。</li>
+<li>门店可以安排任何符合服务要求的芳疗师。</li>
+<li>用户主动指定某位芳疗师时，才产生相应费用。</li>
+</ul></div><div data-source="24" class="prose"><p>这也意味着，未来无论是美团、抖音、小程序、直播团购、储值套餐还是营销赠券，都可以继续基于统一的基础商品体系开展业务。第三方券的额外收费仍须符合原有券条款。</p></div><div data-source="25" class="prose"><p class="point"><strong>隅间可以在不大规模重构现有商品体系的情况下，引入芳疗师差异化的激励机制。</strong></p></div><div data-source="26" class="prose"><h3>02｜保留轮钟，为芳疗师提供持续获客的机会</h3></div><div data-source="27" class="prose"><p>如果完全采用用户自主选择芳疗师的模式，用户通常更容易选择以下人员。</p></div><div data-source="28" class="prose"><ul>
+<li>历史服务订单多的芳疗师。</li>
+<li>用户评价高的芳疗师。</li>
+<li>等级较高的芳疗师。</li>
+<li>已经积累大量熟客的芳疗师。</li>
+</ul></div><div data-source="29" class="prose"><p>长期下来，可能形成马太效应。</p></div><div data-source="30" class="prose"><p>优秀芳疗师获得越来越多的订单，新入职芳疗师由于缺少服务记录、评价和熟客，反而缺少证明自己的机会。</p></div><div data-source="31" class="prose"><p>这对于持续扩张、不断招聘新人的隅间来说，可能是一个比较大的问题。</p></div><div data-source="32" class="prose"><p>而保留轮钟之后，可以形成两种不同的订单来源。</p></div><figure class="fig f4" aria-label="从第一次轮钟，到下一次主动点名"><div class="kind">图 04　/　回头客的选择 · 情境示例</div><h3>从第一次轮钟，到下一次主动点名</h3><div class="strip"><div><svg role="img" aria-labelledby="visit0-title visit0-desc" viewBox="0 0 220 142" xmlns="http://www.w3.org/2000/svg"><title id="visit0-title">新客到店，选择轮钟</title><desc id="visit0-desc">新客到店，选择轮钟</desc><rect width="220" height="142" fill="#e2e3c7"/><g transform="translate(80 10) rotate(0) scale(0.44)"><path fill="#d7c5a0" d="M0 0L104 27V325H0Z"/><path fill="#ebdab7" d="M104 27L304 0V325H104Z"/>
+<path fill="#ac835b" d="M0 0L104 27L304 0V16L104 44L0 17Z"/><path fill="#f6e3bf" d="M-12-2L104 20L321-5L304-22L92-23Z"/>
+<path fill="#274e43" d="M131 325V163A73 73 0 0 1 277 163V325Z"/>
+<path fill="#76917b" d="M139 325V164A65 65 0 0 1 269 164V325Z"/>
+<path fill="#f7d498" d="M152 325V164A52 52 0 0 1 256 164V325Z"/>
+<path fill="#b78553" d="M157 325V166A47 47 0 0 1 251 166V325Z"/>
+<path fill="#674d38" d="M163 325V166A41 41 0 0 1 245 166V325Z"/>
+<path fill="#cf995c" d="M184 325V173A31 31 0 0 1 245 173V325Z"/>
+<path fill="#ffe1a8" d="M193 325V175A26 26 0 0 1 245 175V325Z"/>
+<path stroke="#8c613e" stroke-width="4" d="M205 112V325M151 174H255M151 303H255"/>
+<path stroke="#ffe0a0" fill="none" stroke-width="3" d="M199 210v30M211 210v30"/>
+<path fill="#a68760" d="M117 306H296L310 321H100ZM96 326H314L337 343H80Z"/>
+<g fill="#33554a"><rect x="27" y="71" rx="19" width="42" height="133"/><text x="48" y="119" fill="#f8e5b7" font-size="22" font-family="Songti SC,serif" text-anchor="middle">隅<tspan x="48" dy="34">间</tspan></text></g></g><g transform="translate(8 40) rotate(0) scale(0.36)"><path fill="#153d38" d="M48 120C2 152-33 116-18 77C-11 57 28 58 35 85Z"/>
+<path fill="#1b3936" d="M20 92C12 29 58-13 112 7C153 21 156 64 148 92L96 149Q77 197 52 180C12 172 13 138 20 92Z"/>
+<path fill="#e6966e" d="M79 113L123 135L109 187L130 201L103 242L36 183Q77 170 79 113"/>
+<path fill="#ba6646" d="M81 120Q89 159 112 176L121 142Z"/>
+<path fill="#f3b78b" d="M132 44Q143 49 148 80L159 96Q161 100 152 102L151 111L147 115L148 121Q143 149 131 148C115 146 92 134 84 113C65 124 56 85 76 90L89 98Q113 87 132 44"/>
+<path fill="#1b3936" d="M58 87Q91 105 118 74Q126 65 133 36L89 49Z"/>
+<g fill="none" stroke-linecap="round" stroke-width="2"><path d="M129 76Q135 74 142 77M130 85Q135 91 143 86M140 87l3 2" stroke="#50342c"/><path d="M149 112Q143 113 139 110M73 99Q77 96 81 105" stroke="#ac5942"/></g>
+<ellipse fill="#df845c" cx="121" cy="102" rx="10" ry="5" opacity=".45"/>
+<path stroke="#efbf84" d="M78 112V131" stroke-width="2"/><circle cx="78" cy="131" r="5" fill="#ffedc1"/>
+<g fill="none" stroke="#adc4a7" opacity=".38"><path d="M23 93C21 48 52-2 112 18M31 86Q43 15 112 20M36 83Q55 25 103 26M34 143Q39 162 62 166M-8 82Q3 61 25 82"/></g>
+<path d="M20 86L-8 150" stroke="#c28250" stroke-width="6"/><path d="M23 84l38-66" stroke="#c28759" stroke-width="3"/><circle cx="62" cy="17" r="6" fill="#cd8b54"/>
+<path fill="#f6e1bb" d="M-30 368Q-24 217 44 182L64 168L123 207L112 182C149 200 171 262 181 368Z"/>
+<path fill="#df9965" d="M-51 368Q-41 230 35 186L58 174Q122 227 139 280L174 368Z"/>
+<path fill="#efbc84" d="M27 191L53 176Q101 221 135 277L120 308Q81 218 27 191"/>
+<path fill="#bd6949" d="M43 240Q77 220 111 261L155 368H4Z"/>
+<path d="M4 367L22 268Q50 208 94 258L139 312L207 332V367Z" fill="#e9ad74"/><path d="M42 246Q76 228 112 298" fill="none" stroke="#ffda99" stroke-width="3"/></g><g color="#60836c"><g transform="translate(217 190) rotate(-20) scale(0.63)"><path d="M0 0Q-15-85 22-154" fill="none" stroke="currentColor" stroke-width="2"/><g transform="translate(0 -8) rotate(-64) scale(1.0)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(-3 -26) rotate(45) scale(0.956)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(-4 -45) rotate(-52) scale(0.912)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(-2 -58) rotate(53) scale(0.868)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(1 -78) rotate(-44) scale(0.8240000000000001)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(6 -97) rotate(52) scale(0.78)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(10 -115) rotate(-33) scale(0.736)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(16 -131) rotate(30) scale(0.692)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(21 -150) rotate(9) scale(0.648)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g></g></g></svg><p><b>01</b>新客到店，选择轮钟</p></div><div><svg role="img" aria-labelledby="visit1-title visit1-desc" viewBox="0 0 220 142" xmlns="http://www.w3.org/2000/svg"><title id="visit1-title">芳疗师有机会展示手法</title><desc id="visit1-desc">芳疗师有机会展示手法</desc><rect width="220" height="142" fill="#eddbbd"/><g color="#709575"><g transform="translate(21 166) rotate(-4) scale(0.8)"><path d="M0 0Q-15-85 22-154" fill="none" stroke="currentColor" stroke-width="2"/><g transform="translate(0 -8) rotate(-64) scale(1.0)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(-3 -26) rotate(45) scale(0.956)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(-4 -45) rotate(-52) scale(0.912)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(-2 -58) rotate(53) scale(0.868)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(1 -78) rotate(-44) scale(0.8240000000000001)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(6 -97) rotate(52) scale(0.78)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(10 -115) rotate(-33) scale(0.736)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(16 -131) rotate(30) scale(0.692)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g><g transform="translate(21 -150) rotate(9) scale(0.648)"><path d="M0 0Q-27-32 0-76Q19-33 0 0" fill="currentColor"/><path d="M0 0Q-4-35 0-67" fill="none" stroke="#f4e5bb" opacity=".34"/></g></g></g><g transform="translate(163 8) rotate(8) scale(0.43)"><g transform="scale(-1 1)"><path fill="#292f2c" d="M48 120C2 152-33 116-18 77C-11 57 28 58 35 85Z"/>
+<path fill="#292f2c" d="M20 92C12 29 58-13 112 7C153 21 156 64 148 92L96 149Q77 197 52 180C12 172 13 138 20 92Z"/>
+<path fill="#e6966e" d="M79 113L123 135L109 187L130 201L103 242L36 183Q77 170 79 113"/>
+<path fill="#ba6646" d="M81 120Q89 159 112 176L121 142Z"/>
+<path fill="#f3b78b" d="M132 44Q143 49 148 80L159 96Q161 100 152 102L151 111L147 115L148 121Q143 149 131 148C115 146 92 134 84 113C65 124 56 85 76 90L89 98Q113 87 132 44"/>
+<path fill="#292f2c" d="M58 87Q91 105 118 74Q126 65 133 36L89 49Z"/>
+<g fill="none" stroke-linecap="round" stroke-width="2"><path d="M129 76Q135 74 142 77M130 85Q135 91 143 86M140 87l3 2" stroke="#50342c"/><path d="M149 112Q143 113 139 110M73 99Q77 96 81 105" stroke="#ac5942"/></g>
+<ellipse fill="#df845c" cx="121" cy="102" rx="10" ry="5" opacity=".45"/>
+<path stroke="#efbf84" d="M78 112V131" stroke-width="2"/><circle cx="78" cy="131" r="5" fill="#ffedc1"/>
+<g fill="none" stroke="#adc4a7" opacity=".38"><path d="M23 93C21 48 52-2 112 18M31 86Q43 15 112 20M36 83Q55 25 103 26M34 143Q39 162 62 166M-8 82Q3 61 25 82"/></g>
+<path d="M-43 383Q-31 190 58 170L111 208L117 172Q167 189 179 250L214 380Z" fill="#306859"/>
+ <path d="M53 167L109 203L115 165L138 179L93 286L87 221L34 179Z" fill="#ebd9ae"/>
+ <path d="M44 174L99 218L120 169L129 175L91 272L86 228L36 180Z" fill="#fef4d9"/>
+ <path d="M136 175Q160 191 167 208L90 302L85 243Z" fill="#214e45"/>
+ <path d="M55 210Q2 181-13 263L-17 364L169 364L164 312L79 296Z" fill="#497f65"/>
+ <path fill="#286151" d="M48 216Q61 242 72 308L150 335L70 326Z"/>
+ <path d="M46 335Q104 302 158 316L169 354L22 364Z" fill="#619177"/>
+ <path d="M-18 76Q-25 41 6 27Q28 15 52 47L40 98Z" fill="#292f2c"/>
+ <path d="M11 68Q-2 43 19 35M10 79Q29 66 33 46" fill="none" stroke="#646353"/>
+ <circle cx="23" cy="69" r="6" fill="#f0d48e"/><circle cx="14" cy="80" r="4" fill="#fff0b5"/>
+ <path d="M83 126L84 135" stroke="#fae4b3" stroke-width="2"/>
+ <g transform="translate(135 242) rotate(-5)"><rect width="37" height="15" rx="2" fill="#ead9ad"/><path stroke="#78512d" stroke-width="1.5" d="M5 5h27M5 10h16"/></g></g></g><g transform="translate(55 123) rotate(0) scale(0.61)"><g transform="translate(0 0) rotate(0) scale(1.0)"><rect width="145" height="25" rx="12" fill="#b1c5a1"/><path d="M12 7H136M12 10H136" stroke="#fff7dc" opacity=".8"/><path d="M22 19Q9 14 19 12H134" stroke="#ae8857" fill="none" opacity=".5"/></g><g transform="translate(5 -24) rotate(0) scale(0.955)"><rect width="145" height="25" rx="12" fill="#e7be85"/><path d="M12 7H136M12 10H136" stroke="#fff7dc" opacity=".8"/><path d="M22 19Q9 14 19 12H134" stroke="#ae8857" fill="none" opacity=".5"/></g><g transform="translate(10 -48) rotate(0) scale(0.91)"><rect width="145" height="25" rx="12" fill="#f6e1bc"/><path d="M12 7H136M12 10H136" stroke="#fff7dc" opacity=".8"/><path d="M22 19Q9 14 19 12H134" stroke="#ae8857" fill="none" opacity=".5"/></g></g><g transform="translate(23 92) rotate(0) scale(0.56)"><path d="M4 36Q4 22 14 20V9H33V20Q44 21 44 36V78H4Z" fill="#915332"/><path d="M9 36L9 72" stroke="#dcac69" stroke-width="4" opacity=".6"/><rect x="12" y="5" width="23" height="15" fill="#323932"/><rect x="3" y="38" width="42" height="28" fill="#fbe8be"/><path d="M23 60Q12 48 23 42Q34 50 23 60" fill="#2b5b4a"/></g></svg><p><b>02</b>芳疗师有机会展示手法</p></div><div><svg role="img" aria-labelledby="visit2-title visit2-desc" viewBox="0 0 220 142" xmlns="http://www.w3.org/2000/svg"><title id="visit2-title">顾客收藏了这位芳疗师</title><desc id="visit2-desc">顾客收藏了这位芳疗师</desc><rect width="220" height="142" fill="#81a28c"/><g transform="translate(20 24) rotate(0) scale(0.41)"><path fill="#153d38" d="M48 120C2 152-33 116-18 77C-11 57 28 58 35 85Z"/>
+<path fill="#1b3936" d="M20 92C12 29 58-13 112 7C153 21 156 64 148 92L96 149Q77 197 52 180C12 172 13 138 20 92Z"/>
+<path fill="#e6966e" d="M79 113L123 135L109 187L130 201L103 242L36 183Q77 170 79 113"/>
+<path fill="#ba6646" d="M81 120Q89 159 112 176L121 142Z"/>
+<path fill="#f3b78b" d="M132 44Q143 49 148 80L159 96Q161 100 152 102L151 111L147 115L148 121Q143 149 131 148C115 146 92 134 84 113C65 124 56 85 76 90L89 98Q113 87 132 44"/>
+<path fill="#1b3936" d="M58 87Q91 105 118 74Q126 65 133 36L89 49Z"/>
+<g fill="none" stroke-linecap="round" stroke-width="2"><path d="M129 76Q135 74 142 77M130 85Q135 91 143 86M140 87l3 2" stroke="#50342c"/><path d="M149 112Q143 113 139 110M73 99Q77 96 81 105" stroke="#ac5942"/></g>
+<ellipse fill="#df845c" cx="121" cy="102" rx="10" ry="5" opacity=".45"/>
+<path stroke="#efbf84" d="M78 112V131" stroke-width="2"/><circle cx="78" cy="131" r="5" fill="#ffedc1"/>
+<g fill="none" stroke="#adc4a7" opacity=".38"><path d="M23 93C21 48 52-2 112 18M31 86Q43 15 112 20M36 83Q55 25 103 26M34 143Q39 162 62 166M-8 82Q3 61 25 82"/></g>
+<path d="M20 86L-8 150" stroke="#c28250" stroke-width="6"/><path d="M23 84l38-66" stroke="#c28759" stroke-width="3"/><circle cx="62" cy="17" r="6" fill="#cd8b54"/>
+<path fill="#f6e1bb" d="M-30 368Q-24 217 44 182L64 168L123 207L112 182C149 200 171 262 181 368Z"/>
+<path fill="#df9965" d="M-51 368Q-41 230 35 186L58 174Q122 227 139 280L174 368Z"/>
+<path fill="#efbc84" d="M27 191L53 176Q101 221 135 277L120 308Q81 218 27 191"/>
+<path fill="#bd6949" d="M43 240Q77 220 111 261L155 368H4Z"/>
+<path fill="#ffeace" d="M219 200L260 131Q263 125 269 127L301 136L259 215Z" stroke="#234440" stroke-width="4"/>
+<path d="M233 203L275 132L303 137Q306 139 304 144L261 217Z" fill="#304b44"/>
+<circle cx="279" cy="141" r="3" fill="#f7dba1"/>
+<path fill="#f3b78b" d="M177 292L198 238L205 198L225 169Q232 166 231 175L222 198L248 185L269 169Q278 161 276 172L267 183Q279 175 278 184L264 202Q260 216 233 231L219 258L203 312Z"/>
+<path stroke="#c87d59" stroke-width="1.7" fill="none" d="M268 183L250 198M266 196L255 206M222 198L215 211"/>
+<path fill="#df9d6c" d="M172 276L195 229L235 249L206 326Z"/>
+<path fill="#f7ce9b" d="M191 233L200 216L241 237L232 256Z"/>
+<path fill="#eba96f" d="M95 250Q32 216 15 279L-4 368H198L234 257L189 228L153 295Z"/>
+<path fill="#ce7f50" d="M9 311Q19 278 34 272L19 368H0ZM99 259L152 295L143 325Z"/>
+<g stroke="#fce1b0" stroke-width="2" fill="none"><path d="M184 236L232 263M182 241L229 268M32 251Q46 233 74 237"/></g></g><g transform="translate(126 13) rotate(6)"><rect width="78" height="127" rx="10" fill="#173c35"/><rect x="4" y="4" width="70" height="117" rx="7" fill="#fff3d7"/><circle cx="39" cy="40" r="26" fill="#d0dfc5"/><g transform="translate(49 17) rotate(0) scale(0.13)"><g transform="scale(-1 1)"><path fill="#292f2c" d="M48 120C2 152-33 116-18 77C-11 57 28 58 35 85Z"/>
+<path fill="#292f2c" d="M20 92C12 29 58-13 112 7C153 21 156 64 148 92L96 149Q77 197 52 180C12 172 13 138 20 92Z"/>
+<path fill="#e6966e" d="M79 113L123 135L109 187L130 201L103 242L36 183Q77 170 79 113"/>
+<path fill="#ba6646" d="M81 120Q89 159 112 176L121 142Z"/>
+<path fill="#f3b78b" d="M132 44Q143 49 148 80L159 96Q161 100 152 102L151 111L147 115L148 121Q143 149 131 148C115 146 92 134 84 113C65 124 56 85 76 90L89 98Q113 87 132 44"/>
+<path fill="#292f2c" d="M58 87Q91 105 118 74Q126 65 133 36L89 49Z"/>
+<g fill="none" stroke-linecap="round" stroke-width="2"><path d="M129 76Q135 74 142 77M130 85Q135 91 143 86M140 87l3 2" stroke="#50342c"/><path d="M149 112Q143 113 139 110M73 99Q77 96 81 105" stroke="#ac5942"/></g>
+<ellipse fill="#df845c" cx="121" cy="102" rx="10" ry="5" opacity=".45"/>
+<path stroke="#efbf84" d="M78 112V131" stroke-width="2"/><circle cx="78" cy="131" r="5" fill="#ffedc1"/>
+<g fill="none" stroke="#adc4a7" opacity=".38"><path d="M23 93C21 48 52-2 112 18M31 86Q43 15 112 20M36 83Q55 25 103 26M34 143Q39 162 62 166M-8 82Q3 61 25 82"/></g>
+<path d="M-43 383Q-31 190 58 170L111 208L117 172Q167 189 179 250L214 380Z" fill="#306859"/>
+ <path d="M53 167L109 203L115 165L138 179L93 286L87 221L34 179Z" fill="#ebd9ae"/>
+ <path d="M44 174L99 218L120 169L129 175L91 272L86 228L36 180Z" fill="#fef4d9"/>
+ <path d="M136 175Q160 191 167 208L90 302L85 243Z" fill="#214e45"/>
+ <path d="M55 210Q2 181-13 263L-17 364L169 364L164 312L79 296Z" fill="#497f65"/>
+ <path fill="#286151" d="M48 216Q61 242 72 308L150 335L70 326Z"/>
+ <path d="M46 335Q104 302 158 316L169 354L22 364Z" fill="#619177"/>
+ <path d="M-18 76Q-25 41 6 27Q28 15 52 47L40 98Z" fill="#292f2c"/>
+ <path d="M11 68Q-2 43 19 35M10 79Q29 66 33 46" fill="none" stroke="#646353"/>
+ <circle cx="23" cy="69" r="6" fill="#f0d48e"/><circle cx="14" cy="80" r="4" fill="#fff0b5"/>
+ <path d="M83 126L84 135" stroke="#fae4b3" stroke-width="2"/>
+ <g transform="translate(135 242) rotate(-5)"><rect width="37" height="15" rx="2" fill="#ead9ad"/><path stroke="#78512d" stroke-width="1.5" d="M5 5h27M5 10h16"/></g></g></g><path fill="#bc6247" d="M39 108L23 91C11 75 35 68 39 83C44 68 67 75 55 91Z"/></g></svg><p><b>03</b>顾客收藏了这位芳疗师</p></div><div><svg role="img" aria-labelledby="visit3-title visit3-desc" viewBox="0 0 220 142" xmlns="http://www.w3.org/2000/svg"><title id="visit3-title">下次回店，主动付费点名</title><desc id="visit3-desc">下次回店，主动付费点名</desc><rect width="220" height="142" fill="#f2dab0"/><circle fill="#e6ad78" cx="107" cy="61" r="48"/><g transform="translate(12 35) rotate(0) scale(0.36)"><path fill="#153d38" d="M48 120C2 152-33 116-18 77C-11 57 28 58 35 85Z"/>
+<path fill="#1b3936" d="M20 92C12 29 58-13 112 7C153 21 156 64 148 92L96 149Q77 197 52 180C12 172 13 138 20 92Z"/>
+<path fill="#e6966e" d="M79 113L123 135L109 187L130 201L103 242L36 183Q77 170 79 113"/>
+<path fill="#ba6646" d="M81 120Q89 159 112 176L121 142Z"/>
+<path fill="#f3b78b" d="M132 44Q143 49 148 80L159 96Q161 100 152 102L151 111L147 115L148 121Q143 149 131 148C115 146 92 134 84 113C65 124 56 85 76 90L89 98Q113 87 132 44"/>
+<path fill="#1b3936" d="M58 87Q91 105 118 74Q126 65 133 36L89 49Z"/>
+<g fill="none" stroke-linecap="round" stroke-width="2"><path d="M129 76Q135 74 142 77M130 85Q135 91 143 86M140 87l3 2" stroke="#50342c"/><path d="M149 112Q143 113 139 110M73 99Q77 96 81 105" stroke="#ac5942"/></g>
+<ellipse fill="#df845c" cx="121" cy="102" rx="10" ry="5" opacity=".45"/>
+<path stroke="#efbf84" d="M78 112V131" stroke-width="2"/><circle cx="78" cy="131" r="5" fill="#ffedc1"/>
+<g fill="none" stroke="#adc4a7" opacity=".38"><path d="M23 93C21 48 52-2 112 18M31 86Q43 15 112 20M36 83Q55 25 103 26M34 143Q39 162 62 166M-8 82Q3 61 25 82"/></g>
+<path d="M20 86L-8 150" stroke="#c28250" stroke-width="6"/><path d="M23 84l38-66" stroke="#c28759" stroke-width="3"/><circle cx="62" cy="17" r="6" fill="#cd8b54"/>
+<path fill="#f6e1bb" d="M-30 368Q-24 217 44 182L64 168L123 207L112 182C149 200 171 262 181 368Z"/>
+<path fill="#df9965" d="M-51 368Q-41 230 35 186L58 174Q122 227 139 280L174 368Z"/>
+<path fill="#efbc84" d="M27 191L53 176Q101 221 135 277L120 308Q81 218 27 191"/>
+<path fill="#bd6949" d="M43 240Q77 220 111 261L155 368H4Z"/>
+<path d="M4 367L22 268Q50 208 94 258L139 312L207 332V367Z" fill="#e9ad74"/><path d="M42 246Q76 228 112 298" fill="none" stroke="#ffda99" stroke-width="3"/></g><g transform="translate(195 21) rotate(7) scale(0.38)"><g transform="scale(-1 1)"><path fill="#292f2c" d="M48 120C2 152-33 116-18 77C-11 57 28 58 35 85Z"/>
+<path fill="#292f2c" d="M20 92C12 29 58-13 112 7C153 21 156 64 148 92L96 149Q77 197 52 180C12 172 13 138 20 92Z"/>
+<path fill="#e6966e" d="M79 113L123 135L109 187L130 201L103 242L36 183Q77 170 79 113"/>
+<path fill="#ba6646" d="M81 120Q89 159 112 176L121 142Z"/>
+<path fill="#f3b78b" d="M132 44Q143 49 148 80L159 96Q161 100 152 102L151 111L147 115L148 121Q143 149 131 148C115 146 92 134 84 113C65 124 56 85 76 90L89 98Q113 87 132 44"/>
+<path fill="#292f2c" d="M58 87Q91 105 118 74Q126 65 133 36L89 49Z"/>
+<g fill="none" stroke-linecap="round" stroke-width="2"><path d="M129 76Q135 74 142 77M130 85Q135 91 143 86M140 87l3 2" stroke="#50342c"/><path d="M149 112Q143 113 139 110M73 99Q77 96 81 105" stroke="#ac5942"/></g>
+<ellipse fill="#df845c" cx="121" cy="102" rx="10" ry="5" opacity=".45"/>
+<path stroke="#efbf84" d="M78 112V131" stroke-width="2"/><circle cx="78" cy="131" r="5" fill="#ffedc1"/>
+<g fill="none" stroke="#adc4a7" opacity=".38"><path d="M23 93C21 48 52-2 112 18M31 86Q43 15 112 20M36 83Q55 25 103 26M34 143Q39 162 62 166M-8 82Q3 61 25 82"/></g>
+<path d="M-43 383Q-31 190 58 170L111 208L117 172Q167 189 179 250L214 380Z" fill="#306859"/>
+ <path d="M53 167L109 203L115 165L138 179L93 286L87 221L34 179Z" fill="#ebd9ae"/>
+ <path d="M44 174L99 218L120 169L129 175L91 272L86 228L36 180Z" fill="#fef4d9"/>
+ <path d="M136 175Q160 191 167 208L90 302L85 243Z" fill="#214e45"/>
+ <path d="M55 210Q2 181-13 263L-17 364L169 364L164 312L79 296Z" fill="#497f65"/>
+ <path fill="#286151" d="M48 216Q61 242 72 308L150 335L70 326Z"/>
+ <path d="M46 335Q104 302 158 316L169 354L22 364Z" fill="#619177"/>
+ <path d="M-18 76Q-25 41 6 27Q28 15 52 47L40 98Z" fill="#292f2c"/>
+ <path d="M11 68Q-2 43 19 35M10 79Q29 66 33 46" fill="none" stroke="#646353"/>
+ <circle cx="23" cy="69" r="6" fill="#f0d48e"/><circle cx="14" cy="80" r="4" fill="#fff0b5"/>
+ <path d="M83 126L84 135" stroke="#fae4b3" stroke-width="2"/>
+ <g transform="translate(135 242) rotate(-5)"><rect width="37" height="15" rx="2" fill="#ead9ad"/><path stroke="#78512d" stroke-width="1.5" d="M5 5h27M5 10h16"/></g></g></g><g transform="translate(83 135) rotate(0) scale(0.35)"><g transform="translate(0 0) rotate(0) scale(1.0)"><rect width="145" height="25" rx="12" fill="#b1c5a1"/><path d="M12 7H136M12 10H136" stroke="#fff7dc" opacity=".8"/><path d="M22 19Q9 14 19 12H134" stroke="#ae8857" fill="none" opacity=".5"/></g><g transform="translate(5 -24) rotate(0) scale(0.955)"><rect width="145" height="25" rx="12" fill="#e7be85"/><path d="M12 7H136M12 10H136" stroke="#fff7dc" opacity=".8"/><path d="M22 19Q9 14 19 12H134" stroke="#ae8857" fill="none" opacity=".5"/></g><g transform="translate(10 -48) rotate(0) scale(0.91)"><rect width="145" height="25" rx="12" fill="#f6e1bc"/><path d="M12 7H136M12 10H136" stroke="#fff7dc" opacity=".8"/><path d="M22 19Q9 14 19 12H134" stroke="#ae8857" fill="none" opacity=".5"/></g></g></svg><p><b>04</b>下次回店，主动付费点名</p></div></div><figcaption>轮钟给新人获得第一批顾客的机会。只有顾客愿意再来并主动选择，这次服务才可能带来下一笔指定收入。</figcaption></figure><div data-source="33" class="prose"><div class="tablebox"><table class="cols3">
+<thead>
+<tr>
+<th>订单类型</th>
+<th>经营意义</th>
+<th>芳疗师获得的价值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">轮钟订单</th>
+<td data-label="经营意义">隅间为芳疗师提供客户资源</td>
+<td data-label="芳疗师获得的价值">获得基础收入及建立客户关系的机会</td>
+</tr>
+<tr>
+<th scope="row">指定订单</th>
+<td data-label="经营意义">用户主动认可并选择芳疗师</td>
+<td data-label="芳疗师获得的价值">获得额外收入及持续复购的机会</td>
+</tr>
+</tbody>
+</table></div></div><div data-source="34" class="prose"><p>芳疗师通过轮钟接触新客户，通过优质服务获得用户认可，再通过下一次指定获得额外收益。</p></div><div data-source="35" class="prose"><p class="point"><strong>轮钟是平台给芳疗师提供的获客机会，点钟是芳疗师通过自身服务能力获得的经营成果。</strong></p></div><div data-source="36" class="prose"><p>这样既保留了新人的成长空间，又能够让优秀芳疗师获得更多回报。</p></div></section><section id="ch3"><div class="short">晋级后，轮钟基础价不变。与所有订单都涨价相比，价格变化只影响主动指定的顾客。老客是否因此放弃点名仍需观察。</div><div data-source="37" class="prose"><h3>03｜避免芳疗师升级后，反而面临收入下降</h3></div><div data-source="38" class="prose"><p>分级定价存在一个潜在的矛盾。</p></div><div data-source="39" class="prose"><p>芳疗师经过努力，从 L1 升级到 L2，服务价格从 178 元上涨到 198 元。</p></div><div data-source="40" class="prose"><p>但用户是否愿意接受这次涨价？</p></div><div data-source="41" class="prose"><p>按照这个价格变化计算，假设该项目全部订单均按新价格成交，在项目结构等其他条件相同的情况下，<strong>如果订单量下降超过约 10.1%，芳疗师的总产值就会低于升级前。</strong></p></div><div data-source="42" class="prose"><p>可能出现这样的情况。</p></div><figure class="fig f5" aria-label="涨价后单量下降，晋级未必能增收"><div class="kind">图 05　/　涨价风险</div><h3>涨价后单量下降，晋级未必能增收</h3><div data-source="43" class="pathway"><span><small>01</small>芳疗师努力提升服务品质</span><span><small>02</small>成功晋级</span><span><small>03</small>服务价格上涨</span><span><small>04</small>部分价格敏感用户流失</span><span><small>05</small>订单数量下降</span><span><small>06</small>实际产值甚至收入下降</span></div><figcaption>若同一项目每单都从 178 元涨至 198 元，产值持平时允许的单量降幅约为 10.1%（1 − 178 ÷ 198）。</figcaption></figure><div data-source="44" class="prose"><p>这会让公司的晋升激励机制出现矛盾。</p></div><div data-source="45" class="prose"><p>而采用指定费机制后，芳疗师升级不会直接改变所有用户购买基础服务的价格。</p></div><div data-source="46" class="prose"><div class="tablebox"><table class="cols3">
+<thead>
+<tr>
+<th>消费场景</th>
+<th>L1</th>
+<th>升级至 L2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">轮钟订单</th>
+<td data-label="L1">178 元</td>
+<td data-label="升级至 L2">178 元</td>
+</tr>
+<tr>
+<th scope="row">主动指定订单</th>
+<td data-label="L1">178 元</td>
+<td data-label="升级至 L2">198 元</td>
+</tr>
+<tr>
+<th scope="row">价格变化影响范围</th>
+<td data-label="L1">—</td>
+<td data-label="升级至 L2">主要影响主动指定的用户</td>
+</tr>
+</tbody>
+</table></div></div><figure class="fig f6" aria-label="单量下降多少，会抵消涨价收益？"><div class="kind">图 06　/　互动测算 · 晋级前后</div><h3>单量下降多少，会抵消涨价收益？</h3><div class="calc"><div class="sliders"><label>全部涨价时的单量降幅<output id="lossV">5 %</output><input type="range" id="loss" min="0" max="30" value="5" step="0.5" data-unit="%"></label><label>仅指定加价后的总单量降幅<output id="baseLossV">5 %</output><input type="range" id="baseLoss" min="0" max="30" value="5" step="0.5" data-unit="%"></label><label>剩余订单中付费指定占比<output id="ratioV">30 %</output><input type="range" id="ratio" min="0" max="100" value="30" step="1" data-unit="%"></label></div>
+<div class="bar teal"><span>晋级前</span><div><i style="width:86.95652%"></i></div><b>100.00</b></div><div class="bar coral"><span>全部涨价</span><div><i id="ca"></i></div><b id="caval"></b></div><div class="bar teal"><span>仅指定加价</span><div><i id="cb"></i></div><b id="cbval"></b></div>
+<div class="outcome" aria-live="polite"><span id="outA"></span><span id="outB"></span></div>
+<div id="limit"></div><div class="formulas">晋级前该项目成交总额设为 100。全部涨价按每单 198 元计算。仅指定加价时，平均每单为 178 元加上 20 元乘以付费指定占比。</div>
+<button type="button" class="reset">恢复示例</button></div><figcaption>滑块为情境假设，并非门店数据。这里比较该项目含指定费的成交总额，不代表个人到手收入或公司的晋级考核口径。</figcaption></figure><div data-source="47" class="prose"><p>芳疗师仍然可以通过轮钟获得基础订单，同时通过用户主动指定获得额外收益。</p></div><div data-source="48" class="prose"><p>当然，指定费上涨也可能导致部分老客放弃指定，因此升级后依然需要观察订单量、指定率、产值及实际收入的变化。</p></div><div data-source="49" class="prose"><p class="point"><strong>相比所有订单统一涨价，指定费机制能够缩小价格上涨的影响范围。</strong></p></div></section><section id="ch4"><div class="short">等级可以体现服务与经营表现。芳疗师能拿到多少额外收入，还取决于有多少顾客愿意选择自己。</div><div data-source="50" class="prose"><h3>04｜让芳疗师的收益与用户认可程度建立更直接的联系</h3></div><div data-source="51" class="prose"><p>分级定价和指定费虽然都属于差异化定价，但两者的激励方向有所不同。</p></div><div data-source="52" class="prose"><p>分级定价下，芳疗师升级之后，即使服务的是一位完全不认识自己的新客户，也可能因为等级较高而获得更高的服务收入。</p></div><div data-source="53" class="prose"><p>指定费机制下，芳疗师想获得更多指定收入，就需要让更多用户愿意主动选择自己。</p></div><div data-source="54" class="prose"><p>这可能促使芳疗师更加关注以下事情。</p></div><div data-source="55" class="prose"><ul>
+<li>如何让第一次接受服务的用户愿意再次到店？</li>
+<li>如何让用户记住自己的服务特点？</li>
+<li>如何提高用户对服务的满意度？</li>
+<li>如何让老客户愿意持续选择自己？</li>
+<li>如何让用户认为自己的服务值得额外支付费用？</li>
+</ul></div><div data-source="56" class="prose"><p>这与隅间希望提高新客留存和老客复购的经营目标具有更直接的联系。</p></div><div data-source="57" class="prose"><p>同时，芳疗师的评价体系依然可以保留。</p></div><div data-source="58" class="prose"><div class="tablebox"><table class="cols2">
+<thead>
+<tr>
+<th>评价维度</th>
+<th>评价目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">新客留存</th>
+<td data-label="评价目的">判断芳疗师能否将新客户转化为持续消费的客户</td>
+</tr>
+<tr>
+<th scope="row">老客经营</th>
+<td data-label="评价目的">判断芳疗师能否持续维护客户关系</td>
+</tr>
+<tr>
+<th scope="row">产值</th>
+<td data-label="评价目的">判断芳疗师实际创造的经营价值</td>
+</tr>
+</tbody>
+</table></div></div><figure class="fig f7" aria-label="等级确定收费标准，客人决定是否点名"><div class="kind">图 07　/　芳疗师成长</div><h3>等级确定收费标准，客人决定是否点名</h3><div class="grid checks"><div><b>评价表现</b><span>新客愿不愿再来？老客是否持续回店？实际产值如何？</span></div><div><b>评定等级</b><span>由公司制定晋级标准，同一项目、同一等级的指定费固定。</span></div><div><b>兑现分成</b><span>顾客付费指定且本人完成服务，按约定比例取得额外分成。</span></div></div><figcaption>客人下次回来却改选其他人，仍然是门店复购。轮钟碰巧遇到原芳疗师，也不应记作主动指定。</figcaption></figure><div data-source="59" class="prose"><p>评价结果决定芳疗师等级，等级决定统一的指定费标准，用户的实际选择决定芳疗师最终能够获得多少指定收入。</p></div><div data-source="60" class="prose"><p class="point"><strong>公司负责制定评价和晋级标准，用户通过真实的消费行为表达认可，芳疗师通过服务品质获得更多收益。</strong></p></div></section><section id="ch5"><div class="short">让门店用轮钟承接时间敏感的顾客，让指定满足明确的人选偏好。两种需求可以同时照顾。</div><div data-source="61" class="prose"><h3>05｜保留门店的调度能力，提高资源利用效率</h3></div><div data-source="62" class="prose"><p>芳疗师服务属于具有明显时间限制的业务。</p></div><div data-source="63" class="prose"><p>一位芳疗师今天空闲的两个小时，明天无法再补回来。</p></div><div data-source="64" class="prose"><p>如果所有订单都需要提前指定芳疗师，就可能出现以下情况。</p></div><div data-source="65" class="prose"><ul>
+<li>热门芳疗师预约已满，其他芳疗师仍然空闲。</li>
+<li>顾客因为指定人员没有时间而放弃消费。</li>
+<li>门店明明还有服务能力，却无法承接部分订单。</li>
+<li>芳疗师临时请假、服务超时后，订单调整困难。</li>
+</ul></div><div data-source="66" class="prose"><p>保留轮钟可以让门店继续拥有一定比例的灵活调度资源。</p></div><figure class="fig f8" aria-label="一位顾客想尽快开始，另一位想等熟悉的人"><div class="kind">图 08　/　门店调度 · 同一时段</div><h3>一位顾客想尽快开始，另一位想等熟悉的人</h3><div class="slots"><div><b>服务偏好</b><b>当前时段</b><b>下一可约时段</b></div><div><span>固定人选</span><span>指定的人忙碌</span><strong>保留指定预约</strong></div><div><span>接受轮钟</span><strong>安排其他空闲人员</strong><span>无需等待</span></div></div><figcaption>这是调度示例。只有顾客接受轮钟，门店才可以灵活安排符合项目要求的芳疗师。</figcaption></figure><div data-source="67" class="prose"><div class="tablebox"><table class="cols2">
+<thead>
+<tr>
+<th>用户需求</th>
+<th>对应服务方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">希望尽快开始服务</th>
+<td data-label="对应服务方式">轮钟</td>
+</tr>
+<tr>
+<th scope="row">对芳疗师没有明确偏好</th>
+<td data-label="对应服务方式">轮钟</td>
+</tr>
+<tr>
+<th scope="row">第一次到店，不知道选择谁</th>
+<td data-label="对应服务方式">轮钟</td>
+</tr>
+<tr>
+<th scope="row">认可某位芳疗师的服务</th>
+<td data-label="对应服务方式">指定</td>
+</tr>
+<tr>
+<th scope="row">愿意为了特定芳疗师等待</th>
+<td data-label="对应服务方式">指定</td>
+</tr>
+</tbody>
+</table></div></div><div data-source="68" class="prose"><p>这两类需求可以同时得到满足。</p></div><div data-source="69" class="prose"><p>门店也可以利用轮钟订单填补芳疗师的空闲时间，降低资源错配的风险。</p></div><div data-source="70" class="prose"><h3>06｜降低用户首次消费的决策成本</h3></div><div data-source="71" class="prose"><p>对于一个从未体验过隅间服务的新客户而言，他实际上很难判断不同芳疗师之间的差异。</p></div><div data-source="72" class="prose"><p>如果用户必须选择芳疗师，就可能需要同时考虑等级、价格、评价、服务次数、擅长项目和可预约时间。</p></div><div data-source="73" class="prose"><p>用户可能产生新的顾虑。</p></div><div data-source="74" class="prose"><ul>
+<li>178 元的芳疗师是不是技术不太好？</li>
+<li>我是不是应该多花 20 元，选择高级芳疗师？</li>
+<li>如果普通芳疗师也很好，为什么价格不一样？</li>
+</ul></div><div data-source="75" class="prose"><p>这可能增加首次消费的决策成本。</p></div><div data-source="76" class="prose"><p>指定费机制可以给用户一个更简单的选择。</p></div><figure class="fig f9" aria-label="第一次可以只选时间，熟悉后再选人"><div class="kind">图 09　/　首次体验与再次消费</div><h3>第一次可以只选时间，熟悉后再选人</h3><div class="lane"><div><span>新客不熟悉人员</span><span>选择项目和时段</span><span>门店轮派</span></div><div><span>老客有明确偏好</span><span>确认人选和费用</span><span>按指定履约</span></div></div><figcaption>是否选人由顾客自己决定。新客也能点名，老客也可以继续轮钟。</figcaption></figure><div data-source="77" class="prose"><ul>
+<li>不认识芳疗师，可以直接购买隅间的标准服务。</li>
+<li>有自己喜欢的芳疗师，可以支付额外费用进行指定。</li>
+</ul></div><div data-source="78" class="prose"><p>从品牌经营的角度来看，这也有一个潜在优势。</p></div><div data-source="79" class="prose"><p class="point"><strong>用户第一次消费时，购买的是对隅间品牌的信任。后续消费时，可以在品牌信任的基础上，增加对某位芳疗师的个人认可。</strong></p></div></section><section id="ch6"><div class="short">把基础提成和指定费分成分别记账。小程序帮助顾客找到原来的芳疗师，让这份认可有机会变成下一次预约。</div><div data-source="80" class="prose"><h3>07｜让芳疗师薪酬体系更加清晰</h3></div><div data-source="81" class="prose"><p>分级定价模式下，如果高级芳疗师服务了低价通用券用户，公司需要额外解决提成问题。</p></div><div data-source="82" class="prose"><p>例如，L2 芳疗师服务了一张 178 元的通用券。</p></div><div data-source="83" class="prose"><ul>
+<li>按照 L1 的提成计算，芳疗师可能认为升级没有意义。</li>
+<li>按照 L2 的提成计算，门店需要承担额外的人力成本。</li>
+<li>如果要求用户补差价，又可能影响用户体验。</li>
+</ul></div><div data-source="84" class="prose"><p>指定费机制则可以将两部分收入独立核算。</p></div><div data-source="85" class="prose"><p class="point"><strong>芳疗师收入＝原有薪酬及基础服务提成＋指定费分成</strong></p></div><figure class="fig f10" aria-label="多一笔付费指定，芳疗师能多拿多少？"><div class="kind">图 10　/　互动测算 · 指定费分配</div><h3>多一笔付费指定，芳疗师能多拿多少？</h3><div class="calc"><div class="sliders"><label>L2 付费指定履约单量<output id="paidV">10 单</output><input type="range" id="paid" min="0" max="50" value="10" step="1" data-unit="单"></label><label>芳疗师分成比例<output id="shareV">50 %</output><input type="range" id="share" min="0" max="100" value="50" step="5" data-unit="%"></label></div><div class="money"><div><span>指定费实收</span><b id="sum"></b></div><div><span>芳疗师额外分成</span><b id="staff"></b></div><div><span>门店分配后余额</span><b id="store"></b></div></div><div class="split"><i></i></div><div class="splitkey"><span>芳疗师</span><span>门店</span></div><div class="formulas" id="equation" aria-live="polite"></div><button class="reset" type="button">恢复示例</button></div><figcaption>按每单实收 20 元举例。单量、分成比例可调，均为假设。基础薪酬和服务提成另算，门店余额尚未扣除其他成本。</figcaption></figure><div data-source="86" class="prose"><div class="tablebox"><table class="cols2">
+<thead>
+<tr>
+<th>收入组成</th>
+<th>对应价值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">基础服务提成</th>
+<td data-label="对应价值">芳疗师实际完成服务所获得的劳动报酬</td>
+</tr>
+<tr>
+<th scope="row">指定费分成</th>
+<td data-label="对应价值">用户主动认可并选择芳疗师所带来的额外回报</td>
+</tr>
+</tbody>
+</table></div></div><div data-source="87" class="prose"><p>如果现有基础提成本身已经按照职级区分，可以继续沿用现有规则。</p></div><div data-source="88" class="prose"><p>这样公司在调整指定费的时候，不必同时调整所有基础服务商品的价格及提成规则。</p></div><div data-source="89" class="prose"><h3>08｜为小程序提供一个用户主动使用的理由</h3></div><div data-source="90" class="prose"><p>隅间希望将美团、抖音等渠道的用户逐渐沉淀到自己的小程序。</p></div><div data-source="91" class="prose"><p>但如果小程序只是一个购买和核销工具，当第三方平台出现更便宜的商品时，用户依然有充分的理由回到第三方平台消费。</p></div><div data-source="92" class="prose"><p>引入点钟机制之后，小程序可以提供更多与个人服务关系有关的能力。</p></div><div data-source="93" class="prose"><ul>
+<li>查看历史服务过自己的芳疗师。</li>
+<li>收藏自己喜欢的芳疗师。</li>
+<li>查看芳疗师的评价、等级及擅长项目。</li>
+<li>查看芳疗师未来的排班情况。</li>
+<li>再次预约曾经为自己服务的芳疗师。</li>
+<li>在小程序内完成指定及支付。</li>
+</ul></div><figure class="fig f11" aria-label="从服务记录找到上次的芳疗师"><div class="kind">图 11　/　小程序预约</div><h3>从服务记录找到上次的芳疗师</h3><div class="grid steps"><div><b>找到记录</b><span>查看上次服务和评价</span></div><div><b>收藏芳疗师</b><span>保留喜欢的人选</span></div><div><b>看排班</b><span>确认下一次可约时间</span></div><div><b>再次预约</b><span>选择人选，确认费用</span></div></div><figcaption>下次愿意打开小程序是服务关系的延续。是否回店、是否在小程序直接付款，还要单独核对。</figcaption></figure><div data-source="94" class="prose"><p>即使用户最初通过美团、抖音购买了服务，也可能因为希望再次找到某位芳疗师而持续使用隅间的小程序。</p></div><div data-source="95" class="prose"><p class="point"><strong>这为隅间提供了一个区别于单纯价格优惠的用户留存手段。</strong></p></div></section><section id="ch7"><h2><i>三</i><span>指定费机制同样存在风险</span></h2><div class="short">指定率只是中间结果。要同时看原有订单有没有重新分配、顾客是否愿意回来，以及门店利润有没有改善。</div><figure class="fig f12" aria-label="付费指定变多，门店有没有多留住顾客？"><div class="kind">图 12　/　试点判断</div><h3>付费指定变多，门店有没有多留住顾客？</h3><div class="grid checks"><div><b>顾客</b><span>新客回店率和老客回店频次有没有提高？</span></div><div><b>芳疗师</b><span>实际收入是否增加？新人还有没有轮钟机会？</span></div><div><b>门店</b><span>总履约单量与扣除新增分成后的利润是否改善？</span></div></div><figcaption>如果增加的指定单都来自原有轮钟单，就要进一步检查顾客复购和经营收益，不能仅凭指定率宣布成功。</figcaption></figure><div data-source="97" class="prose keep"><div class="tablebox"><table class="cols3">
+<thead>
+<tr>
+<th>潜在风险</th>
+<th>可能产生的后果</th>
+<th>建议应对方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">用户不愿意支付指定费</th>
+<td data-label="可能产生的后果">指定费无法形成有效激励</td>
+<td data-label="建议应对方向">小范围验证用户的真实支付意愿</td>
+</tr>
+<tr>
+<th scope="row">芳疗师过度经营熟客</th>
+<td data-label="可能产生的后果">不愿意接待新客户</td>
+<td data-label="建议应对方向">将新客留存及整体产值纳入评价</td>
+</tr>
+<tr>
+<th scope="row">芳疗师过度引导点钟</th>
+<td data-label="可能产生的后果">用户产生被推销的感觉</td>
+<td data-label="建议应对方向">建立服务规范及投诉监督机制</td>
+</tr>
+<tr>
+<th scope="row">用户过度依赖个人</th>
+<td data-label="可能产生的后果">芳疗师离职后带来客户流失</td>
+<td data-label="建议应对方向">客户关系沉淀在平台，强化品牌和服务标准</td>
+</tr>
+<tr>
+<th scope="row">高等级芳疗师倾向拒绝轮钟</th>
+<td data-label="可能产生的后果">影响新客接待及门店效率</td>
+<td data-label="建议应对方向">明确轮钟义务和接单规则</td>
+</tr>
+<tr>
+<th scope="row">线下免费点钟</th>
+<td data-label="可能产生的后果">用户绕开小程序，员工收入分配不公平</td>
+<td data-label="建议应对方向">统一线上、线下点钟及收费规则</td>
+</tr>
+<tr>
+<th scope="row">指定订单集中于少数人</th>
+<td data-label="可能产生的后果">其他芳疗师收入下降、团队分化</td>
+<td data-label="建议应对方向">持续观察订单分布及员工收入变化</td>
+</tr>
+<tr>
+<th scope="row">指定率上升但门店营收不变</th>
+<td data-label="可能产生的后果">仅重新分配已有订单，没有产生经营增量</td>
+<td data-label="建议应对方向">同时观察门店整体复购、订单量及利润</td>
+</tr>
+</tbody>
+</table></div></div><div data-source="98" class="prose"><p>其中最后一个风险尤其值得关注。</p></div><div data-source="99" class="prose"><p class="point"><strong>如果芳疗师都比以前更加努力了，但是门店的整体订单量、复购率和利润没有改善，那么这套机制的经营价值就需要重新评估。</strong></p></div></section><section id="ch8"><h2><i>四</i><span>最终建议</span></h2><div class="short">建议对同一项目保留统一基础价和轮钟，指定费按等级固定。试点前需要明确跨级轮派、指定费分成和线下点名的收费流程。</div><div data-source="101" class="prose"><p>现阶段建议隅间采用 <strong>标准化商品定价＋保留轮钟＋按等级固定收取指定费</strong>。</p></div><div data-source="102" class="prose keep"><div class="tablebox"><table class="cols2">
+<thead>
+<tr>
+<th>机制</th>
+<th>承担的经营职能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">标准化商品</th>
+<td data-label="承担的经营职能">降低购买门槛，兼容各类营销及销售渠道</td>
+</tr>
+<tr>
+<th scope="row">轮钟机制</th>
+<td data-label="承担的经营职能">提供公平的获客机会，保障门店调度效率</td>
+</tr>
+<tr>
+<th scope="row">芳疗师等级</th>
+<td data-label="承担的经营职能">评价芳疗师的综合服务及经营能力</td>
+</tr>
+<tr>
+<th scope="row">指定费</th>
+<td data-label="承担的经营职能">将用户认可转化为芳疗师的额外收益</td>
+</tr>
+<tr>
+<th scope="row">小程序</th>
+<td data-label="承担的经营职能">沉淀客户关系，承载预约及持续消费</td>
+</tr>
+</tbody>
+</table></div></div></section><footer>隅间　·　芳疗师定价机制讨论稿<a href="#top">回到开头 ↑</a></footer></main></div>
+<div class="mnav"><select aria-label="跳到章节"><option value="ch1">01　两种定价机制</option><option value="ch2">02　通用券与新客</option><option value="ch3">03　晋级与单量</option><option value="ch4">04　顾客认可与分成</option><option value="ch5">05　轮钟与门店调度</option><option value="ch6">06　薪酬与再次预约</option><option value="ch7">07　八项经营风险</option><option value="ch8">08　最终建议</option></select><a href="#top">↑ 顶部</a></div>
+<script>const $=id=>document.getElementById(id), sections=[...document.querySelectorAll('section')],links=[...document.querySelectorAll('nav a')],sel=document.querySelector('.mnav select');
+let cur=0,lock=false;
+function update(){
+ const n=sections.reduce((x,s,i)=>s.getBoundingClientRect().top<=120?i:x,0);
+ cur=n;links.forEach((a,i)=>{a.classList.toggle('active',i===n);if(n===i)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+ if(document.activeElement!==sel)sel.selectedIndex=n;
+ $('track').style.width=(100*scrollY/Math.max(document.documentElement.scrollHeight-innerHeight,1))+'%';lock=false
+}
+addEventListener('scroll',()=>{if(!lock){lock=true;requestAnimationFrame(update)}},{passive:true});
+sel.onchange=()=>{sel.blur();location.hash=sel.value;$(sel.value).scrollIntoView()};
+function mode(q){
+ let i=cur,anchor=sections[i].getBoundingClientRect().top<95;
+ document.body.classList.toggle('fast',q);
+ for(let b of [$('full'),$('quick')]){let on=(b.id==='quick')===q;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}
+ if(anchor)sections[i].scrollIntoView();update()
+}
+$('quick').onclick=()=>mode(true);$('full').onclick=()=>mode(false);document.querySelector('.print').onclick=()=>window.print();
+const sliders=[...document.querySelectorAll('input')],num=id=>Number($(id).value),cash=n=>(Math.round(n*100)/100).toFixed(2),txt=(id,t)=>$(id).textContent=t;
+function compute(){
+ for(let s of sliders)txt(s.id+'V',s.value+' '+s.dataset.unit);
+ const a=(100-num('loss'))*198/178, b=(100-num('baseLoss'))*(178+20*num('ratio')/100)/178;
+ for(let [key,value] of [['ca',a],['cb',b]]){
+  $(key).style.width=(value/115*100)+'%';txt(key+'val',cash(value))
+  txt(key==='ca'?'outA':'outB',(key==='ca'?'全部涨价':'仅指定加价')+'　'+(cash(value)==='100.00'?'持平':(value>100?'增加 ':'减少 ')+cash(Math.abs(value-100))+'%'))
+ }
+ txt('limit','成交总额持平时，全部涨价可承受的单量降幅约为 10.10%，仅指定加价约为 '+cash(100*(1-178/(178+20*num('ratio')/100)))+'%。');
+ let paid=num('paid'),share=num('share'),total=20*paid,cut=total*share/100;
+ txt('sum',cash(total)+' 元');txt('staff',cash(cut)+' 元');txt('store',cash(total-cut)+' 元');
+ document.querySelector('.split i').style.width=share+'%';
+ document.querySelector('.split').style.visibility=total?'visible':'hidden';
+ txt('equation','芳疗师额外收入 ＝ '+paid+' 单 × 20 元 × '+share+'% ＝ '+cash(cut)+' 元')
+}
+sliders.forEach(s=>s.oninput=compute);document.querySelectorAll('.reset').forEach(b=>b.onclick=()=>{b.closest('.calc').querySelectorAll('input').forEach(s=>s.value=s.defaultValue);compute()});
+addEventListener('resize',update);compute();update();
+</script></body></html>
