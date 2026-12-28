@@ -44,38 +44,67 @@ section h2{font-size:17pt;margin:14px 0 7px}section h2 span{font-size:15pt}.lead
 @media print{.board td,.board th{padding:9px 11px}.check{font-size:10.4pt}.risk td{font-size:10.25pt}.case p{font-size:10.25pt}.board tbody th{font-size:9.8pt}}
 @media(max-width:650px){nav{gap:13px}.top{gap:6px}.brand{letter-spacing:0}nav a{font-size:12.5px}.print{padding:5px 3px}}
 @media(max-width:365px){nav{gap:8px}.print svg{display:none}nav a{font-size:12px}.brand{font-size:16px}}
+
+.paper{display:none}
+#channel{border:0;padding:0;margin:0}
+.toc,.end{display:flex;gap:30px;align-items:center;border-bottom:1px solid var(--rule);padding:14px 0}
+.toc a,.end a{color:#14594d;text-decoration:none;font-size:14px;font-weight:500}
+.toc a:hover,.end a:hover{text-decoration:underline}
+.end{justify-content:space-between;border:0}
+.intro,article p{color:#304f47;line-height:1.8}
+article{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:23px 0;border-bottom:1px solid var(--rule)}
+.ordinal{font:italic 32px/1 Georgia;color:#996128}
+h4{font-size:20px;margin:0 0 7px;line-height:1.42}
+dl{margin:13px 0 0}
+dl>div{display:grid;grid-template-columns:165px 1fr;padding:7px 12px;background:#eef2ec;font-size:15px}
+dl>div+div{border-top:1px solid #dce4db}
+dt{font-weight:600;color:#18574b}
+dd{margin:0;color:#354b44}
+.tip{margin:10px 0 0;color:#11604d;font-weight:500}
+#risks h2{margin-top:30px}
+@media screen{section[hidden]{display:none}nav a.active{border-bottom-width:3px}#price .hero p{max-width:80%}}
+@media screen and (max-width:650px){
+.br{display:block}
+article{display:block;padding:17px 0}.ordinal{float:left;margin-right:10px;font-size:22px}
+h4{font-size:17px}dl>div{display:block;font-size:14px;padding:7px 10px}
+dd{margin:1px 0 0}.toc{justify-content:space-between;gap:2px}.toc a,.end a{font-size:13px}
+#price .hero p{max-width:100%}#price .hero h1{font-size:clamp(19px,5.5vw,22px)}
+nav{gap:12px}.brand span{display:none}.print{white-space:nowrap}nav a{white-space:nowrap}
+}
+@media print{
+section[hidden]{display:block!important}.toc,.end{display:none}.paper{display:block}
+.chapter{break-before:page}
+article{grid-template-columns:38px 1fr;gap:5px;padding:11px 0;break-inside:avoid}
+article p,.intro{font-size:10.4pt;line-height:1.58}
+.ordinal{font-size:18pt}h4{font-size:12pt;margin:0 0 3px}
+dl{margin:5px 0 0}dl>div{font-size:9.9pt;grid-template-columns:128px 1fr;padding:4px 9px}
+.tip{margin-top:5px}#risks h2{margin-top:15px}.more article{padding:17px 0}.more dl>div{padding:6px 9px}
+#price .board td,#price .board th{padding:7px 9px}
+}
 </style></head><body><header><div class="shell top"><div class="brand">隅间<span>预约与定价 · 会议讨论稿</span></div>
 
-<nav aria-label="会议议题"><a href="#price" class="active">01 指定费</a><a href="#channel">02 第三方券</a></nav><button class="print" onclick="window.print()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM16 11.5h2"/></svg>打印 / 存为 PDF</button></div></header>
+<nav aria-label="会议议题"><a href="#price" class="active">01 芳疗师定价</a><a href="#channel">02 第三方券</a></nav><button class="print" onclick="window.print()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM16 11.5h2"/></svg>打印全部 / 存为 PDF</button></div></header>
 <main class="shell">
-<div class="hero"><svg viewBox="0 0 440 240" aria-hidden="true" fill="none"><defs><g id="leaf"><path d="M0 0Q-26 -65 0 -110Q26 -65 0 0Z" fill="#95bf98" fill-opacity=".08" stroke="#bdd5b5" stroke-width="1.2"/><path d="M0 0V-86" stroke="#bdd5b5" stroke-width=".6"/></g></defs><circle cx="287" cy="88" r="53" fill="#ddb879" opacity=".9"/><g stroke="#84ac98" stroke-width=".9" opacity=".57">
+<section id="price"><div class="hero"><svg viewBox="0 0 440 240" aria-hidden="true" fill="none"><defs><g id="leaf"><path d="M0 0Q-26 -65 0 -110Q26 -65 0 0Z" fill="#95bf98" fill-opacity=".08" stroke="#bdd5b5" stroke-width="1.2"/><path d="M0 0V-86" stroke="#bdd5b5" stroke-width=".6"/></g></defs><circle cx="287" cy="88" r="53" fill="#ddb879" opacity=".9"/><g stroke="#84ac98" stroke-width=".9" opacity=".57">
 <ellipse cx="265" cy="172" rx="28" ry="5.8"/><ellipse cx="265" cy="172" rx="42" ry="8.7"/><ellipse cx="265" cy="172" rx="56" ry="11.6"/><ellipse cx="265" cy="172" rx="70" ry="14.5"/><ellipse cx="265" cy="172" rx="84" ry="17.4"/><ellipse cx="265" cy="172" rx="98" ry="20.3"/><ellipse cx="265" cy="172" rx="112" ry="23.2"/><ellipse cx="265" cy="172" rx="126" ry="26.099999999999998"/><ellipse cx="265" cy="172" rx="140" ry="29.0"/><ellipse cx="265" cy="172" rx="154" ry="31.9"/><ellipse cx="265" cy="172" rx="168" ry="34.8"/><ellipse cx="265" cy="172" rx="182" ry="37.699999999999996"/><ellipse cx="265" cy="172" rx="196" ry="40.6"/><ellipse cx="265" cy="172" rx="210" ry="43.5"/><ellipse cx="265" cy="172" rx="224" ry="46.4"/><ellipse cx="265" cy="172" rx="238" ry="49.3"/><ellipse cx="265" cy="172" rx="252" ry="52.199999999999996"/><ellipse cx="265" cy="172" rx="266" ry="55.1"/><ellipse cx="265" cy="172" rx="280" ry="58.0"/><ellipse cx="265" cy="172" rx="294" ry="60.9"/><ellipse cx="265" cy="172" rx="308" ry="63.8"/><ellipse cx="265" cy="172" rx="322" ry="66.7"/>
 </g><g transform="translate(267 167)" opacity=".9"><use href="#leaf" transform="rotate(-75) scale(.93)"/><use href="#leaf" transform="rotate(-50) scale(1.06)"/><use href="#leaf" transform="rotate(-25) scale(1.15)"/><use href="#leaf" transform="rotate(3) scale(1.24)"/><use href="#leaf" transform="rotate(30) scale(1.13)"/><use href="#leaf" transform="rotate(56) scale(1.05)"/><use href="#leaf" transform="rotate(80) scale(.86)"/></g></svg>
-<h1>小程序预约决策表</h1><p>建议保留轮钟，指定费先按等级统一收取。第三方券开放预约，直购用户保留专属积分。</p></div>
-<section id="price"><div class="sheet"><span>隅间　/　小程序预约决策表</span><span>指定费与轮钟　 ·　 01 / 02</span></div>
-<h2><span>01</span>不指定人的通用券，到店后怎么用？</h2>
-<p class="lead"><b>建议保留轮钟，以点名 L2 固定加收 20 元为例。</b>通用券不限定具体人选，门店可在符合项目要求的芳疗师中灵活派单。</p>
-<div class="case"><strong>举例　顾客拿着一张通用券到店，此时只有 L2 空闲。</strong><p>若通用券只覆盖 L1 价格，门店要让顾客等 L1、征得同意后补差价，或自行承担差额。采用指定费后，前台可以直接安排 L2，顾客不补钱，芳疗师照常拿基础提成。</p></div>
-<div class="board"><table aria-label="个人报价与轮钟加指定费的经营取舍"><colgroup><col style="width:16%"><col style="width:40%"><col></colgroup>
-<thead><tr><th>比较项</th><th>常乐 · 按人报价<small>讨论假设</small></th><th>隅间 · 轮钟＋指定费<small>建议试点</small></th></tr></thead><tbody>
-<tr><th scope="row">顾客怎么选</th><td>先看个人评价和报价，选择具体技师及时间。同为 LV3，报价也可能不同。</td><td>熟客可点名。新客可只选时间，由门店安排。</td></tr>
-<tr><th scope="row">通用券怎么用</th><td>若隅间照搬个人报价，通用券需另定可选人员、补差和换人规则。</td><td>美团、抖音、隅间自营的同项目通用券，建议都能按券面轮钟。轮到 L2 不加价。</td></tr>
-<tr><th scope="row">门店怎么排</th><td>顾客能提前锁定人选。热门人员约满时，其他人即使空闲也未必能接单。</td><td>轮钟可跨级派单，减少顾客等待和人员空档。仍需给付费点钟留出可约时段。</td></tr>
-<tr><th scope="row">员工如何增收</th><td>口碑好可尝试提高报价。若价格提高后接单减少，收入也可能下降。</td><td>升级后基础项目不涨价。原有轮钟机会保留，顾客主动指定才带来额外分成。</td></tr>
-<tr><th scope="row">主要风险</th><td>新客挑人难，订单容易集中到热门人员，新人较难积累第一批顾客。</td><td>顾客可能愿意等轮钟，却不愿为点名付费。分成太低也可能削弱员工动力。</td></tr>
-</tbody></table></div>
-<p class="fine">常乐一栏依据本次小程序观察，未见“不指定”选项。自主定价权、评价与留存率的影响及到店派单规则未核实。</p>
-<h3 class="sub">把顾客付款和芳疗师收入分开算</h3>
-<div class="story">
-<div><b>轮钟或指定 L1　178 元</b>这是自营讨论价。第三方券按券面使用。即使轮到 L2，也不收指定费。</div>
-<div><b>主动指定 L2　198 元</b>自营基础价 178 元加 20 元指定费。第三方券须允许另收费，并在预约前说明。</div>
-<div><b>基础提成照旧，指定费单列</b>若原来按职级计提，L2 接轮钟仍拿 L2 档提成。点名且本人履约，另拿 20 元 × 分成比例。</div>
-</div>
-<p class="check"><b>等级和收入更容易解释。</b> 等级说明芳疗师能提供什么服务，指定费奖励顾客主动选择。若原基础提成统一，仍沿用统一标准。两笔分开列，员工能核对每单收入，门店也能分清成本。</p>
-<p class="check"><b>为什么有助于复购？</b> 轮钟让芳疗师接触新客。客人认可服务，下次才可能点名同一个人。门店要同时看新客是否回来、是否原价点名，避免只把原有订单重新分配。</p>
-<div class="decision"><h3>会议待定</h3><p>是否允许通用券跨级轮派？<b>20 元指定费如何分成？</b></p></div></section>
-<section id="channel"><div class="sheet"><span>隅间　/　小程序预约决策表</span><span>第三方券与直购权益　 ·　 02 / 02</span></div>
-<h2><span>02</span>美团、抖音券要不要接入小程序？</h2>
+<h1>芳疗师定价，按等级加价<span class="br"></span>还是按指定收费？</h1>
+<p>建议保留轮钟，<b>按等级固定收取指定费。</b>顾客主动选人才付费，门店安排同一位芳疗师不加价。</p></div>
+<div class="toc"><a href="#compare">方案对比</a><a href="#why">八条理由</a><a href="#risks">主要风险</a><a href="#plan">试点建议</a></div><div class="sheet"><span>隅间　/　预约与定价决策表</span><span>芳疗师定价机制　 ·　 01 / 05</span></div><h2 class="paper">芳疗师定价，按等级加价还是按指定收费？</h2>
+<h2><span>一</span>怎样让一次好服务，带来下一次到店？</h2>
+<p class="intro">随着门店扩张、商圈竞争加剧，部分门店营收下滑。隅间希望提高新客留存和老客复购，减少对持续拉新的依赖。现有轮钟由门店统一派单，芳疗师即使赢得顾客认可，也未必能获得更多订单或收入。</p>
+<div class="case"><strong>希望验证的经营假设</strong>
+<p>门店通过轮钟给芳疗师接触新客的机会。顾客认可服务，下次主动点名，芳疗师就有机会获得额外收入。这份回报能否促使芳疗师持续改善服务，最终要看回店人数和门店收益。</p></div>
+<h3 id="compare" class="sub">同一位 L2 服务，顾客为什么多付 20 元？</h3>
+<p class="lead">分级定价看谁提供服务，指定费看顾客是否主动选人。以下以同一自营项目为例，金额仅用于比较。</p><div class="board "><table aria-label="分级定价与轮钟加指定费的差异"><colgroup><col style="width:18%"><col style="width:41%"><col></colgroup><thead><tr><th>比较项</th><th>方案 A　分级定价</th><th>方案 B　轮钟＋指定费<small>建议试点</small></th></tr></thead><tbody><tr><th scope="row">顾客怎么选</th><td>通常先选等级或具体人选，再确认价格和时间。</td><td>可以只选项目和时间，也可以点名。</td></tr><tr><th scope="row">指定 L1</th><td>178 元</td><td>178 元，示例中 L1 指定费为 0 元。</td></tr><tr><th scope="row">指定 L2</th><td>198 元，按 L2 服务价收费。</td><td><b>198 元</b>，基础价 178 元加指定费 20 元。</td></tr><tr><th scope="row">未指定，轮到 L2</th><td>若一律按服务者等级收费，需事先确认 198 元，或另定通用券结算规则。</td><td><b>178 元</b>。门店派单，顾客不补差价。</td></tr><tr><th scope="row">芳疗师晋级</th><td>所有按新等级计价的订单都涨价。</td><td>基础价不变，只有指定订单适用新费率。</td></tr><tr><th scope="row">怎样增收</th><td>等级提高带来更高单价，收入取决于接单量与提成。</td><td>顾客主动点名且本人履约后，芳疗师在基础提成外获得指定费分成。</td></tr><tr><th scope="row">主要激励</th><td>提升服务等级，让顾客认可更高的服务价格。</td><td>接好轮钟新客，争取顾客下次愿意回来找自己。</td></tr></tbody></table></div><p class="check"><b>两者都属于差异化定价。</b> 如果分级方案也规定轮到 L2 仍付 178 元、只有点名才付 198 元，那么两种方案对顾客的收费结果相同。还需比较员工分成和派单规则。</p>
+<p class="fine">常乐小程序观察中，预约时需选择技师，同等级也可见不同报价。上表 A 为比较模型，常乐的定价权限、评价与留存率的影响及线下派单规则尚未核实。</p><div id="why" class="chapter"><div class="sheet"><span>隅间　/　预约与定价决策表</span><span>指定费的经营价值　01—04　 ·　 02 / 05</span></div><h2><span>二</span>为什么更建议隅间保留轮钟、引入指定费？</h2><article><div class="ordinal">01</div><div><h4>统一基础商品，让通用券在各渠道都能用</h4><p>顾客买的是服务项目，购券时往往还不知道由谁服务。假设持有一张覆盖 178 元基础项目的通用券，到店时只有 L2 空闲。如果券只覆盖 L1，门店就要在几种代价之间取舍。</p><dl><div><dt>请顾客补差</dt><dd>顾客可能觉得买券时没有说清楚，还要临时加价。</dd></div><div><dt>等 L1 空闲</dt><dd>顾客多等，空闲的 L2 也无法接单。</dd></div><div><dt>让 L2 按原价接单</dt><dd>门店需要明确谁承担价差，芳疗师按哪档计提。</dd></div><div><dt>按等级单独售券</dt><dd>美团、抖音、直播及自营套餐都要管理更多商品和适用条件。</dd></div></dl><p class="tip">采用指定费后，符合项目要求的芳疗师都可轮派。通用券按原约定履约，只有顾客主动点名、券条款允许且事先确认费用时，才另收指定费。</p></div></article><article><div class="ordinal">02</div><div><h4>轮钟给新人接触顾客的机会，点钟奖励服务口碑</h4><p>如果每次都要求选人，评价多、等级高、已有熟客的芳疗师更容易被选中。新人越缺少评价，越难接到积累评价的第一批订单。扩店和招聘期间，这会拖慢新人成长。</p><dl><div><dt>轮钟订单</dt><dd>门店分配客源，芳疗师获得基础收入和展示服务能力的机会。</dd></div><div><dt>指定订单</dt><dd>顾客再次主动选择同一人，芳疗师有机会获得持续订单和额外分成。</dd></div></dl><p class="tip">轮钟保留了获客机会。要判断服务是否赢得认可，还要区分首次看评价点名和体验后再次点名。</p></div></article><article><div class="ordinal">03</div><div><h4>缩小晋级涨价的影响范围</h4><p>如果同一项目的全部订单都从 178 元涨至 198 元，单量降幅一旦超过约 <b>10.1%</b>（1 − 178 ÷ 198），该项目总产值就会低于晋级前。这个临界值只适用于所有订单都按新价成交的情形。</p><p class="tip">采用指定费后，轮钟仍为 178 元，指定 L2 才付 198 元。老客仍可能放弃点名，所以晋级后要同时看接单量、指定率、产值和实际收入。</p></div></article><article><div class="ordinal">04</div><div><h4>让用户的主动选择影响芳疗师收入</h4><p>如果只按等级加价，即使顾客从未见过这位芳疗师，第一次由门店安排也可能支付更高价格。指定费把额外分成与主动选择联系起来，鼓励芳疗师关注顾客是否愿意再来。</p><dl><div><dt>新客留存</dt><dd>首次服务后，顾客是否再次回到隅间消费？</dd></div><div><dt>老客经营</dt><dd>顾客多久回来一次，是否会再次指定同一位芳疗师？</dd></div><div><dt>产值</dt><dd>完成的服务为门店创造了多少收入？</dd></div></dl><p class="tip">这三项可作为评定等级的依据。同项目、同等级的指定费固定，实际指定收入取决于顾客选择、本人履约和分成比例。</p></div></article></div><div class="chapter more"><div class="sheet"><span>隅间　/　预约与定价决策表</span><span>指定费的经营价值　05—08　 ·　 03 / 05</span></div><h2 class="paper">从门店调度到顾客复购</h2><article><div class="ordinal">05</div><div><h4>让门店在高峰期仍有调度空间</h4><p>当热门芳疗师约满、其他人仍有空档时，强制选人可能让顾客误以为整家店都约不上。芳疗师临时请假或上一单超时，也会增加改约难度。</p><dl><div><dt>希望尽快开始</dt><dd>选轮钟。门店在符合项目要求的人选中，安排合适的空档。</dd></div><div><dt>只想找熟悉的人</dt><dd>选指定。顾客可以等待或改约，门店如需换人应先征得同意。</dd></div></dl><p class="tip">保留一部分不指定订单，可以填补空闲时段。效果要看高峰等待时间和实际承接量。</p></div></article><article><div class="ordinal">06</div><div><h4>让第一次来的顾客更容易做决定</h4><p>新客不熟悉芳疗师，却要在等级、评价、价格、服务次数、擅长项目和可约时段之间做选择。有些人还会担心，选 178 元的服务是不是意味着手法不够好。</p><p class="tip">把符合标准的基础服务交给隅间保障。新客可以直接选时间，体验后形成偏好，再决定下次是否愿意为熟悉的芳疗师付费。</p></div></article><article><div class="ordinal">07</div><div><h4>把基础劳动报酬和指定奖励分开算</h4><p>L2 接到一张 178 元通用券时，如果按低一级提成，员工可能感到晋级吃亏。如果按高一级提成，门店还需核算成本。把指定费单列，前台和员工都能看清每单收入。</p><dl><div><dt>基础服务提成</dt><dd>沿用原规则。若原来按职级计提，L2 接轮钟仍按 L2 档计算。</dd></div><div><dt>指定费分成</dt><dd>顾客付费点名且本人履约后，按实收指定费乘以约定分成比例结算。</dd></div></dl><p class="tip">芳疗师收入 ＝ 原有薪酬及基础服务提成 ＋ 指定费分成。调整指定费时，无需同步修改所有基础商品。</p></div></article><article><div class="ordinal">08</div><div><h4>让顾客有理由回到小程序再约一次</h4><p>只提供购买和核销，顾客遇到第三方平台补贴时仍有理由回去比价。小程序可以帮顾客解决更具体的问题，例如找到上次服务自己的芳疗师，看看周末是否有空。</p><dl><div><dt>找到上次的人</dt><dd>查看服务记录、等级、评价和擅长项目，收藏喜欢的芳疗师。</dd></div><div><dt>直接预约</dt><dd>查看未来排班、确认指定费、选择时间并支付。</dd></div></dl><p class="tip">即使第一张券来自美团或抖音，顾客下次也有理由打开小程序。回到小程序、回店消费和转为自营付款需要分别统计。</p></div></article></div><div class="chapter" id="risks"><div class="sheet"><span>隅间　/　预约与定价决策表</span><span>风险与试点建议　 ·　 04 / 05</span></div><h2><span>三</span>指定率提高，门店就一定经营得更好吗？</h2><p class="lead">顾客可能只是把原来的轮钟改成指定，门店并没有多接一单。试点时需要同时检查顾客、员工和门店三方面的变化。</p><div class="board risk"><table aria-label="指定费机制的八项风险与应对措施"><colgroup><col style="width:21%"><col style="width:39%"><col></colgroup><thead><tr><th>风险</th><th>可能的后果</th><th>建议应对方式</th></tr></thead><tbody><tr><th scope="row">顾客不愿付费</th><td>老客放弃点名，芳疗师难以获得预期回报。</td><td>小范围观察原价付费意愿，区分改选轮钟、改期和放弃消费。</td></tr><tr><th scope="row">只经营熟客</th><td>新客被冷落，服务体验下降。</td><td>同时看新客留存和总产值，检查新客接待分布。</td></tr><tr><th scope="row">过度引导点钟</th><td>顾客感到被推销，下次不愿再来。</td><td>明确服务规范，保留自由选择权，复核相关投诉。</td></tr><tr><th scope="row">过度依赖个人</th><td>芳疗师离职或约满时，熟客可能流失。</td><td>平台保留服务记录，提供合适的替代人选，观察换人后是否回店。</td></tr><tr><th scope="row">拒接轮钟</th><td>高级芳疗师为熟客留时间，新客等待更久。</td><td>明确接单和留位规则，检查拒单及空闲情况。</td></tr><tr><th scope="row">线下免费点钟</th><td>老客绕开线上付费，员工分成不公平。</td><td>统一线上线下规则。试点前验证前台收款、改派退款及提成核对流程。</td></tr><tr><th scope="row">订单集中于少数人</th><td>热门人员约满，新人收入和成长机会减少。</td><td>按班次比较订单、收入分布及新人获得的轮钟机会。</td></tr><tr><th scope="row">指定增加，经营未改善</th><td>订单只在员工之间重新分配，复购和利润没有增长。</td><td>对比相近门店或班次的回店率、履约单量和扣除分成后的利润。</td></tr></tbody></table></div><h2 id="plan"><span>四</span>建议试点统一基础价、保留轮钟、按等级收指定费</h2>
+<div class="story"><div><b>门店提供获客机会</b>标准化商品兼容多渠道售券，轮钟为新客和新人保留服务机会。</div><div><b>芳疗师靠服务赢得回头客</b>等级确定指定费标准，顾客主动点名并由本人服务后才产生分成。</div><div><b>小程序方便再次预约</b>让顾客能找到上次的芳疗师，同时衡量回店消费和自营直购。</div></div>
+<div class="decision"><h3>会议待定</h3><p>是否允许通用券跨级轮派？指定费如何分成？到店点名由前台还是小程序收取指定费？</p></div>
+<p class="check"><b>是否扩大试点</b>　如果付费指定增加，但新客留存、老客复购和门店利润都没有改善，应先查清订单是否只发生了转移。</p></div>
+<div class="end"><a href="#price">返回定价方案 ↑</a><a href="#channel">下一项　第三方券兑换 →</a></div></section><section id="channel"><div class="hero"><svg viewBox="0 0 440 240" aria-hidden="true" fill="none"><defs><g id="leaf2"><path d="M0 0Q-26 -65 0 -110Q26 -65 0 0Z" fill="#95bf98" fill-opacity=".08" stroke="#bdd5b5" stroke-width="1.2"/><path d="M0 0V-86" stroke="#bdd5b5" stroke-width=".6"/></g></defs><circle cx="287" cy="88" r="53" fill="#ddb879" opacity=".9"/><g stroke="#84ac98" stroke-width=".9" opacity=".57">
+<ellipse cx="265" cy="172" rx="28" ry="5.8"/><ellipse cx="265" cy="172" rx="42" ry="8.7"/><ellipse cx="265" cy="172" rx="56" ry="11.6"/><ellipse cx="265" cy="172" rx="70" ry="14.5"/><ellipse cx="265" cy="172" rx="84" ry="17.4"/><ellipse cx="265" cy="172" rx="98" ry="20.3"/><ellipse cx="265" cy="172" rx="112" ry="23.2"/><ellipse cx="265" cy="172" rx="126" ry="26.099999999999998"/><ellipse cx="265" cy="172" rx="140" ry="29.0"/><ellipse cx="265" cy="172" rx="154" ry="31.9"/><ellipse cx="265" cy="172" rx="168" ry="34.8"/><ellipse cx="265" cy="172" rx="182" ry="37.699999999999996"/><ellipse cx="265" cy="172" rx="196" ry="40.6"/><ellipse cx="265" cy="172" rx="210" ry="43.5"/><ellipse cx="265" cy="172" rx="224" ry="46.4"/><ellipse cx="265" cy="172" rx="238" ry="49.3"/><ellipse cx="265" cy="172" rx="252" ry="52.199999999999996"/><ellipse cx="265" cy="172" rx="266" ry="55.1"/><ellipse cx="265" cy="172" rx="280" ry="58.0"/><ellipse cx="265" cy="172" rx="294" ry="60.9"/><ellipse cx="265" cy="172" rx="308" ry="63.8"/><ellipse cx="265" cy="172" rx="322" ry="66.7"/>
+</g><g transform="translate(267 167)" opacity=".9"><use href="#leaf2" transform="rotate(-75) scale(.93)"/><use href="#leaf2" transform="rotate(-50) scale(1.06)"/><use href="#leaf2" transform="rotate(-25) scale(1.15)"/><use href="#leaf2" transform="rotate(3) scale(1.24)"/><use href="#leaf2" transform="rotate(30) scale(1.13)"/><use href="#leaf2" transform="rotate(56) scale(1.05)"/><use href="#leaf2" transform="rotate(80) scale(.86)"/></g></svg>
+<h1>第三方券兑换与直购权益</h1><p>让持券顾客更方便地预约，同时保留在小程序直接购买的理由。</p></div><div class="sheet"><span>隅间　/　预约与定价决策表</span><span>第三方券与直购权益　 ·　 05 / 05</span></div><h2><span>02</span>美团、抖音券要不要接入小程序？</h2>
 <p class="lead"><b>建议开放兑换，区分购买权益。</b>用提前选时段、改约吸引持券人使用小程序。把积分和专属优惠留给直接购买的用户，给他们下次直购的理由。</p>
 <div class="case"><strong>为什么值得做？16 家可比店里，美团、抖音占 60/90 分钟订单的 87.79%。</strong><p>开放预约有机会让更多持券人成为可识别的会员，便于后续服务和经授权的营销触达。但预约入口改变后，付款渠道未必改变。原交易仍可能发生渠道费。</p></div>
 <div class="board vouchers"><table aria-label="第三方券兑换三个方案的收益与代价"><colgroup><col style="width:22%"><col style="width:36%"><col></colgroup>
@@ -94,4 +123,20 @@ section h2{font-size:17pt;margin:14px 0 7px}section h2 span{font-size:15pt}.lead
 </tbody></table></div>
 <p class="fine">来源为隅间 2026 年 12 月 1 至 26 日核销记录。9 月前开业的 16 家可比店中，60/90 分钟订单共 10,411 单，美团、抖音合计 9,140 单。约 6% 扣点为内部讨论口径，实际以渠道结算为准。</p>
 <div class="decision"><h3>会议待定</h3><p>是否试行<b>“第三方券可预约，直购才送积分”</b>？以顾客下次在哪付款、扣除渠道费和优惠后的贡献是否改善，决定是否扩大。</p></div></section>
-</main><script>const items=[...document.querySelectorAll('nav a')];function mark(){let on=0;items.forEach((a,i)=>{if(document.querySelector(a.hash).getBoundingClientRect().top<=Math.min(innerHeight*.34,250))on=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)on=items.length-1;items.forEach((a,i)=>a.classList.toggle('active',i===on))}addEventListener('scroll',mark,{passive:true});mark()</script></body></html>
+</main><script>
+const tabs=[...document.querySelectorAll('nav a')];
+function showPage(){
+  const target=document.getElementById(location.hash.slice(1));
+  const id=target?.closest('section')?.id||'price';
+  for(const tab of tabs){
+    const key=tab.hash.slice(1);
+    const current=id===key;
+    document.getElementById(key).hidden=!current;
+    tab.classList.toggle('active',current);
+    if(current)tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current');
+  }
+  if(target&&target.id!==id)target.scrollIntoView();else window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',showPage);
+showPage();
+</script></body></html>
