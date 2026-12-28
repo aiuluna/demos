@@ -29,32 +29,30 @@ h3.sub{font-size:18px;margin:18px 0 9px}.board td,.board th{padding:10px 16px}.n
 .story{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);border-radius:9px;background:#fff;overflow:hidden}
 .story>div{padding:13px 17px;font-size:15px}.story>div+div{border-left:1px solid var(--rule)}.story b{display:block;margin-bottom:4px;font-size:16px}
 .check{font-size:14px;color:var(--muted);margin:10px 2px}.fine{margin-top:9px}.decision{margin-top:13px}
-#grade,#channel{border-top:1px solid #b8cbbf;margin-top:29px;padding-top:3px}.risk thead th{background:#e4ebe6;color:var(--ink)}.risk tbody td:last-child{background:#f2f7f2}.risk tbody th{color:#754526}.risk td{font-size:15px}.risk thead th:last-child{background:#dbeade;color:var(--jade)}
+#channel{border-top:1px solid #b8cbbf;margin-top:29px;padding-top:3px}.risk thead th{background:#e4ebe6;color:var(--ink)}.risk tbody td:last-child{background:#f2f7f2}.risk tbody th{color:#754526}.risk td{font-size:15px}.risk thead th:last-child{background:#dbeade;color:var(--jade)}
 .sheet{display:none}
 @media(max-width:870px){.brand span{display:none}.top{height:55px}.story>div,.board td,.board th{padding:10px 12px}.hero svg{opacity:.35}.hero p{max-width:95%}}
 @media(max-width:650px){
 html{scroll-padding-top:57px}.brand{font-size:18px}.top{height:48px}nav{gap:14px}nav a{font-size:13px;padding:12px 0 9px}.print{font-size:0;gap:2px;padding:5px}.print:after{content:"打印";font-size:12px}.hero{padding:13px 14px;margin-top:11px}.hero p{font-size:13px;max-width:100%}.hero h1{font-size:21px}.hero svg{opacity:.18}
 section h2{font-size:19px;gap:8px;margin:18px 0 6px}section h2 span{font-size:17px}.lead{font-size:14px;margin-bottom:10px}h3.sub{font-size:16px;margin-top:16px}
 .case{padding:10px 12px;margin:12px 0}.case strong{font-size:15px}.case p,.story>div,.risk td{font-size:14px}.story{display:block}.story>div+div{border-left:none;border-top:1px solid var(--rule)}.story b{font-size:14px;margin:0 0 2px}
-.board td,.board th{padding:8px 10px}.board tbody th{padding:6px 10px}.risk thead th:last-child{background:#165343;color:white}.check{font-size:13px}.num{font-size:17px}.vouchers tbody small{display:block;margin:0}.fine{font-size:12px}#grade,#channel{margin-top:18px}}
+.board td,.board th{padding:8px 10px}.board tbody th{padding:6px 10px}.risk thead th:last-child{background:#165343;color:white}.check{font-size:13px}.num{font-size:17px}.vouchers tbody small{display:block;margin:0}.fine{font-size:12px}#channel{margin-top:18px}}
 @page{size:A4;margin:13mm}
 @media print{header,.hero{display:none}body{background:white;font:10.25pt/1.48 "PingFang SC","Microsoft YaHei",sans-serif}
-section{break-inside:auto}#grade,#channel{break-before:page;border:0;margin:0;padding:0}.sheet{display:flex;justify-content:space-between;color:#316557;font-size:9pt;padding-bottom:6px;border-bottom:1px solid #458477}
+section{break-inside:auto}#channel{break-before:page;border:0;margin:0;padding:0}.sheet{display:flex;justify-content:space-between;color:#316557;font-size:9pt;padding-bottom:6px;border-bottom:1px solid #458477}
 section h2{font-size:17pt;margin:14px 0 7px}section h2 span{font-size:15pt}.lead{font-size:10.5pt;margin-bottom:10px}.case{margin:10px 0 14px;padding:10px 13px}.case p,.risk td,.decision p,.story>div,.check{font-size:10pt}.case strong,.story b{font-size:10.5pt}.fine{font-size:8.6pt}h3.sub{font-size:12pt;margin:14px 0 7px}.num{font-size:12pt}.board td,.board th{padding:8px 10px}.board thead th{font-size:10.5pt}.board tbody th{font-size:10pt}.board,.story,.decision{break-inside:avoid}.story>div{padding:10px 11px}.decision{margin:12px 0;padding:10px 14px;gap:14px}.decision h3{font-size:10pt}.check{margin:11px 0}main{padding-bottom:0}}
 @media print{.board td,.board th{padding:9px 11px}.check{font-size:10.4pt}.risk td{font-size:10.25pt}.case p{font-size:10.25pt}.board tbody th{font-size:9.8pt}}
-.grade thead th:nth-child(2){background:#165343;color:white}.grade thead th:last-child{background:#e3ece5;color:var(--ink)}.grade td:nth-child(2){background:var(--green);color:var(--ink)}.grade td:last-child{background:white;color:#354b44}
-@media(max-width:650px){nav{gap:13px}.top{gap:6px}.brand{letter-spacing:0}nav a{font-size:12.5px}.print{padding:5px 3px}#grade h2{align-items:baseline;line-height:1.35}#grade .num{font-size:17px}}
+@media(max-width:650px){nav{gap:13px}.top{gap:6px}.brand{letter-spacing:0}nav a{font-size:12.5px}.print{padding:5px 3px}}
 @media(max-width:365px){nav{gap:8px}.print svg{display:none}nav a{font-size:12px}.brand{font-size:16px}}
-@media print{#grade .case{margin:12px 0}#grade .board td,#grade .board th{padding:8px 10px}#grade .num{font-size:11pt}}
 </style></head><body><header><div class="shell top"><div class="brand">隅间<span>预约与定价 · 会议讨论稿</span></div>
 
-<nav aria-label="会议议题"><a href="#price" class="active">01 指定费</a><a href="#grade">02 评价定价</a><a href="#channel">03 第三方券</a></nav><button class="print" onclick="window.print()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM16 11.5h2"/></svg>打印 / 存为 PDF</button></div></header>
+<nav aria-label="会议议题"><a href="#price" class="active">01 指定费</a><a href="#channel">02 第三方券</a></nav><button class="print" onclick="window.print()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM16 11.5h2"/></svg>打印 / 存为 PDF</button></div></header>
 <main class="shell">
 <div class="hero"><svg viewBox="0 0 440 240" aria-hidden="true" fill="none"><defs><g id="leaf"><path d="M0 0Q-26 -65 0 -110Q26 -65 0 0Z" fill="#95bf98" fill-opacity=".08" stroke="#bdd5b5" stroke-width="1.2"/><path d="M0 0V-86" stroke="#bdd5b5" stroke-width=".6"/></g></defs><circle cx="287" cy="88" r="53" fill="#ddb879" opacity=".9"/><g stroke="#84ac98" stroke-width=".9" opacity=".57">
 <ellipse cx="265" cy="172" rx="28" ry="5.8"/><ellipse cx="265" cy="172" rx="42" ry="8.7"/><ellipse cx="265" cy="172" rx="56" ry="11.6"/><ellipse cx="265" cy="172" rx="70" ry="14.5"/><ellipse cx="265" cy="172" rx="84" ry="17.4"/><ellipse cx="265" cy="172" rx="98" ry="20.3"/><ellipse cx="265" cy="172" rx="112" ry="23.2"/><ellipse cx="265" cy="172" rx="126" ry="26.099999999999998"/><ellipse cx="265" cy="172" rx="140" ry="29.0"/><ellipse cx="265" cy="172" rx="154" ry="31.9"/><ellipse cx="265" cy="172" rx="168" ry="34.8"/><ellipse cx="265" cy="172" rx="182" ry="37.699999999999996"/><ellipse cx="265" cy="172" rx="196" ry="40.6"/><ellipse cx="265" cy="172" rx="210" ry="43.5"/><ellipse cx="265" cy="172" rx="224" ry="46.4"/><ellipse cx="265" cy="172" rx="238" ry="49.3"/><ellipse cx="265" cy="172" rx="252" ry="52.199999999999996"/><ellipse cx="265" cy="172" rx="266" ry="55.1"/><ellipse cx="265" cy="172" rx="280" ry="58.0"/><ellipse cx="265" cy="172" rx="294" ry="60.9"/><ellipse cx="265" cy="172" rx="308" ry="63.8"/><ellipse cx="265" cy="172" rx="322" ry="66.7"/>
 </g><g transform="translate(267 167)" opacity=".9"><use href="#leaf" transform="rotate(-75) scale(.93)"/><use href="#leaf" transform="rotate(-50) scale(1.06)"/><use href="#leaf" transform="rotate(-25) scale(1.15)"/><use href="#leaf" transform="rotate(3) scale(1.24)"/><use href="#leaf" transform="rotate(30) scale(1.13)"/><use href="#leaf" transform="rotate(56) scale(1.05)"/><use href="#leaf" transform="rotate(80) scale(.86)"/></g></svg>
 <h1>小程序预约决策表</h1><p>建议保留轮钟，指定费先按等级统一收取。第三方券开放预约，直购用户保留专属积分。</p></div>
-<section id="price"><div class="sheet"><span>隅间　/　小程序预约决策表</span><span>指定费与轮钟　 ·　 01 / 03</span></div>
+<section id="price"><div class="sheet"><span>隅间　/　小程序预约决策表</span><span>指定费与轮钟　 ·　 01 / 02</span></div>
 <h2><span>01</span>不指定人的通用券，到店后怎么用？</h2>
 <p class="lead"><b>建议保留轮钟，以点名 L2 固定加收 20 元为例。</b>通用券不限定具体人选，门店可在符合项目要求的芳疗师中灵活派单。</p>
 <div class="case"><strong>举例　顾客拿着一张通用券到店，此时只有 L2 空闲。</strong><p>若通用券只覆盖 L1 价格，门店要让顾客等 L1、征得同意后补差价，或自行承担差额。采用指定费后，前台可以直接安排 L2，顾客不补钱，芳疗师照常拿基础提成。</p></div>
@@ -76,31 +74,8 @@ section h2{font-size:17pt;margin:14px 0 7px}section h2 span{font-size:15pt}.lead
 <p class="check"><b>等级和收入更容易解释。</b> 等级说明芳疗师能提供什么服务，指定费奖励顾客主动选择。若原基础提成统一，仍沿用统一标准。两笔分开列，员工能核对每单收入，门店也能分清成本。</p>
 <p class="check"><b>为什么有助于复购？</b> 轮钟让芳疗师接触新客。客人认可服务，下次才可能点名同一个人。门店要同时看新客是否回来、是否原价点名，避免只把原有订单重新分配。</p>
 <div class="decision"><h3>会议待定</h3><p>是否允许通用券跨级轮派？<b>20 元指定费如何分成？</b></p></div></section>
-<section id="grade"><div class="sheet"><span>隅间　/　小程序预约决策表</span><span>芳疗师评价与指定费　 ·　 02 / 03</span></div>
-<h2><span>02</span>升级后，指定费固定收，还是由芳疗师自己定？</h2>
-<p class="lead"><b>建议先试同级同价。</b> 新客留存、老客经营和产值共同决定等级。等级决定指定费标准或上限。顾客主动点名且本人履约，芳疗师才获得相应分成。</p>
-<h3 class="sub">第一步　按哪些表现评定等级？</h3>
-<div class="story">
-<div><b>新客留存</b>第一次服务后，顾客还会回隅间吗？看新客 30 天、60 天复购率，满观察期再比较。</div>
-<div><b>老客经营</b>老客多久回来一次？看回访频次和再次指定同一人的情况，区分回到隅间和回找本人。</div>
-<div><b>产值</b>基础服务创造多少收入？建议晋级产值暂不含指定费，避免等级越高，靠价差越容易保级。</div>
-</div>
-<p class="check"><b>评价边界</b>　客诉与稽查用于核实服务质量。比较前核对新客样本量、门店客流和排班机会。样本不足时延长观察，不凭短期波动降级。</p>
-<h3 class="sub">第二步　同一位 L2 芳疗师，两种规则怎么收费？</h3>
-<div class="board grade"><table aria-label="等级决定固定指定费与等级决定指定费上限的比较"><colgroup><col style="width:17%"><col style="width:41%"><col></colgroup>
-<thead><tr><th>比较项</th><th>A　等级定金额<small>建议先试</small></th><th>B　等级定上限<small>个人自主定价</small></th></tr></thead><tbody>
-<tr><th scope="row">谁定价</th><td>平台统一定价。升到 L2 后，每次点名固定收 <b class="num">20</b> 元。</td><td>平台规定上限。L2 可在 <b class="num">0～20</b> 元内自主定价。</td></tr>
-<tr><th scope="row">顾客支付</th><td>点名 L2 付 <b>198 元</b>。同一项目、同一等级，换人价格不变。</td><td>点名 L2 付 <b>178～198 元</b>。若本人定 10 元，顾客付 188 元。</td></tr>
-<tr><th scope="row">芳疗师增收</th><td>每次获得 20 元 × 分成比例。升级后的收益容易算，但不能主动降价吸引新客。</td><td>按实际指定费分成。可先低价积累客户，需求稳定后再提价，也可能被迫跟随同事降价。</td></tr>
-<tr><th scope="row">顾客与门店</th><td>价格好懂，前台解释和结算简单。需求偏弱时，固定加价可能让老客放弃点名。</td><td>顾客可按预算选人。门店需解释同级不同价，约定调价频率，并锁定已预约订单的价格。</td></tr>
-<tr><th scope="row">适合何时用</th><td>先验证顾客是否愿意为熟悉的芳疗师付费，以及点钟能否带来更多复购。</td><td>同级人员的点钟需求长期分化，且能核算调价后的收入与复购变化时，再小范围试行。</td></tr>
-</tbody></table></div>
-<p class="fine">两套方案均以自营基础价 178 元为例，L1 暂不收指定费。轮到 L2 也只付 178 元。基础提成沿用原规则，指定费单独结算。价格、晋级门槛与分成均为讨论项。</p>
-<div class="case"><strong>怎样判断要不要开放自主定价？</strong><p>对比同店、相近班次下的付费点钟量、指定费总收入和新客复购。若降价后点钟变多，但收入下降、复购也没有改善，就没有理由扩大自主定价。</p></div>
-<div class="decision"><h3>会议待定</h3><p><b>Summer 与 CHO 共同确认</b>　L2 固定收 20 元，还是最高收 20 元？三个评价维度如何设门槛？指定费是否从晋级产值中剔除？</p></div>
-</section>
-<section id="channel"><div class="sheet"><span>隅间　/　小程序预约决策表</span><span>第三方券与直购权益　 ·　 03 / 03</span></div>
-<h2><span>03</span>美团、抖音券要不要接入小程序？</h2>
+<section id="channel"><div class="sheet"><span>隅间　/　小程序预约决策表</span><span>第三方券与直购权益　 ·　 02 / 02</span></div>
+<h2><span>02</span>美团、抖音券要不要接入小程序？</h2>
 <p class="lead"><b>建议开放兑换，区分购买权益。</b>用提前选时段、改约吸引持券人使用小程序。把积分和专属优惠留给直接购买的用户，给他们下次直购的理由。</p>
 <div class="case"><strong>为什么值得做？16 家可比店里，美团、抖音占 60/90 分钟订单的 87.79%。</strong><p>开放预约有机会让更多持券人成为可识别的会员，便于后续服务和经授权的营销触达。但预约入口改变后，付款渠道未必改变。原交易仍可能发生渠道费。</p></div>
 <div class="board vouchers"><table aria-label="第三方券兑换三个方案的收益与代价"><colgroup><col style="width:22%"><col style="width:36%"><col></colgroup>
